@@ -32,13 +32,7 @@ export function LocationBar() {
   const [openListing, { isLoading: opening }] = useOpenGoogleListingMutation();
   const [switchError, setSwitchError] = useState("");
 
-  // Nothing to name and nothing to switch between while no Google account
-  // is linked: the server sends the details empty, and so the bar goes too.
-  if (
-    pathname.startsWith("/setup") ||
-    !profile?.meta?.exists ||
-    profile?.meta?.google?.linked === false
-  ) {
+  if (pathname.startsWith("/setup") || !profile?.meta?.exists) {
     return null;
   }
 

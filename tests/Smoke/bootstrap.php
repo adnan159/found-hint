@@ -166,7 +166,7 @@ function wp_rand( $min = 0, $max = 0 ) {
 	return random_int( $min ? $min : 0, $max ? $max : PHP_INT_MAX );
 }
 function get_current_user_id() {
-	return 1;
+	return isset( $GLOBALS['__user_id'] ) ? (int) $GLOBALS['__user_id'] : 1;
 }
 function wp_get_inline_script_tag( $data, $attributes = array() ) {
 	$attrs = '';

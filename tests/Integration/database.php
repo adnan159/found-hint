@@ -2020,64 +2020,53 @@ remove_filter( 'fhint_media_settle_pause', '__return_zero' );
 
 remove_filter( 'pre_http_request', $fhint_fake_posts, 10 );
 
-// -- No Google account linked: nothing shown, nothing changed ---------------
+// -- No Google account linked: everything local still works ----------------
 //
-// Unlinked by taking the tokens away, and given back afterwards. The stored
-// details must survive untouched — locked is not deleted.
+// WordPress.org Guideline 5: the business details are this site's own, so
+// reading and saving them must not wait on a Google connection. Unlinked in
+// memory only (`pre_option_`), so the site's real connection is never
+// touched; only the routes that call Google may refuse.
 
-$fhint_tokens = get_option( 'fhint_google_tokens' );
-$fhint_admin  = get_users( array( 'role' => 'administrator', 'number' => 1 ) );
+$fhint_admin = get_users( array( 'role' => 'administrator', 'number' => 1 ) );
 
 if ( $fhint_admin ) {
 	wp_set_current_user( $fhint_admin[0]->ID );
 
-	$fhint_name_before   = BusinessRepository::get()['name'];
-	$fhint_linked_shape  = rest_do_request( new WP_REST_Request( 'GET', '/fhint/v1/profile' ) )->get_data()['data'];
+	$fhint_name_before = BusinessRepository::get()['name'];
+	$fhint_unlinked    = static function () {
+		return array();
+	};
 
-	delete_option( 'fhint_google_tokens' );
+	add_filter( 'pre_option_fhint_google_tokens', $fhint_unlinked );
 
 	$fhint_response = rest_do_request( new WP_REST_Request( 'GET', '/fhint/v1/profile' ) );
 	$fhint_profile  = $fhint_response->get_data();
 
-	check_same( 200, $fhint_response->get_status(), 'with no Google account, the profile still answers' );
-	check_same( false, $fhint_profile['meta']['google']['linked'], 'and says nothing is linked' );
-	check_same( '', $fhint_profile['data']['info']['name'], 'with the business name left out' );
-	check_same( '', $fhint_profile['data']['address']['city'], 'and the address' );
-	check_same( array(), $fhint_profile['data']['address']['service_area'], 'and the service area' );
-	check_same( array(), $fhint_profile['data']['services']['items'], 'and the services' );
-	check_same( '', $fhint_profile['data']['social']['social_profiles']['facebook'], 'and the social links' );
-	check( ! $fhint_profile['data']['hours']['opening_hours']['has_any_hours'], 'and the hours' );
-	check( null === $fhint_profile['data']['media']['logo'], 'and the photos' );
-	check( count( $fhint_profile['data']['social']['networks'] ) > 0, 'while the form keeps its shape' );
-	check_same( $fhint_linked_shape['attributes']['definitions'], $fhint_profile['data']['attributes']['definitions'], 'including the attribute definitions' );
+	check_same( 200, $fhint_response->get_status(), 'unlinked: the profile answers' );
+	check_same( false, $fhint_profile['meta']['google']['linked'], 'unlinked: and says nothing is linked' );
+	check_same( $fhint_name_before, $fhint_profile['data']['info']['name'], 'unlinked: with the stored details shown' );
 
 	$fhint_request = new WP_REST_Request( 'PATCH', '/fhint/v1/profile' );
 	$fhint_request->set_param( 'section', 'info' );
-	$fhint_request->set_param( 'fields', array( 'name' => 'Changed while unlinked' ) );
-	$fhint_response = rest_do_request( $fhint_request );
+	$fhint_request->set_param( 'fields', array( 'name' => 'Saved while unlinked' ) );
 
-	check_same( 409, $fhint_response->get_status(), 'a profile save is refused' );
-	check_same( 'fhint_google_required', $fhint_response->get_data()['code'], 'saying Google is needed' );
+	check_same( 200, rest_do_request( $fhint_request )->get_status(), 'unlinked: a profile save is accepted' );
+	check_same( 'Saved while unlinked', BusinessRepository::get()['name'], 'unlinked: and stored' );
 
 	$fhint_request = new WP_REST_Request( 'PATCH', '/fhint/v1/business' );
-	$fhint_request->set_param( 'name', 'Changed while unlinked' );
-	check_same( 409, rest_do_request( $fhint_request )->get_status(), 'and so is a business save' );
+	$fhint_request->set_param( 'name', $fhint_name_before );
 
-	check_same( 409, rest_do_request( new WP_REST_Request( 'DELETE', '/fhint/v1/locations/' . $location_id ) )->get_status(), 'and a location delete' );
-	check( null !== LocationRepository::find( $location_id ), 'which leaves the location in place' );
-	check_same( $fhint_name_before, BusinessRepository::get()['name'], 'and the stored name untouched' );
+	check_same( 200, rest_do_request( $fhint_request )->get_status(), 'unlinked: a business save is accepted' );
+	check_same( $fhint_name_before, BusinessRepository::get()['name'], 'unlinked: and stored' );
 
-	update_option( 'fhint_google_tokens', $fhint_tokens );
+	$fhint_response = rest_do_request( new WP_REST_Request( 'POST', '/fhint/v1/profile/publish/plan' ) );
 
-	$fhint_profile = rest_do_request( new WP_REST_Request( 'GET', '/fhint/v1/profile' ) )->get_data();
+	check_same( 409, $fhint_response->get_status(), 'unlinked: a publish to Google is refused' );
+	check_same( 'fhint_google_required', $fhint_response->get_data()['code'], 'unlinked: saying Google is needed' );
 
-	check_same( true, $fhint_profile['meta']['google']['linked'], 'linked again' );
-	check_same( $fhint_name_before, $fhint_profile['data']['info']['name'], 'the details are all back' );
-
+	remove_filter( 'pre_option_fhint_google_tokens', $fhint_unlinked );
 	wp_set_current_user( 0 );
 }
-
-update_option( 'fhint_google_tokens', $fhint_tokens );
 
 ReviewRepository::truncate();
 check_same( 0, ReviewRepository::count(), 'truncate clears the table' );

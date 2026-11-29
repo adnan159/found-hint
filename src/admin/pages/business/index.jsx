@@ -1,4 +1,3 @@
-import GoogleRequired, { isGoogleLinked } from "@/components/GoogleRequired";
 import PageHeader from "@/components/PageHeader";
 import RequestError from "@/components/RequestError";
 import SectionCard from "@/components/SectionCard";
@@ -27,7 +26,6 @@ import {
   useGetBusinessQuery,
   useUpdateBusinessMutation,
 } from "@/store/api/businessApi";
-import { useGetGoogleQuery } from "@/store/api/googleApi";
 import { __ } from "@wordpress/i18n";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -65,12 +63,7 @@ const EMPTY = {
 };
 
 export default function BusinessPage() {
-  const { data, isLoading: loadingBusiness } = useGetBusinessQuery();
-  const { data: google, isLoading: loadingGoogle } = useGetGoogleQuery();
-  const isLoading = loadingBusiness || loadingGoogle;
-  // No Google account linked: the fields stay empty and locked, and the
-  // server refuses a save regardless.
-  const locked = isGoogleLinked(google) === false;
+  const { data, isLoading } = useGetBusinessQuery();
   const [updateBusiness, { isLoading: isSaving, error }] =
     useUpdateBusinessMutation();
 
@@ -85,13 +78,6 @@ export default function BusinessPage() {
   // rather than what was typed. Skipped while dirty so a slow refetch can
   // never overwrite something half-typed.
   useEffect(() => {
-    if (locked) {
-      setForm(EMPTY);
-      setSocial({});
-      setDirty(false);
-      return;
-    }
-
     if (!business || dirty) {
       return;
     }
@@ -110,7 +96,7 @@ export default function BusinessPage() {
       founding_date: business.founding_date ?? "",
     });
     setSocial({ ...(business.social_profiles ?? {}) });
-  }, [business, dirty, locked]);
+  }, [business, dirty]);
 
   const errors = fieldErrors(error);
 
@@ -154,14 +140,9 @@ export default function BusinessPage() {
         onSubmit={onSubmit}
         className="fhint:flex fhint:flex-col fhint:gap-5"
       >
-        {locked ? <GoogleRequired /> : null}
-
         <RequestError error={error} />
 
-        <fieldset
-          disabled={locked}
-          className="fhint:m-0 fhint:flex fhint:min-w-0 fhint:flex-col fhint:gap-5 fhint:border-0 fhint:p-0 fhint:disabled:opacity-70"
-        >
+        <fieldset className="fhint:m-0 fhint:flex fhint:min-w-0 fhint:flex-col fhint:gap-5 fhint:border-0 fhint:p-0">
           <SectionCard
             id="business-details"
             title={__("Business details", "foundhint-local-seo")}

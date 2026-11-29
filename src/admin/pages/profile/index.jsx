@@ -1,5 +1,4 @@
 import RequestError from "@/components/RequestError";
-import GoogleRequired from "@/components/GoogleRequired";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLocationSelection } from "@/context/SelectedLocation";
 import useSelectedLocation from "@/hooks/useSelectedLocation";
@@ -73,9 +72,9 @@ export function Profile() {
   const meta = data?.meta ?? {};
 
   const google = meta.google ?? {};
-  // With no Google account linked the server sends every section empty and
-  // refuses saves; the screen locks its fields to match.
-  const locked = google.linked === false;
+  // The details are this site's own and are edited with or without Google.
+  // Only the actions that talk to Google wait for an account to be linked.
+  const unlinked = google.linked === false;
 
   const drafts = useProfileDrafts(sections, locationId);
   const { isDirty, isSaving } = drafts;
@@ -83,7 +82,7 @@ export function Profile() {
     locationId,
     google,
     // No automatic read from Google while there is no Google to read.
-    ready: Boolean(data) && !isFetching && !isDirty && !locked,
+    ready: Boolean(data) && !isFetching && !isDirty && !unlinked,
   });
 
   // Edits belong to the location they were made on. A switch made in the
@@ -135,7 +134,7 @@ export function Profile() {
     <ProfileHeader
       meta={data?.meta}
       onPublish={() => setPublishing(true)}
-      publishDisabled={locked || isDirty || isSaving}
+      publishDisabled={unlinked || isDirty || isSaving}
       publishHint={
         isDirty
           ? __("Save your changes first.", "foundhint-local-seo")
@@ -143,7 +142,7 @@ export function Profile() {
       }
       onRefresh={googleRead.refreshFromGoogle}
       isRefreshing={googleRead.isRefreshing}
-      refreshDisabled={locked || isSaving}
+      refreshDisabled={unlinked || isSaving}
     />
   );
 
@@ -186,15 +185,11 @@ export function Profile() {
     <div className="fhint:flex fhint:flex-col fhint:gap-4">
       {header}
 
-      {locked ? (
-        <GoogleRequired />
-      ) : (
-        <SyncStatus
-          google={google}
-          isBusy={isFetching}
-          notice={googleRead.refreshNotice}
-        />
-      )}
+      <SyncStatus
+        google={google}
+        isBusy={isFetching}
+        notice={googleRead.refreshNotice}
+      />
 
       <ProfileTabs
         tabs={tabs}
@@ -202,7 +197,6 @@ export function Profile() {
         onSave={drafts.saveSection}
         onDiscard={drafts.discardSection}
         disabled={isSaving}
-        locked={locked}
         initialTab={params.get("tab") ?? ""}
       />
 

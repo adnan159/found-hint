@@ -108,12 +108,16 @@ class ConnectService {
 	 * Where this site expects the browser back.
 	 *
 	 * The service checks this against the site that registered the attempt and
-	 * will redirect nowhere else, so it has to be exactly the callback.
+	 * will redirect nowhere else, so it has to be the callback. It carries a
+	 * WordPress nonce for the user starting the sign-in: the service adds
+	 * its own parameters to this URL and keeps the rest, so the nonce comes
+	 * back and Connection::request_verified() checks it before anything
+	 * else in the request is acted on.
 	 *
 	 * @return string
 	 */
 	public static function return_url() {
-		return Credentials::redirect_uri();
+		return Credentials::redirect_uri() . '&_wpnonce=' . rawurlencode( wp_create_nonce( OAuth::NONCE_ACTION ) );
 	}
 
 	/**

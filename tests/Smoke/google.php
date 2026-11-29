@@ -559,6 +559,57 @@ check( isset( $GLOBALS['__transients'][ ConnectService::HANDSHAKE_TRANSIENT ] ),
 
 $GLOBALS['__filters']['fhint_connect_url'] = array();
 
+// -- The callback is verified by a nonce before anything is acted on -------
+//
+// Google and the connect service redirect the browser to the callback, so
+// the nonce travels in the URL: inside `state` on the direct route, as
+// `_wpnonce` on the connect-service route. A request without the right one
+// is refused before a notice or a log row can be written.
+
+add_filter(
+	'fhint_connect_url',
+	static function () {
+		return 'https://connect.example.test';
+	}
+);
+
+$fhint_nonce  = wp_create_nonce( OAuth::NONCE_ACTION );
+$fhint_return = ConnectService::return_url();
+
+check( false !== strpos( $fhint_return, 'action=' . Connection::CALLBACK_ACTION ), 'return URL: still the callback action' );
+check( false !== strpos( $fhint_return, '&_wpnonce=' . $fhint_nonce ), 'return URL: carries a nonce for this user' );
+
+$_GET = array( 'fhint_handoff' => 'h', 'fhint_session' => 's' );
+check( ! Connection::request_verified(), 'callback: a handoff with no nonce is refused' );
+
+$_GET['_wpnonce'] = 'forged';
+check( ! Connection::request_verified(), 'callback: a handoff with a forged nonce is refused' );
+
+$_GET['_wpnonce'] = $fhint_nonce;
+check( Connection::request_verified(), 'callback: a handoff with this user\'s nonce is verified' );
+
+$GLOBALS['__user_id'] = 2;
+check( ! Connection::request_verified(), 'callback: another user\'s nonce is refused' );
+unset( $GLOBALS['__user_id'] );
+
+$_GET = array( 'fhint_connect_error' => 'access_denied', 'fhint_session' => 's' );
+check( ! Connection::request_verified(), 'callback: a connect error with no nonce is refused' );
+
+$_GET['_wpnonce'] = $fhint_nonce;
+check( Connection::request_verified(), 'callback: a connect error with the nonce is verified' );
+
+// The direct route: the nonce is inside `state`; `_wpnonce` does not stand in.
+$_GET = array( 'state' => 'abc', 'code' => 'c', '_wpnonce' => $fhint_nonce );
+check( ! Connection::request_verified(), 'callback: a state without a nonce is refused, even beside _wpnonce' );
+
+$_GET = array( 'state' => 'abc.' . $fhint_nonce, 'code' => 'c' );
+check( Connection::request_verified(), 'callback: a state carrying the nonce is verified' );
+
+$_GET = array();
+check( ! Connection::request_verified(), 'callback: a bare request is refused' );
+
+$GLOBALS['__filters']['fhint_connect_url'] = array();
+
 // -- A revoked grant through FoundHint's connect service --------------------
 //
 // The service answers WordPress-REST style, `{ code, message }`, not Google's

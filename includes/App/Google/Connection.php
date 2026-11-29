@@ -161,20 +161,20 @@ class Connection {
 	 * Handle Google's redirect back.
 	 *
 	 * Runs on `admin-post.php`, so it is an ordinary authenticated admin
-	 * request: the capability check is not optional, and neither is `state`.
-	 * Nothing here trusts a query parameter beyond the point it has been
-	 * matched against something stored on this server.
+	 * request: the capability check is not optional, and neither is the
+	 * nonce. **Nothing is written — no notice, no log row — until the nonce
+	 * has been verified**, so a forged link can change nothing on the site.
 	 *
 	 * @return void
 	 */
-	// Google (or the connect service) redirects the browser here, to a
-	// fixed redirect URI, so no `_wpnonce` parameter can be added to it.
-	// - Direct Google sign-in: a WordPress nonce travels inside `state` and
-	//   is checked with wp_verify_nonce() before anything else is acted on;
-	//   `state` itself is then single use and bound to the user.
-	// - Connect service: the session and one-time handoff must match the
-	//   attempt this site started, for the same user (ConnectService).
-	// Every value below is unslashed and sanitised.
+	// Google (or the connect service) redirects the browser here, so the
+	// nonce cannot travel as a form field; it travels in the URL instead:
+	// - Direct Google sign-in: inside `state`, which Google returns
+	//   unchanged (OAuth::start()).
+	// - Connect service: as `_wpnonce` on the return URL this site
+	//   registered (ConnectService::return_url()).
+	// Both are checked with wp_verify_nonce() in request_verified(), before
+	// any other parameter is read. Every value is unslashed and sanitised.
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended
 	public static function handle_callback() {
 		if ( ! Capabilities::current_user_can_manage() ) {
@@ -185,16 +185,20 @@ class Connection {
 			);
 		}
 
+		if ( ! self::request_verified() ) {
+			self::reject();
+		}
+
 		// The connect service reports a refusal in its own parameter, because
 		// Google's `error` never reaches this site on that route — Google
 		// answers the service, and the service brings the person home.
-		// Believed only when it matches an attempt this user started here;
-		// anything else is reported as unverified, never in its own words.
+		// Believed only when it also matches an attempt this user started
+		// here; anything else is refused without being recorded.
 		if ( isset( $_GET['fhint_connect_error'] ) ) {
 			$session = isset( $_GET['fhint_session'] ) ? sanitize_text_field( wp_unslash( $_GET['fhint_session'] ) ) : '';
 
 			if ( ! ConnectService::abandon( $session, get_current_user_id() ) ) {
-				self::fail( 'fhint_connect_unverified', __( 'That sign-in could not be verified. Please try connecting again.', 'foundhint-local-seo' ) );
+				self::reject();
 			}
 
 			$declined = 'access_denied' === sanitize_key( wp_unslash( $_GET['fhint_connect_error'] ) );
@@ -214,15 +218,8 @@ class Connection {
 
 		$state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( $_GET['state'] ) ) : '';
 
-		// The nonce first, before any other parameter is acted on. Google
-		// returns `state` unchanged, and this site put a WordPress nonce in
-		// it when the sign-in began (OAuth::start()).
-		if ( ! wp_verify_nonce( OAuth::state_nonce( $state ), OAuth::NONCE_ACTION ) ) {
-			self::fail( 'fhint_google_state_invalid', __( 'That sign-in could not be verified. Please try connecting again.', 'foundhint-local-seo' ) );
-		}
-
-		// Then `state` itself: single use, and bound to the user who began
-		// the sign-in on this site.
+		// The nonce in `state` was verified above; now `state` itself:
+		// single use, and bound to the user who began the sign-in here.
 		$handshake = OAuth::claim_handshake( $state );
 
 		if ( is_wp_error( $handshake ) ) {
@@ -368,6 +365,27 @@ class Connection {
 	}
 
 	/**
+	 * Whether the callback carries a nonce this site issued to this user.
+	 *
+	 * The route decides where the nonce is: a connect-service return
+	 * (`fhint_handoff` or `fhint_connect_error`) carries `_wpnonce`; a
+	 * direct Google return carries it inside `state`. Choosing a route by
+	 * sending its parameter gains nothing — each demands its own nonce.
+	 *
+	 * @return bool
+	 */
+	public static function request_verified() {
+		if ( isset( $_GET['fhint_handoff'] ) || isset( $_GET['fhint_connect_error'] ) ) {
+			$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+		} else {
+			$state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( $_GET['state'] ) ) : '';
+			$nonce = OAuth::state_nonce( $state );
+		}
+
+		return false !== wp_verify_nonce( $nonce, OAuth::NONCE_ACTION );
+	}
+
+	/**
 	 * Finish a connection made through FoundHint's connect service.
 	 *
 	 * The browser arrives carrying a one-time handoff code rather than
@@ -429,6 +447,27 @@ class Connection {
 		Logger::log( Logger::WARNING, 'google', 'google.connect_failed', (string) $message );
 
 		self::redirect_to_screen();
+	}
+
+	/**
+	 * Refuse a callback that could not be verified.
+	 *
+	 * Writes nothing: not the notice, not a log row. Recording it would let
+	 * anyone who can get an administrator to open a link choose what the
+	 * Google screen says, and add rows to the log.
+	 *
+	 * @return void
+	 */
+	private static function reject() {
+		wp_die(
+			esc_html__( 'That sign-in could not be verified. Please start connecting again from the FoundHint Google screen.', 'foundhint-local-seo' ),
+			esc_html__( 'Sign-in not verified', 'foundhint-local-seo' ),
+			array(
+				'response'  => 403,
+				'link_url'  => esc_url( admin_url( 'admin.php?page=' . FHINT_PLUGIN_SLUG . '#/google' ) ),
+				'link_text' => esc_html__( 'Back to FoundHint', 'foundhint-local-seo' ),
+			)
+		);
 	}
 
 	/**

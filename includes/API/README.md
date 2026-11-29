@@ -89,15 +89,16 @@ because the *message* is a fallback; the `code` is what a client keys off.
 | `fhint_service_limit_reached` | 403 | A limit set through `fhint_limits` was hit (none by default) |
 | `fhint_nothing_to_reorder` | 400 | No submitted id belongs to this business |
 | `fhint_save_failed` | 500 | The write itself failed |
-| `fhint_google_required` | 409 | A write to the business details with no Google account linked |
+| `fhint_google_required` | 409 | A route that calls Google, with no Google account linked |
 
-**The business details need a linked Google account.** Every route that
-changes them — `/business`, `/locations`, `/services`, `PATCH /profile` and
-the `/profile/media`, `/profile/listing`, `/profile/google/refresh` and
-`/profile/publish/*` routes — answers `409 fhint_google_required` while no
-Google account is linked. Reads still answer; `GET /profile` then returns
-every section in its usual shape with the values emptied (see below).
-"Needs reconnect" counts as linked.
+**The business details need no Google account.** `/business`,
+`/locations`, `/services`, `PATCH /profile` and `POST`/`DELETE
+/profile/media` save to this site and need only `manage_fhint`, linked or
+not (WordPress.org Guideline 5). Only the routes whose whole job is a
+request to Google — `/profile/google/refresh`, `/profile/listing`,
+`/profile/media/{id}/publish`, `/profile/publish/*` and the `/posts` writes
+that send — answer `409 fhint_google_required` while no Google account is
+linked (`google_write_check`). "Needs reconnect" counts as linked.
 
 ### Domain validation codes
 
@@ -654,10 +655,8 @@ through one set of rules.
 **Saving stores to this site only.** Nothing on this route contacts Google.
 
 **With no Google account linked** (`meta.google.linked: false`) every section
-comes back **empty but whole** — the form's structure stays (`social.networks`,
-`attributes.definitions`, `services.limits`), the values do not, and
-`meta.reviews` is `null`. Stored data is not deleted and reappears as soon
-as an account is linked; saving answers `409 fhint_google_required`.
+reads and saves exactly as it does with one; only `meta.reviews` is `null`,
+and the Google actions (refresh, publish) are not offered.
 
 ### `GET /profile`
 

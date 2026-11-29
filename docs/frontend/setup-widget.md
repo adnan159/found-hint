@@ -3,10 +3,11 @@
 The setup widget is the first-run flow: **Continue with Google**, choose a
 listing, **import it in six steps**, then open the Business Profile.
 
-**Google is required.** Until a Google account is linked the dashboard is
-the Get Started introduction, with no "Skip to dashboard": the business
-details come from Google, every Business field stays empty and locked, and
-every write answers `409 fhint_google_required`.
+**Google is optional.** On a fresh site — no Google account and no business
+saved — the dashboard is the Get Started introduction, which offers both
+routes: connect Google and import, or **Enter details by hand** (`#/setup`).
+Once either has saved a business the dashboard takes over. Every Business
+field is editable with or without Google; only the Google actions need it.
 
 - Screen route: `#/setup/google`
 - Reference code: `src/admin/pages/setup/google.jsx`,
