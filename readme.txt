@@ -4,7 +4,7 @@ Tags: local seo, google business profile, local business schema, multi location,
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,7 +24,7 @@ When your details are right everywhere, local customers find you, trust you and 
 
 ## Why FoundHint?
 
-Multiple locations are included for free, and no Google Cloud project is needed. Your business details are managed through your Google Business Profile, so you connect a Google account to edit and sync them.
+Multiple locations are included for free, and no Google Cloud project is needed. Enter your business details by hand, or connect your Google Business Profile to import them and keep the two in sync.
 
 * **Multi-location management**, run every branch from one WordPress dashboard, free.
 * **Accurate business info with Google sync**, keep your website and Google Business Profile in step, and review every change before it's sent.
@@ -156,7 +156,7 @@ No scripts, styles or fonts are loaded from remote hosts; the only remote conten
 
 = Do I need a Google account? =
 
-Yes. FoundHint manages your business details through your Google Business Profile: you connect the Google account that manages it, either with FoundHint Connect or with your own Google Cloud client. Until then the business screens stay empty. The audit and the Settings screen work without it.
+No. Your business details, locations, opening hours, services, schema and the audit all work without one. You enter the details yourself on the Business screen or in the guided setup. A Google account is only needed for the features that work with Google: importing from and publishing to your Google Business Profile, its photos and posts, and Google reviews. You connect it with FoundHint Connect or with your own Google Cloud client.
 
 = Is FoundHint a free WordPress local SEO plugin? =
 
@@ -238,6 +238,11 @@ No. Google is never contacted on visitor-facing pages, and no scripts or stylesh
 8. Google Business Profile posts with a live Google preview.
 
 == Changelog ==
+
+= 1.2.7 =
+* Changed: Your business details, locations, services and photos can be viewed, edited and saved without connecting Google. Google is needed only for actions that send to or read from Google, such as publishing, refreshing from Google and posts.
+* Changed: A new site can enter its details by hand in the guided setup instead of connecting Google first.
+* Security: The Google sign-in return verifies a WordPress nonce on both sign-in routes before reading anything else. An unverified return is refused and changes nothing, not even the screen's notice or the activity log.
 
 = 1.2.6 =
 * Security: A FoundHint Connect sign-in error is accepted only when it names the session of the sign-in this site started. Anything else shows a "could not be verified" message and leaves your sign-in in progress.
@@ -322,6 +327,9 @@ No. Google is never contacted on visitor-facing pages, and no scripts or stylesh
 * Google reviews for each location, with replies.
 
 == Upgrade Notice ==
+
+= 1.2.7 =
+Edit your business details without connecting Google, and stricter verification of the Google sign-in return.
 
 = 1.2.6 =
 Tighter checks on the Google sign-in return.
