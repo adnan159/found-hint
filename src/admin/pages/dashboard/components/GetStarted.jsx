@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { __ } from "@wordpress/i18n";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
-import { isGoogleLinked } from "@/components/GoogleRequired";
 import RequestError from "@/components/RequestError";
 import logoUrl from "@/assets/foundhint-icon.png";
+import { isGoogleLinked } from "@/lib/google";
+import { useGetBusinessQuery } from "@/store/api/businessApi";
 import { useGetGoogleQuery } from "@/store/api/googleApi";
 import useGoogleConnect from "@/hooks/useGoogleConnect";
 
@@ -18,9 +20,10 @@ import useGoogleConnect from "@/hooks/useGoogleConnect";
  *
  * **On a fresh site this is the whole dashboard**, not a banner above it:
  * there is no score to read and nothing to summarise, so a screen of empty
- * cards would only bury the one thing worth doing. It cannot be skipped:
- * until a Google account is linked it is the dashboard, and connecting is
- * the way through.
+ * cards would only bury the one thing worth doing. It offers two ways in —
+ * connect Google and import, or enter the details by hand in guided setup —
+ * and gives way to the dashboard as soon as either has saved a business.
+ * Google is never required: everything local works without it.
  *
  * Because it is the page, its heading is the page's `h1` and takes focus
  * when the step changes, the same contract `PageHeader` keeps elsewhere:
@@ -212,16 +215,22 @@ function Decision({ onConnect, isConnecting, headingRef }) {
           label={__("Option B", "foundhint-local-seo")}
           title={__("No, I don't have one", "foundhint-local-seo")}
           body={__(
-            "Create one on Google first — FoundHint works from your Google Business Profile. Once it is set up, come back here and connect it.",
+            "Enter your business details here instead. FoundHint builds your schema and audit from them, and you can connect a Google Business Profile any time later.",
             "foundhint-local-seo",
           )}
           points={[
-            __("Creating one on Google is free", "foundhint-local-seo"),
-            __("Google checks the business is yours", "foundhint-local-seo"),
-            __("Then connect it here", "foundhint-local-seo"),
+            __("Name, address, hours and services", "foundhint-local-seo"),
+            __("Schema and audit work straight away", "foundhint-local-seo"),
+            __("Connect Google whenever you like", "foundhint-local-seo"),
           ]}
           action={
             <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3">
+              <Button
+                className="fhint:h-auto fhint:px-4.5 fhint:py-3 fhint:text-sm fhint:font-extrabold"
+                render={<Link to="/setup" />}
+              >
+                {__("Enter details by hand", "foundhint-local-seo")}
+              </Button>
               {/* Google's own page, in a new tab: this leaves FoundHint, and
                   losing the admin screen mid-setup would be worse than a
                   second tab. */}
@@ -253,18 +262,17 @@ function Decision({ onConnect, isConnecting, headingRef }) {
  * whether to build a screen of cards at all, and a component that hid
  * itself would leave the empty dashboard behind it.
  *
- * @param {Object} business The business record, or null.
  * @return {{show: boolean, isLoading: boolean}} What to render.
  */
 export function useGetStartedState() {
-  const { data: google, isLoading } = useGetGoogleQuery();
+  const { data: google, isLoading: loadingGoogle } = useGetGoogleQuery();
+  const { data: business, isLoading: loadingBusiness } = useGetBusinessQuery();
 
   return {
-    isLoading,
-    // Whenever no Google account is linked. There is no skipping it: the
-    // business details come from Google, so without it there is nothing
-    // for the dashboard to show.
-    show: isGoogleLinked(google) === false,
+    isLoading: loadingGoogle || loadingBusiness,
+    // Only on a fresh site: no Google account and no business saved yet.
+    // Once either route has saved something, the dashboard has it to show.
+    show: isGoogleLinked(google) === false && business?.exists === false,
   };
 }
 

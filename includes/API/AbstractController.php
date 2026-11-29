@@ -62,12 +62,13 @@ abstract class AbstractController extends WP_REST_Controller {
 	}
 
 	/**
-	 * Whether the current user may change the business details.
+	 * Whether the current user may run a route that talks to Google.
 	 *
-	 * The same capability check as a read, and then a linked Google account:
-	 * the details are a Google Business Profile's, so with none linked they
-	 * cannot be written at all. Checked here, on the server, because the
-	 * screen locking its fields is a courtesy and not a control.
+	 * The same capability check as a read, and then a linked Google account.
+	 * Only for routes whose whole job is a request to Google — publishing to
+	 * the listing, reading it back, its photos and posts. Everything saved
+	 * here (business, locations, services, the profile) needs no Google
+	 * account and uses permissions_check() alone.
 	 *
 	 * @return true|WP_Error
 	 */
@@ -81,7 +82,7 @@ abstract class AbstractController extends WP_REST_Controller {
 		if ( ! Connection::is_linked() ) {
 			return new WP_Error(
 				'fhint_google_required',
-				__( 'Connect your Google Business Profile first. Your business details can only be changed while Google is connected.', 'foundhint-local-seo' ),
+				__( 'Connect your Google Business Profile first.', 'foundhint-local-seo' ),
 				array( 'status' => 409 )
 			);
 		}
@@ -172,7 +173,7 @@ abstract class AbstractController extends WP_REST_Controller {
 	}
 
 	/**
-	 * A plan-limit error.
+	 * A limit-reached error.
 	 *
 	 * @param string $resource Resource name, e.g. 'location'.
 	 * @param int    $limit    The limit that was hit.
@@ -182,8 +183,8 @@ abstract class AbstractController extends WP_REST_Controller {
 		return new WP_Error(
 			'fhint_' . $resource . '_limit_reached',
 			sprintf(
-				/* translators: %d: the maximum number allowed on this plan. */
-				__( 'This plan allows up to %d of these.', 'foundhint-local-seo' ),
+				/* translators: %d: the maximum number allowed on this site. */
+				__( 'This site allows up to %d of these.', 'foundhint-local-seo' ),
 				(int) $limit
 			),
 			array(

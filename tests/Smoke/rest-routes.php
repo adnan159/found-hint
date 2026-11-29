@@ -85,7 +85,6 @@ $expected = array(
 	'fhint/v1/posts/sync',
 	'fhint/v1/posts/(?P<id>\d+)',
 	'fhint/v1/posts/(?P<id>\d+)/publish',
-	'fhint/v1/posts/(?P<id>\d+)/unschedule',
 	'fhint/v1/schema',
 	'fhint/v1/audits',
 	'fhint/v1/dashboard',
@@ -148,18 +147,20 @@ check_same( 'google_write_check', $fhint_post_guard( 'fhint/v1/posts/(?P<id>\d+)
 check_same( 'google_write_check', $fhint_post_guard( 'fhint/v1/posts/media', 'POST' ), 'uploading a post photo needs Google connected — it may go on the listing' );
 check_same( 'google_write_check', $fhint_post_guard( 'fhint/v1/posts/media/library', 'POST' ), 'a Media Library photo too — it may go on the listing' );
 check_same( 'permissions_check', $fhint_post_guard( 'fhint/v1/posts', 'GET' ), 'reading posts needs only the capability' );
-check_same( 'permissions_check', $fhint_post_guard( 'fhint/v1/posts/(?P<id>\d+)/unschedule', 'POST' ), 'cancelling a schedule needs only the capability — nothing goes to Google' );
 
 check( in_array( 'POST, PUT, PATCH', $methods_seen['fhint/v1/business'], true ), 'business accepts POST, PUT and PATCH' );
 check( in_array( 'GET', $methods_seen['fhint/v1/business'], true ), 'business is readable' );
 check( in_array( 'DELETE', $methods_seen['fhint/v1/locations/(?P<id>\d+)'], true ), 'a location can be deleted' );
 check( in_array( 'DELETE', $methods_seen['fhint/v1/logs'], true ), 'logs can be purged' );
 
-// The business details are a Google Business Profile's: every route that
-// changes them needs a linked Google account, checked on the server, and no
-// route that only reads them does — a read with none linked answers empty.
+// The business details are this site's own: saving them needs the
+// capability and nothing else — no Google account (WordPress.org Guideline
+// 5: a local feature must not wait on an external service). Only the
+// routes whose whole job is a request to Google ask for one.
 $details_routes = '#^fhint/v1/(business|locations|services|profile)(/|$)#';
-$write_guarded  = 0;
+$google_routes  = '#^fhint/v1/profile/(google/refresh|listing|publish/.+|media/.+/publish)$#';
+$local_writes   = 0;
+$google_writes  = 0;
 
 foreach ( $routes as $route => $endpoints ) {
 	if ( ! preg_match( $details_routes, $route ) ) {
@@ -178,20 +179,32 @@ foreach ( $routes as $route => $endpoints ) {
 			continue;
 		}
 
-		check_same( 'google_write_check', $guard, "{$route} [{$endpoint['methods']}]: changing needs Google" );
-		$write_guarded++;
+		if ( preg_match( $google_routes, $route ) ) {
+			check_same( 'google_write_check', $guard, "{$route} [{$endpoint['methods']}]: a request to Google needs Google" );
+			$google_writes++;
+			continue;
+		}
+
+		check_same( 'permissions_check', $guard, "{$route} [{$endpoint['methods']}]: saving locally does not need Google" );
+		$local_writes++;
 	}
 }
 
-check_same( 16, $write_guarded, 'all sixteen routes that change the business details are guarded' );
+check_same( 11, $local_writes, 'all eleven local writes need only the capability' );
+check_same( 5, $google_writes, 'and the five routes that call Google need an account' );
 
-// And the guard itself: no linked account, no write.
+// A business save with no Google account linked is allowed.
 $business_write = $routes['fhint/v1/business'][1]['permission_callback'];
 
 $GLOBALS['__options'] = array();
-$refused              = call_user_func( $business_write );
 
-check( is_wp_error( $refused ) && 'fhint_google_required' === $refused->get_error_code(), 'with no Google account linked, a write is refused' );
+check_same( true, call_user_func( $business_write ), 'with no Google account linked, a business save is allowed' );
+
+// The Google guard itself: no linked account, no request to Google.
+$google_write = $routes['fhint/v1/profile/publish/plan'][0]['permission_callback'];
+$refused      = call_user_func( $google_write );
+
+check( is_wp_error( $refused ) && 'fhint_google_required' === $refused->get_error_code(), 'with no Google account linked, a publish to Google is refused' );
 check_same( 409, is_wp_error( $refused ) ? $refused->get_error_data()['status'] : null, 'as a conflict the screen can explain' );
 
 FHINT\App\Google\Tokens::save(
@@ -202,7 +215,7 @@ FHINT\App\Google\Tokens::save(
 	)
 );
 
-check_same( true, call_user_func( $business_write ), 'with one linked, it is allowed' );
+check_same( true, call_user_func( $google_write ), 'with one linked, it is allowed' );
 
 $GLOBALS['__options'] = array();
 

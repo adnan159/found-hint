@@ -108,12 +108,16 @@ class ConnectService {
 	 * Where this site expects the browser back.
 	 *
 	 * The service checks this against the site that registered the attempt and
-	 * will redirect nowhere else, so it has to be exactly the callback.
+	 * will redirect nowhere else, so it has to be the callback. It carries a
+	 * WordPress nonce for the user starting the sign-in: the service adds
+	 * its own parameters to this URL and keeps the rest, so the nonce comes
+	 * back and Connection::request_verified() checks it before anything
+	 * else in the request is acted on.
 	 *
 	 * @return string
 	 */
 	public static function return_url() {
-		return Credentials::redirect_uri();
+		return Credentials::redirect_uri() . '&_wpnonce=' . rawurlencode( wp_create_nonce( OAuth::NONCE_ACTION ) );
 	}
 
 	/**
@@ -178,6 +182,38 @@ class ConnectService {
 	}
 
 	/**
+	 * Close a connection the service reports as failed, if this site began it.
+	 *
+	 * The service's error redirect is only believed when it names the
+	 * session of an attempt pending for the same user. A report naming no
+	 * session is refused, so a forged link cannot close an attempt. A
+	 * believed report consumes the attempt: it cannot be resumed.
+	 *
+	 * @param string $session_id Session the service reported back.
+	 * @param int    $user_id    Who the browser belongs to.
+	 * @return bool Whether the report matches an attempt this site started.
+	 */
+	public static function abandon( $session_id, $user_id ) {
+		$pending = get_transient( self::HANDSHAKE_TRANSIENT );
+
+		if ( ! is_array( $pending ) || empty( $pending['session_id'] ) ) {
+			return false;
+		}
+
+		if ( (int) $pending['user_id'] !== (int) $user_id ) {
+			return false;
+		}
+
+		if ( '' === (string) $session_id || ! hash_equals( (string) $pending['session_id'], (string) $session_id ) ) {
+			return false;
+		}
+
+		delete_transient( self::HANDSHAKE_TRANSIENT );
+
+		return true;
+	}
+
+	/**
 	 * Collect the tokens after Google returns the browser here.
 	 *
 	 * @param string $session_id Session the service reported back.
@@ -187,10 +223,6 @@ class ConnectService {
 	 */
 	public static function claim( $session_id, $handoff, $user_id ) {
 		$pending = get_transient( self::HANDSHAKE_TRANSIENT );
-
-		// Single use, like the OAuth handshake: a replayed redirect finds
-		// nothing waiting for it.
-		delete_transient( self::HANDSHAKE_TRANSIENT );
 
 		if ( ! is_array( $pending ) || empty( $pending['session_id'] ) ) {
 			return new WP_Error(
@@ -218,6 +250,11 @@ class ConnectService {
 				array( 'status' => 403 )
 			);
 		}
+
+		// Single use, like the OAuth handshake: a replayed redirect finds
+		// nothing waiting for it. Consumed only once it matched, so a forged
+		// or mistaken redirect cannot cancel the attempt this user started.
+		delete_transient( self::HANDSHAKE_TRANSIENT );
 
 		$tokens = self::post(
 			'/v1/exchange',
@@ -371,7 +408,12 @@ class ConnectService {
 	private static function rebase( $url ) {
 		$public = self::public_url();
 
-		if ( '' === $public || 0 === strpos( $url, $public ) ) {
+		// Already on the public base — on its exact origin and path, with a
+		// boundary after it, so `https://host.example.evil` cannot pass as
+		// `https://host.example`.
+		$base = untrailingslashit( $public );
+
+		if ( '' === $public || $url === $base || 0 === strpos( $url, $base . '/' ) || 0 === strpos( $url, $base . '?' ) ) {
 			return $url;
 		}
 

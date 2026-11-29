@@ -49,7 +49,7 @@ class Business extends AbstractController {
 				array(
 					'methods'             => 'POST, PUT, PATCH',
 					'callback'            => array( $this, 'update_item' ),
-					'permission_callback' => array( $this, 'google_write_check' ),
+					'permission_callback' => array( $this, 'permissions_check' ),
 					'args'                => $this->write_args(),
 				),
 			)

@@ -63,31 +63,9 @@ class Connection {
 	 * @return void
 	 */
 	public static function handle_logged_out_callback() {
-		self::breadcrumb( 'google.callback_logged_out' );
-
+		// Nothing is recorded here: anybody can reach this URL, and a log
+		// row per anonymous request would let a stranger fill the table.
 		auth_redirect();
-	}
-
-	/**
-	 * Record that Google's return reached this site.
-	 *
-	 * @param string $event Event name.
-	 * @return void
-	 */
-	private static function breadcrumb( $event ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$names = array_keys( is_array( $_GET ) ? $_GET : array() );
-
-		Logger::log(
-			Logger::INFO,
-			'google',
-			$event,
-			sprintf(
-				/* translators: %s: the query parameter names Google's return carried. */
-				__( 'Google\'s return reached this site carrying: %s', 'foundhint-local-seo' ),
-				implode( ', ', array_map( 'sanitize_key', $names ) )
-			)
-		);
 	}
 
 	/**
@@ -183,23 +161,22 @@ class Connection {
 	 * Handle Google's redirect back.
 	 *
 	 * Runs on `admin-post.php`, so it is an ordinary authenticated admin
-	 * request: the capability check is not optional, and neither is `state`.
-	 * Nothing here trusts a query parameter beyond the point it has been
-	 * matched against something stored on this server.
+	 * request: the capability check is not optional, and neither is the
+	 * nonce. **Nothing is written — no notice, no log row — until the nonce
+	 * has been verified**, so a forged link can change nothing on the site.
 	 *
 	 * @return void
 	 */
-	// Google redirects the browser here; a redirect cannot carry a nonce.
-	// Cross-site forgery is covered instead by `state`, which is single use
-	// and bound to the user who began the handshake — a borrowed or replayed
-	// redirect claims nothing. Every value below is unslashed and sanitised.
+	// Google (or the connect service) redirects the browser here, so the
+	// nonce cannot travel as a form field; it travels in the URL instead:
+	// - Direct Google sign-in: inside `state`, which Google returns
+	//   unchanged (OAuth::start()).
+	// - Connect service: as `_wpnonce` on the return URL this site
+	//   registered (ConnectService::return_url()).
+	// Both are checked with wp_verify_nonce() in request_verified(), before
+	// any other parameter is read. Every value is unslashed and sanitised.
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended
 	public static function handle_callback() {
-		// Recorded before anything can go wrong, so a connection that never
-		// completes can be told apart from one that never came back at all.
-		// Parameter *names* only: the values are a one-time code.
-		self::breadcrumb( 'google.callback_received' );
-
 		if ( ! Capabilities::current_user_can_manage() ) {
 			wp_die(
 				esc_html__( 'You do not have permission to manage this.', 'foundhint-local-seo' ),
@@ -208,22 +185,45 @@ class Connection {
 			);
 		}
 
+		if ( ! self::request_verified() ) {
+			self::reject();
+		}
+
 		// The connect service reports a refusal in its own parameter, because
 		// Google's `error` never reaches this site on that route — Google
 		// answers the service, and the service brings the person home.
+		// Believed only when it also matches an attempt this user started
+		// here; anything else is refused without being recorded.
 		if ( isset( $_GET['fhint_connect_error'] ) ) {
-			$reason = sanitize_text_field( wp_unslash( $_GET['fhint_connect_error'] ) );
+			$session = isset( $_GET['fhint_session'] ) ? sanitize_text_field( wp_unslash( $_GET['fhint_session'] ) ) : '';
+
+			if ( ! ConnectService::abandon( $session, get_current_user_id() ) ) {
+				self::reject();
+			}
+
+			$declined = 'access_denied' === sanitize_key( wp_unslash( $_GET['fhint_connect_error'] ) );
 
 			self::fail(
-				'fhint_connect_' . $reason,
-				'access_denied' === $reason
+				$declined ? 'fhint_connect_access_denied' : 'fhint_connect_failed',
+				$declined
 					? __( 'Access was declined on the Google consent screen. Nothing has changed.', 'foundhint-local-seo' )
 					: __( 'The sign-in did not complete. Please try again.', 'foundhint-local-seo' )
 			);
 		}
 
+		// Validated inside: session, user and a single-use handoff code.
 		if ( isset( $_GET['fhint_handoff'] ) ) {
 			self::complete_through_service();
+		}
+
+		$state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( $_GET['state'] ) ) : '';
+
+		// The nonce in `state` was verified above; now `state` itself:
+		// single use, and bound to the user who began the sign-in here.
+		$handshake = OAuth::claim_handshake( $state );
+
+		if ( is_wp_error( $handshake ) ) {
+			self::fail( $handshake->get_error_code(), $handshake->get_error_message() );
 		}
 
 		// Google reports a declined consent here rather than by not
@@ -235,14 +235,7 @@ class Connection {
 			);
 		}
 
-		$state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( $_GET['state'] ) ) : '';
-		$code  = isset( $_GET['code'] ) ? sanitize_text_field( wp_unslash( $_GET['code'] ) ) : '';
-
-		$handshake = OAuth::claim_handshake( $state );
-
-		if ( is_wp_error( $handshake ) ) {
-			self::fail( $handshake->get_error_code(), $handshake->get_error_message() );
-		}
+		$code = isset( $_GET['code'] ) ? sanitize_text_field( wp_unslash( $_GET['code'] ) ) : '';
 
 		if ( '' === $code ) {
 			self::fail( 'fhint_google_code_missing', __( 'Google did not return an authorization code.', 'foundhint-local-seo' ) );
@@ -372,6 +365,27 @@ class Connection {
 	}
 
 	/**
+	 * Whether the callback carries a nonce this site issued to this user.
+	 *
+	 * The route decides where the nonce is: a connect-service return
+	 * (`fhint_handoff` or `fhint_connect_error`) carries `_wpnonce`; a
+	 * direct Google return carries it inside `state`. Choosing a route by
+	 * sending its parameter gains nothing — each demands its own nonce.
+	 *
+	 * @return bool
+	 */
+	public static function request_verified() {
+		if ( isset( $_GET['fhint_handoff'] ) || isset( $_GET['fhint_connect_error'] ) ) {
+			$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+		} else {
+			$state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( $_GET['state'] ) ) : '';
+			$nonce = OAuth::state_nonce( $state );
+		}
+
+		return false !== wp_verify_nonce( $nonce, OAuth::NONCE_ACTION );
+	}
+
+	/**
 	 * Finish a connection made through FoundHint's connect service.
 	 *
 	 * The browser arrives carrying a one-time handoff code rather than
@@ -433,6 +447,27 @@ class Connection {
 		Logger::log( Logger::WARNING, 'google', 'google.connect_failed', (string) $message );
 
 		self::redirect_to_screen();
+	}
+
+	/**
+	 * Refuse a callback that could not be verified.
+	 *
+	 * Writes nothing: not the notice, not a log row. Recording it would let
+	 * anyone who can get an administrator to open a link choose what the
+	 * Google screen says, and add rows to the log.
+	 *
+	 * @return void
+	 */
+	private static function reject() {
+		wp_die(
+			esc_html__( 'That sign-in could not be verified. Please start connecting again from the FoundHint Google screen.', 'foundhint-local-seo' ),
+			esc_html__( 'Sign-in not verified', 'foundhint-local-seo' ),
+			array(
+				'response'  => 403,
+				'link_url'  => esc_url( admin_url( 'admin.php?page=' . FHINT_PLUGIN_SLUG . '#/google' ) ),
+				'link_text' => esc_html__( 'Back to FoundHint', 'foundhint-local-seo' ),
+			)
+		);
 	}
 
 	/**
