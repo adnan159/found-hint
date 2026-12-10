@@ -12,8 +12,9 @@ import { Button } from "@/components/ui/button";
  * @param {Object}    props.report  The activity report (`state`, `message`).
  * @param {Function=} props.onRetry Read again, for an error.
  * @param {string=}   props.notConnected What "connect Google" would show here.
+ * @param {string=}   props.errorTitle   The error's heading, naming what failed.
  */
-export function ActivityNotice({ report, onRetry, notConnected }) {
+export function ActivityNotice({ report, onRetry, notConnected, errorTitle }) {
   const state = report?.state;
 
   if (state === "error") {
@@ -23,12 +24,13 @@ export function ActivityNotice({ report, onRetry, notConnected }) {
         className="fhint:grid fhint:gap-2 fhint:border fhint:border-border fhint:border-l-4 fhint:border-l-destructive fhint:bg-card fhint:px-4.5 fhint:py-4"
       >
         <strong className="fhint:text-sm">
-          {__("We couldn't load your Google activity", "foundhint-local-seo")}
+          {errorTitle ||
+            __("We couldn't load your Google activity", "foundhint-local-seo")}
         </strong>
         <span className="fhint:text-[13px] fhint:text-muted-strong">
           {report.message ||
             __(
-              "Google didn't answer. The rest of the page is fine.",
+              "Nothing was changed, and the rest of the page is fine. Try again in a moment.",
               "foundhint-local-seo",
             )}
         </span>
@@ -59,7 +61,7 @@ export function ActivityNotice({ report, onRetry, notConnected }) {
             "foundhint-local-seo",
           )
         : __(
-            "Activity comes from this location's Google Business Profile. Link this location to a listing on the Google screen to see it here.",
+            "This comes from this location's Google Business Profile. Connect Google and link this location to its listing on the Google screen to see it here.",
             "foundhint-local-seo",
           );
 

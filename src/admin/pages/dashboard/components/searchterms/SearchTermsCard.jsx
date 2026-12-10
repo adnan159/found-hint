@@ -67,6 +67,10 @@ export function SearchTermsCard() {
         <ActivityNotice
           report={isError ? { state: "error" } : data}
           onRetry={refetch}
+          errorTitle={__(
+            "We couldn't load your search terms",
+            "foundhint-local-seo",
+          )}
           notConnected={__(
             "Connect Google to see the words people search before they find you.",
             "foundhint-local-seo",

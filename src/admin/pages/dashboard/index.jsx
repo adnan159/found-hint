@@ -61,19 +61,19 @@ export default function DashboardPage() {
       <CustomerActivity />
       <ActivityTrend />
 
-      <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:lg:grid-cols-2">
+      <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:xl:grid-cols-2">
         <CompletenessCard
           completeness={dashboard?.completeness}
           {...cardState}
         />
         <ReviewsCard reviews={dashboard?.reviews} {...cardState} />
       </div>
-      <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:lg:grid-cols-2">
+      <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:xl:grid-cols-2">
         <SearchTermsCard />
         <TasksCard reply={dashboard?.reviews?.reply} />
       </div>
 
-      <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:lg:grid-cols-3">
+      <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:xl:grid-cols-3">
         <AuditComingSoon />
       </div>
     </>
