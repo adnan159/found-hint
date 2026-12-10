@@ -65,6 +65,7 @@ export const baseApi = createApi({
     "Profile",
     "Dashboard",
     "Activity",
+    "Tasks",
   ],
   endpoints: () => ({}),
 });

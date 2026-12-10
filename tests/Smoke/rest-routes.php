@@ -91,6 +91,7 @@ $expected = array(
 	'fhint/v1/dashboard/activity',
 	'fhint/v1/dashboard/activity/refresh',
 	'fhint/v1/dashboard/search-terms',
+	'fhint/v1/dashboard/tasks',
 	'fhint/v1/audits/issues/(?P<id>\\d+)',
 	'fhint/v1/audits/issues/(?P<id>\\d+)/fix',
 );
@@ -151,6 +152,8 @@ check_same( 'google_write_check', $fhint_post_guard( 'fhint/v1/posts/media', 'PO
 check_same( 'google_write_check', $fhint_post_guard( 'fhint/v1/posts/media/library', 'POST' ), 'a Media Library photo too — it may go on the listing' );
 check_same( 'permissions_check', $fhint_post_guard( 'fhint/v1/dashboard/activity', 'GET' ), 'reading activity needs only the capability — it says when Google is not connected' );
 check_same( 'google_write_check', $fhint_post_guard( 'fhint/v1/dashboard/activity/refresh', 'POST' ), 'refreshing activity asks Google, so it needs Google connected' );
+check_same( 'permissions_check', $fhint_post_guard( 'fhint/v1/dashboard/tasks', 'GET' ), 'reading tasks needs the capability' );
+check_same( 'permissions_check', $fhint_post_guard( 'fhint/v1/dashboard/tasks', 'POST' ), 'snoozing a task is local: the capability, never Google' );
 check_same( 'permissions_check', $fhint_post_guard( 'fhint/v1/dashboard/search-terms', 'GET' ), 'reading search terms needs only the capability — it says when Google is not connected' );
 check_same( 'permissions_check', $fhint_post_guard( 'fhint/v1/posts', 'GET' ), 'reading posts needs only the capability' );
 

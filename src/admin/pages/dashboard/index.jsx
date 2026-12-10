@@ -9,13 +9,14 @@ import CustomerActivity from "./components/activity/CustomerActivity";
 import CompletenessCard from "./components/completeness/CompletenessCard";
 import ReviewsCard from "./components/reviews/ReviewsCard";
 import SearchTermsCard from "./components/searchterms/SearchTermsCard";
+import TasksCard from "./components/tasks/TasksCard";
 import useDashboardData from "./hooks/useDashboardData";
 
 /**
  * The dashboard, rebuilt to the "FoundHint Dashboard" design in phases — see
  * docs/DASHBOARD-PLAN.md: the header row, Customer activity and Activity
  * trend (Google's performance data), profile completeness, the reviews card,
- * top search terms and the audit's "coming soon" card.
+ * top search terms, the to-do list and the audit's "coming soon" card.
  *
  * Cards only ever show real, stored data: a card with an invented number
  * would be indistinguishable from a real reading, and nobody would know not
@@ -67,10 +68,9 @@ export default function DashboardPage() {
         />
         <ReviewsCard reviews={dashboard?.reviews} {...cardState} />
       </div>
-
-      {/* The design pairs this with the To-do card (Phase 2). */}
       <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:lg:grid-cols-2">
         <SearchTermsCard />
+        <TasksCard reply={dashboard?.reviews?.reply} />
       </div>
 
       <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:lg:grid-cols-3">

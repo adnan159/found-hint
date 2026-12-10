@@ -22,6 +22,7 @@ use FHINT\API\ProfilePublish;
 use FHINT\API\Reviews;
 use FHINT\API\Schema;
 use FHINT\API\SearchTerms;
+use FHINT\API\DashboardTasks;
 use FHINT\API\Services;
 use FHINT\API\Settings;
 
@@ -64,6 +65,7 @@ class API {
 		Reviews::init();
 		Schema::init();
 		SearchTerms::init();
+		DashboardTasks::init();
 		Services::init();
 		Settings::init();
 	}

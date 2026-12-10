@@ -2266,6 +2266,56 @@ if ( $fhint_admin ) {
 	wp_set_current_user( 0 );
 }
 
+// To-do: the tasks from real rows, and one user's snoozes and dismissals.
+use FHINT\App\Dashboard\Tasks;
+use FHINT\App\Dashboard\TaskState;
+
+$fhint_task_user  = $fhint_admin ? (int) $fhint_admin[0]->ID : 0;
+$fhint_task_saved = $fhint_task_user ? get_user_meta( $fhint_task_user, TaskState::META, true ) : '';
+$fhint_task_ids   = static function () use ( $fhint_dash_id, $fhint_task_user ) {
+	return array_column( Tasks::for_location( $fhint_dash_id, $fhint_task_user, time() ), 'id' );
+};
+$fhint_old_review = fhint_review_row( array( 'review_id' => 'dash-c', 'location_name' => 'locations/dash-1', 'star_rating' => 1, 'reviewed_at' => gmdate( 'Y-m-d H:i:s', time() - 9 * DAY_IN_SECONDS ) ) );
+ReviewRepository::upsert( $fhint_old_review );
+
+if ( $fhint_task_user ) {
+	delete_user_meta( $fhint_task_user, TaskState::META );
+	$fhint_tasks = Tasks::for_location( $fhint_dash_id, $fhint_task_user, time() );
+	$fhint_by_id = array_column( $fhint_tasks, null, 'id' );
+	$fhint_low   = $fhint_dash_id . ':low-review:dash-c';
+
+	check( isset( $fhint_by_id[ $fhint_low ] ), 'to-do: the unanswered 1-star review is a task' );
+	check_same( 2, $fhint_by_id[ $fhint_dash_id . ':unanswered' ]['count'] ?? null, 'to-do: two reviews wait (the replied and the removed ones do not)' );
+	check( ! isset( $fhint_by_id[ $fhint_dash_id . ':no-post' ] ), 'to-do: a post yesterday means no post task' );
+
+	wp_set_current_user( $fhint_task_user );
+	$fhint_request = new WP_REST_Request( 'POST', '/fhint/v1/dashboard/tasks' );
+	$fhint_request->set_body_params( array( 'id' => $fhint_dash_id . ':unanswered', 'action' => 'snooze', 'days' => 7 ) );
+	check_same( 200, rest_do_request( $fhint_request )->get_status(), 'to-do: a snooze is accepted' );
+
+	$fhint_request = new WP_REST_Request( 'GET', '/fhint/v1/dashboard/tasks' );
+	$fhint_request->set_param( 'location_id', $fhint_dash_id );
+	$fhint_listed = array_column( rest_do_request( $fhint_request )->get_data()['data'], 'id' );
+	check( ! in_array( $fhint_dash_id . ':unanswered', $fhint_listed, true ) && in_array( $fhint_low, $fhint_listed, true ), 'to-do: the route leaves the snoozed task out, and only that one' );
+	wp_set_current_user( 0 );
+
+	TaskState::dismiss( $fhint_task_user, $fhint_low );
+	check( ! in_array( $fhint_low, $fhint_task_ids(), true ), 'to-do: a dismissed task is hidden' );
+
+	ReviewRepository::upsert( array_merge( $fhint_old_review, array( 'reply_comment' => 'We are sorry.' ) ) );
+	$fhint_task_ids();
+	check( ! array_key_exists( $fhint_low, (array) get_user_meta( $fhint_task_user, TaskState::META, true ) ), 'to-do: once answered, the dismissal is forgotten' );
+
+	ReviewRepository::upsert( $fhint_old_review );
+	check( in_array( $fhint_low, $fhint_task_ids(), true ), 'to-do: so if the problem comes back, so does the task' );
+
+	if ( $fhint_task_saved ) {
+		update_user_meta( $fhint_task_user, TaskState::META, $fhint_task_saved );
+	} else {
+		delete_user_meta( $fhint_task_user, TaskState::META );
+	}
+}
+
 \FHINT\App\Post\PostRepository::delete( (int) $fhint_post['id'] );
 ReviewRepository::delete_for_location( 'locations/dash-1' );
 GoogleLocationRepository::unmap( 'locations/dash-1' );

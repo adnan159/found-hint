@@ -316,4 +316,75 @@ check_same( 'not_ready', SearchTerms::empty_state( strtotime( '2026-12-04 UTC' )
 check_same( 'empty', SearchTerms::empty_state( strtotime( '2026-12-20 UTC' ) ), 'empty later on: no searches' );
 check_same( '2025-11', SearchTerms::shift( '2026-02', -3 ), 'months shift across a year' );
 
+// -- To-do: the rules, and what a snooze or dismissal keeps ----------------
+
+use FHINT\App\Dashboard\Tasks;
+use FHINT\App\Dashboard\TaskState;
+
+$fhint_now   = strtotime( '2026-12-11 10:00:00 UTC' );
+$fhint_long  = str_repeat( 'We fix teeth in Dhaka every day. ', 10 );
+$fhint_facts = array(
+	'location_id'  => 4,
+	'gaps'         => array(
+		array( 'id' => 'phone', 'passed' => true, 'screen' => 'business', 'tab' => 'info' ),
+		array( 'id' => 'logo', 'passed' => false, 'screen' => 'business', 'tab' => 'media' ),
+		array( 'id' => 'description', 'passed' => false, 'screen' => 'business', 'tab' => 'info' ),
+		array( 'id' => 'recent_posts', 'passed' => false, 'screen' => 'posts', 'tab' => '' ),
+	),
+	'description'  => $fhint_long,
+	'city'         => 'Dhaka',
+	'linked'       => true,
+	'unanswered'   => array(
+		array( 'review_id' => 'new2', 'star_rating' => 2 ),
+		array( 'review_id' => 'mid5', 'star_rating' => 5 ),
+		array( 'review_id' => 'old1', 'star_rating' => 1 ),
+	),
+	'last_post_at' => '2026-12-08 09:00:00',
+);
+$fhint_tasks = Tasks::build( $fhint_facts, $fhint_now );
+$fhint_ids   = array_column( $fhint_tasks, 'id' );
+
+check_same( array( '4:gap:logo', '4:low-review:old1', '4:unanswered' ), $fhint_ids, 'a gap, the oldest unhappy review, the reply count; urgent first' );
+check_same( 3, $fhint_tasks[2]['count'], 'every review waiting counts' );
+
+$fhint_facts['unanswered'] = array( array( 'review_id' => 'mid5', 'star_rating' => 5 ) );
+check( ! in_array( 'low_review', array_column( Tasks::build( $fhint_facts, $fhint_now ), 'type' ), true ), 'no unhappy review waiting: no review task' );
+
+$fhint_short = $fhint_facts;
+$fhint_short['description'] = 'Dentist in Dhaka.';
+$fhint_desc = array_values( array_filter( Tasks::build( $fhint_short, $fhint_now ), function ( $t ) { return 'description' === $t['type']; } ) );
+check( isset( $fhint_desc[0] ) && $fhint_desc[0]['short'] && $fhint_desc[0]['has_city'], 'a short description needs work' );
+
+$fhint_nocity = $fhint_facts;
+$fhint_nocity['city'] = 'Chittagong';
+$fhint_desc = array_values( array_filter( Tasks::build( $fhint_nocity, $fhint_now ), function ( $t ) { return 'description' === $t['type']; } ) );
+check( isset( $fhint_desc[0] ) && ! $fhint_desc[0]['short'] && ! $fhint_desc[0]['has_city'], 'a long one without the city needs work' );
+
+$fhint_empty = $fhint_facts;
+$fhint_empty['description'] = '  ';
+check( in_array( 'description_missing', array_column( Tasks::build( $fhint_empty, $fhint_now ), 'type' ), true ), 'no description at all: write one' );
+
+$fhint_old = $fhint_facts;
+$fhint_old['last_post_at'] = '2026-11-06 05:18:45';
+$fhint_post = array_values( array_filter( Tasks::build( $fhint_old, $fhint_now ), function ( $t ) { return 'no_post' === $t['type']; } ) );
+check_same( 35, $fhint_post[0]['days'] ?? null, 'no post for over a week: says how many days' );
+check( ! in_array( 'no_post', array_column( Tasks::build( $fhint_facts, $fhint_now ), 'type' ), true ), 'posted three days ago: no post task' );
+
+$fhint_never = $fhint_facts;
+$fhint_never['last_post_at'] = null;
+$fhint_post = array_values( array_filter( Tasks::build( $fhint_never, $fhint_now ), function ( $t ) { return 'no_post' === $t['type']; } ) );
+check( isset( $fhint_post[0] ) && null === $fhint_post[0]['days'], 'never posted: a post task with no day count' );
+
+$fhint_never['linked'] = false;
+check( ! in_array( 'no_post', array_column( Tasks::build( $fhint_never, $fhint_now ), 'type' ), true ), 'no listing: posts are not asked for' );
+
+$fhint_state = array(
+	'4:gap:logo'    => 0,
+	'4:unanswered'  => $fhint_now + 3600,
+	'4:no-post'     => $fhint_now - 1,
+	'4:gap:website' => 0,
+);
+$fhint_present = array_flip( array( '4:gap:logo', '4:unanswered', '4:no-post' ) );
+check_same( array( '4:gap:logo' => 0, '4:unanswered' => $fhint_now + 3600 ), TaskState::prune( $fhint_state, $fhint_present, $fhint_now ), 'kept: a dismissal still showing, a snooze still running; dropped: a run-out snooze and a fixed problem' );
+
 finish( 'Dashboard trend' );

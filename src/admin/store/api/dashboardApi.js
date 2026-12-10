@@ -46,6 +46,42 @@ export const dashboardApi = baseApi.injectEndpoints({
       providesTags: ["Activity"],
     }),
 
+    // The To-do card's tasks, written from stored data. Whatever fixes a
+    // task — a profile save, a reply, a post — refreshes the list.
+    getTasks: builder.query({
+      query: (locationId = 0) =>
+        withQuery("/dashboard/tasks", { location_id: locationId }),
+      transformResponse: (response) => response?.data ?? [],
+      providesTags: ["Tasks", "Business", "Location", "Reviews", "Posts"],
+    }),
+
+    // Snooze (1 or 7 days) or dismiss a task, for the current user only.
+    // Hidden at once; the list is read again afterwards.
+    updateTask: builder.mutation({
+      query: ({ id, action, days }) => ({
+        url: "/dashboard/tasks",
+        method: "POST",
+        body: { id, action, ...(action === "snooze" ? { days } : {}) },
+      }),
+      async onQueryStarted(
+        { id, locationId = 0 },
+        { dispatch, queryFulfilled },
+      ) {
+        const patch = dispatch(
+          dashboardApi.util.updateQueryData("getTasks", locationId, (tasks) =>
+            tasks.filter((task) => task.id !== id),
+          ),
+        );
+
+        try {
+          await queryFulfilled;
+        } catch {
+          patch.undo();
+        }
+      },
+      invalidatesTags: ["Tasks"],
+    }),
+
     // Read Google again (the server allows it once an hour).
     refreshActivity: builder.mutation({
       query: ({ locationId = 0 } = {}) => ({
@@ -63,5 +99,7 @@ export const {
   useGetDashboardQuery,
   useGetActivityQuery,
   useGetSearchTermsQuery,
+  useGetTasksQuery,
+  useUpdateTaskMutation,
   useRefreshActivityMutation,
 } = dashboardApi;

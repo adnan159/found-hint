@@ -206,5 +206,6 @@ $fhint_declared = Tables::keys();
 sort( $fhint_declared );
 
 check_same( $fhint_declared, $fhint_listed, 'uninstall.php drops every table the registry declares' );
+check( false !== strpos( $fhint_uninstall, "'" . \FHINT\App\Dashboard\TaskState::META . "'" ), 'uninstall.php deletes every user\'s snoozed and dismissed tasks' );
 
 finish( 'Schema formatting' );

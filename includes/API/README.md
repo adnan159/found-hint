@@ -686,6 +686,35 @@ At most once an hour per listing — within the hour it answers
 `{ "refreshed": true, "fetched_at": "…" }`. `404 fhint_listing_not_found`
 when the location has no listing.
 
+### `GET /dashboard/tasks`
+
+The To-do card (`App\Dashboard\Tasks`): what to do next, written from
+stored rows only — never Google. Arg: `location_id` (default 0). Returns a
+list, urgent (`tone: "high"`) first, without the current user's snoozed or
+dismissed tasks. Each has a stable `id` (`<location row id>:<rule>[:subject]`)
+and a `type`; labels are the admin app's.
+
+| `type` | When | Extra fields |
+|---|---|---|
+| `gap` | a completeness item fails (not the description or posts items, which have their own) | `item`, `screen`, `tab` |
+| `low_review` | the **oldest** 1–3★ review without a reply | `review` (as the reviews listing) |
+| `unanswered` | any review without a reply | `count` |
+| `description_missing` | no description | `screen`, `tab` |
+| `description` | under 250 characters, or the city is not named | `length`, `short`, `has_city` |
+| `no_post` | a listing is linked and the newest live post is over 7 days old, or there is none | `days` (`null`: never), `last_post` |
+
+### `POST /dashboard/tasks`
+
+Snooze or dismiss a task **for the current user** (user meta
+`fhint_dashboard_tasks`, task id => until; 0 = dismissed). Body: `id`
+(pattern above), `action` — `snooze` | `dismiss`, `days` — `1` | `7`
+(snooze only, default 1). 400 on anything else. Local: needs the
+capability, never Google.
+
+A dismissal is forgotten as soon as its task stops appearing — the problem
+was fixed — so if it comes back, so does the task. An expired snooze is
+forgotten too.
+
 ### `GET /dashboard/search-terms`
 
 Top search terms for one location (`App\Performance\SearchTermsReport`):

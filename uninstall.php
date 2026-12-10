@@ -135,3 +135,6 @@ foreach ( $fhint_options as $fhint_option ) {
 // are the site's media and stay in the library.
 delete_post_meta_by_key( '_fhint_uploaded' );
 
+
+// Each user's snoozed and dismissed dashboard tasks.
+delete_metadata( 'user', 0, 'fhint_dashboard_tasks', '', true );
