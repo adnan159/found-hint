@@ -560,6 +560,47 @@ where they can be translated.
 
 With no audit yet, `score` is `{ "has_audit": false }`.
 
+`data` also carries two blocks for the dashboard's cards
+(`App\Dashboard\Completeness`, `App\Dashboard\ReviewSummary`). Both read
+stored rows only — **no Google call**:
+
+```json
+{
+  "completeness": {
+    "total": 18,
+    "passed": 14,
+    "percent": 77,
+    "items": [
+      { "id": "business_name", "passed": true, "screen": "business", "tab": "info" },
+      { "id": "recent_posts", "passed": false, "screen": "posts", "tab": "" }
+    ]
+  },
+  "reviews": {
+    "linked": true,
+    "location_name": "locations/123",
+    "average": 4.6,
+    "count": 184,
+    "unanswered": 7,
+    "per_month": [ { "month": "2026-07", "count": 9 } ],
+    "latest": [ { "review_id": "…", "star_rating": 5, "needs_reply": false } ],
+    "reply": { "location_name": "Downtown", "location_city": "Austin", "keyword": "dentist" }
+  }
+}
+```
+
+- **`completeness`** — the profile checklist for that location: up to 18
+  item ids (labels are the admin bundle's), each with where it is fixed.
+  `percent` is rounded down. An item that cannot apply is **left out**, not
+  failed: an appointment or messaging link Google does not offer in the
+  business's country, and `recent_posts` (a live post in the last 7 days)
+  when the location has no Google listing linked.
+- **`reviews`** — `{ "linked": false }` when the location has no Google
+  listing. Otherwise the rating summary and `unanswered` count (removed
+  reviews left out), reviews per calendar month for the last 6 months in
+  UTC (the current month last, partial), the 5 latest reviews as
+  `GET /reviews` shapes them, and the reply placeholders' values, as
+  `GET /reviews/state` gives them per listing.
+
 **`open_findings` is counted from the rows, not the run's totals.** Those
 totals are fixed when the audit finished; a finding since fixed or ignored
 is no longer something to send the operator to.

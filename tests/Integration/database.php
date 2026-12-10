@@ -2189,6 +2189,89 @@ foreach ( $fhint_kept_listings as $fhint_kept ) {
 	}
 }
 
+// -- The dashboard's cards, from real rows -----------------------------------
+//
+// Profile completeness and the reviews card read stored rows only. Without a
+// Google listing, completeness still works (no "recent posts" item: posts
+// live on Google) and the reviews card says it is not linked.
+
+$fhint_dash = LocationRepository::create(
+	array(
+		'business_id'    => (int) BusinessRepository::get()['id'],
+		'name'           => 'Dashboard Branch',
+		'address_line_1' => '9 Card Street',
+		'city'           => 'Sylhet',
+		'country'        => 'BD',
+	)
+);
+$fhint_dash_id = (int) $fhint_dash['id'];
+
+$fhint_checklist = \FHINT\App\Dashboard\Completeness::for_location( $fhint_dash_id );
+$fhint_item_ids  = wp_list_pluck( $fhint_checklist['items'], 'id' );
+
+check( ! in_array( 'recent_posts', $fhint_item_ids, true ), 'dashboard: with no Google listing, recent posts is not counted' );
+check_same( count( $fhint_checklist['items'] ), $fhint_checklist['total'], 'dashboard: the total is the items listed' );
+check_same( count( array_filter( wp_list_pluck( $fhint_checklist['items'], 'passed' ) ) ), $fhint_checklist['passed'], 'dashboard: and passed counts the passing ones' );
+check_same( (int) floor( $fhint_checklist['passed'] / $fhint_checklist['total'] * 100 ), $fhint_checklist['percent'], 'dashboard: the percentage is rounded down' );
+check( in_array( 'opening_hours', $fhint_item_ids, true ) && in_array( 'logo', $fhint_item_ids, true ), 'dashboard: the checklist has the local items' );
+check_same( false, \FHINT\App\Dashboard\ReviewSummary::for_location( $fhint_dash_id, time() )['linked'], 'dashboard: no listing, no reviews card figures' );
+
+GoogleLocationRepository::upsert( $fhint_listing_row( 'locations/dash-1', 'Dashboard Branch' ) );
+GoogleLocationRepository::map( 'locations/dash-1', $fhint_dash_id );
+
+$fhint_this_month = gmdate( 'Y-m', time() );
+ReviewRepository::upsert( fhint_review_row( array( 'review_id' => 'dash-a', 'location_name' => 'locations/dash-1', 'star_rating' => 4, 'reviewed_at' => gmdate( 'Y-m-d H:i:s', time() - 60 ) ) ) );
+ReviewRepository::upsert( fhint_review_row( array( 'review_id' => 'dash-b', 'location_name' => 'locations/dash-1', 'star_rating' => 2, 'reply_comment' => 'Sorry to hear it.', 'reviewed_at' => gmdate( 'Y-m-d H:i:s', time() - 120 ) ) ) );
+ReviewRepository::upsert( fhint_review_row( array( 'review_id' => 'dash-gone', 'location_name' => 'locations/dash-1', 'reviewed_at' => gmdate( 'Y-m-d H:i:s', time() - 180 ) ) ) );
+ReviewRepository::mark_removed_for_location( 'locations/dash-1', array( 'dash-a', 'dash-b' ) );
+
+$fhint_card = \FHINT\App\Dashboard\ReviewSummary::for_location( $fhint_dash_id, time() );
+$fhint_per  = array_column( $fhint_card['per_month'], 'count', 'month' );
+
+check_same( true, $fhint_card['linked'], 'dashboard: a linked listing has a reviews card' );
+check_same( 2, $fhint_card['count'], 'dashboard: a removed review is not counted' );
+check_same( 1, $fhint_card['unanswered'], 'dashboard: one still needs a reply' );
+check_same( 3.0, $fhint_card['average'], 'dashboard: the average leaves the removed review out' );
+check_same( 2, $fhint_per[ $fhint_this_month ] ?? null, 'dashboard: this month counts its reviews, not the removed one' );
+check_same( 6, count( $fhint_card['per_month'] ), 'dashboard: six months are listed' );
+check_same( array( 'dash-a', 'dash-b' ), wp_list_pluck( $fhint_card['latest'], 'review_id' ), 'dashboard: the latest reviews, newest first, without the removed one' );
+check_same( 'Sylhet', $fhint_card['reply']['location_city'], "dashboard: the reply's placeholders use this location" );
+
+$fhint_checklist = \FHINT\App\Dashboard\Completeness::for_location( $fhint_dash_id );
+$fhint_posts     = array_column( $fhint_checklist['items'], 'passed', 'id' );
+
+check( array_key_exists( 'recent_posts', $fhint_posts ) && false === $fhint_posts['recent_posts'], 'dashboard: linked, recent posts is counted and fails with no post' );
+
+$fhint_post = \FHINT\App\Post\PostRepository::create(
+	array(
+		'location_name' => 'locations/dash-1',
+		'status'        => 'live',
+		'summary'       => 'A post for the checklist.',
+		'published_at'  => gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS ),
+	)
+);
+$fhint_posts = array_column( \FHINT\App\Dashboard\Completeness::for_location( $fhint_dash_id )['items'], 'passed', 'id' );
+
+check_same( true, $fhint_posts['recent_posts'], 'dashboard: a live post this week passes recent posts' );
+
+if ( $fhint_admin ) {
+	wp_set_current_user( $fhint_admin[0]->ID );
+	$fhint_request = new WP_REST_Request( 'GET', '/fhint/v1/dashboard' );
+	$fhint_request->set_param( 'location_id', $fhint_dash_id );
+	$fhint_response = rest_do_request( $fhint_request );
+	$fhint_body     = $fhint_response->get_data();
+
+	check_same( 200, $fhint_response->get_status(), 'dashboard: the route answers for a location' );
+	check( isset( $fhint_body['data']['completeness']['items'], $fhint_body['data']['reviews']['linked'] ), 'dashboard: with the completeness and reviews blocks' );
+	wp_set_current_user( 0 );
+}
+
+\FHINT\App\Post\PostRepository::delete( (int) $fhint_post['id'] );
+ReviewRepository::delete_for_location( 'locations/dash-1' );
+GoogleLocationRepository::unmap( 'locations/dash-1' );
+$GLOBALS['wpdb']->delete( Tables::name( Tables::GOOGLE_LOCATIONS ), array( 'location_name' => 'locations/dash-1' ) );
+LocationRepository::delete( $fhint_dash_id );
+
 // -- Cascades --------------------------------------------------------------
 
 check_same( 4, count( OpeningHoursRepository::for_location( $location_id ) ), 'all four period rows are there before the delete' );

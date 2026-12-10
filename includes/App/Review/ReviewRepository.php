@@ -360,6 +360,45 @@ class ReviewRepository {
 	}
 
 	/**
+	 * How many reviews a listing received each month since a date.
+	 *
+	 * Months are calendar months in UTC, the zone `reviewed_at` is stored
+	 * in. Reviews their authors removed are left out, as in the rating.
+	 *
+	 * @param string $location_name Google location resource name.
+	 * @param string $since         MySQL UTC datetime; the first moment counted.
+	 * @return array<string,int> 'YYYY-MM' => count, only months with reviews.
+	 */
+	public static function monthly_counts( $location_name, $since ) {
+		global $wpdb;
+
+		if ( ! self::table_exists() || '' === (string) $location_name ) {
+			return array();
+		}
+
+		$table = esc_sql( Tables::name( Tables::REVIEWS ) );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from Tables::name(); values go through prepare().
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT DATE_FORMAT( reviewed_at, '%%Y-%%m' ) AS month, COUNT(*) AS total FROM {$table} WHERE location_name = %s AND removed_at IS NULL AND reviewed_at >= %s GROUP BY month",
+				(string) $location_name,
+				(string) $since
+			),
+			ARRAY_A
+		);
+
+		$counts = array();
+
+		foreach ( (array) $rows as $row ) {
+			$counts[ (string) $row['month'] ] = (int) $row['total'];
+		}
+
+		return $counts;
+	}
+
+	/**
 	 * When Google last answered for these reviews.
 	 *
 	 * @param string $location_name Google location resource name, or ''.

@@ -3,8 +3,10 @@ import { baseApi, withQuery } from "./baseApi";
 /**
  * GET /dashboard.
  *
- * Read-only, and never measures: it reports the stored audit. Tagged
- * "Audit" so running or fixing an audit refreshes the card in place.
+ * Read-only, and never measures or contacts Google: it reports the stored
+ * audit, the profile checklist and the stored reviews. Tagged so that
+ * whatever changes those figures — an audit, a profile save, a review
+ * reply, a published post — refreshes the dashboard in place.
  */
 export const dashboardApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -15,7 +17,7 @@ export const dashboardApi = baseApi.injectEndpoints({
           ? withQuery("/dashboard", { location_id: locationId })
           : "/dashboard",
       transformResponse: (response) => response?.data ?? null,
-      providesTags: ["Audit"],
+      providesTags: ["Audit", "Dashboard", "Reviews", "Posts"],
     }),
   }),
 });

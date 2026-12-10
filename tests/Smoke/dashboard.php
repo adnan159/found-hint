@@ -158,4 +158,28 @@ check_same( 6, $dirty['delta'], 'runs with no usable completion time are skipped
 $edge = Trend::calculate( array( run_ago( 2, 84, 0 ), run_ago( 1, 78, 30 ) ), $now );
 check( true === $edge['covers_full_window'], 'a run exactly 30 days old covers the window' );
 
+// -- Profile completeness: "category or city in the description" ----------
+
+use FHINT\App\Dashboard\Completeness;
+use FHINT\App\Dashboard\ReviewSummary;
+
+check( Completeness::mentions( 'The best Dentist in town.', array( 'dentist', '' ) ), 'the main category counts, ignoring case' );
+check( Completeness::mentions( 'Open late in austin.', array( 'Dentist', 'Austin' ) ), 'the city counts' );
+check( ! Completeness::mentions( 'Friendly family practice.', array( 'Dentist', 'Austin' ) ), 'neither named: not mentioned' );
+check( ! Completeness::mentions( '', array( 'Dentist' ) ), 'an empty description names nothing' );
+check( ! Completeness::mentions( 'Anything at all.', array( '', '  ' ) ), 'empty words never match' );
+
+// -- Reviews per month: the last six calendar months, ending this one ------
+
+check_same(
+	array( '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09' ),
+	ReviewSummary::month_keys( $now ),
+	'six months, oldest first, ending with the current one'
+);
+check_same(
+	array( '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03' ),
+	ReviewSummary::month_keys( strtotime( '2026-03-31 23:00:00 UTC' ) ),
+	'the months cross the year boundary'
+);
+
 finish( 'Dashboard trend' );

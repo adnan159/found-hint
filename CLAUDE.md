@@ -419,6 +419,11 @@ What went, where the code is, and the rules a returning feature must meet
 are in [`docs/REMOVED-FEATURES.md`](docs/REMOVED-FEATURES.md). Update its
 status table as each one returns.
 
+**Dashboard rebuild:** roadmap, phases and open decisions in
+[`docs/DASHBOARD-PLAN.md`](docs/DASHBOARD-PLAN.md). The ranking-grid cards
+and the SEO audit card come later (the audit is not finished); no card
+there may be locked, badged PRO or quota-limited.
+
 - **No Premium code in this plugin** — no Premium screens, hidden or not, no
   feature flags read from Premium, no licence state, no Premium REST client
   code, no settings keys or tables that only Premium uses.

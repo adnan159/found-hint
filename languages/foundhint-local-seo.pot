@@ -13,31 +13,31 @@ msgstr ""
 msgid "You must be logged in to do that."
 msgstr ""
 
-#: includes/API/AbstractController.php:56 includes/App/Google/Connection.php:204
+#: includes/API/AbstractController.php:56 includes/App/Google/Connection.php:182
 msgid "You do not have permission to manage this."
 msgstr ""
 
-#: includes/API/AbstractController.php:84
-msgid "Connect your Google Business Profile first. Your business details can only be changed while Google is connected."
+#: includes/API/AbstractController.php:85
+msgid "Connect your Google Business Profile first."
 msgstr ""
 
-#: includes/API/AbstractController.php:126
+#: includes/API/AbstractController.php:127
 msgid "Some of the submitted values are not valid."
 msgstr ""
 
-#: includes/API/AbstractController.php:142 includes/App/Profile/Profile.php:374
+#: includes/API/AbstractController.php:143 includes/App/Profile/Profile.php:296
 msgid "Create the business profile first."
 msgstr ""
 
-#: includes/API/AbstractController.php:156
+#: includes/API/AbstractController.php:157
 msgid "That item could not be found."
 msgstr ""
 
-#: includes/API/AbstractController.php:169 includes/App/Profile/Profile.php:387
+#: includes/API/AbstractController.php:170 includes/App/Profile/Profile.php:309
 msgid "The changes could not be saved."
 msgstr ""
 
-#: includes/API/AbstractController.php:186 includes/App/Profile/Sections/Services.php:186
+#: includes/API/AbstractController.php:187 includes/App/Profile/Sections/Services.php:186
 msgid "This site allows up to %d of these."
 msgstr ""
 
@@ -351,100 +351,104 @@ msgstr ""
 msgid "Google refused the request as over quota. On a new project this normally means Google has not approved it for the Business Profile APIs yet; on an approved one it means too many requests just now."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:132
+#: includes/App/Google/ConnectService.php:136
 msgid "No connect service is configured for this site."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:159
+#: includes/App/Google/ConnectService.php:163
 msgid "The connect service did not start a sign-in. Please try again."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:225
+#: includes/App/Google/ConnectService.php:230
 msgid "That sign-in has expired. Start again from this screen."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:233
+#: includes/App/Google/ConnectService.php:238
 msgid "That sign-in does not match the one this site started."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:244
+#: includes/App/Google/ConnectService.php:249
 msgid "This sign-in was started by a different user."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:270
+#: includes/App/Google/ConnectService.php:275
 msgid "The connect service returned no access token."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:292
+#: includes/App/Google/ConnectService.php:297
 msgid "There is no refresh token to renew."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:323
+#: includes/App/Google/ConnectService.php:328
 msgid "FoundHint\\'s connect service could not be reached. Please try again in a moment."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:372
+#: includes/App/Google/ConnectService.php:377
 msgid "Google has withdrawn this connection. Connect again."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:374
+#: includes/App/Google/ConnectService.php:379
 msgid "FoundHint\\'s connect service is busy. Try again in a minute."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:376
+#: includes/App/Google/ConnectService.php:381
 msgid "That sign-in has already been completed or has expired. Start again."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:381
+#: includes/App/Google/ConnectService.php:386
 msgid "The connect service refused this site\\'s return address. Check the site address in Settings → General."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:383
+#: includes/App/Google/ConnectService.php:388
 msgid "The connect service needs this site to be served over https before it can connect."
 msgstr ""
 
-#: includes/App/Google/ConnectService.php:390
+#: includes/App/Google/ConnectService.php:395
 msgid "FoundHint\\'s connect service refused the request."
 msgstr ""
 
-#: includes/App/Google/Connection.php:87
-msgid "Google\\'s return reached this site carrying: %s"
-msgstr ""
-
-#: includes/App/Google/Connection.php:226 includes/App/Google/Connection.php:250 includes/App/Google/OAuth.php:165 includes/App/Google/OAuth.php:174
-msgid "That sign-in could not be verified. Please try connecting again."
-msgstr ""
-
-#: includes/App/Google/Connection.php:234 includes/App/Google/Connection.php:266
+#: includes/App/Google/Connection.php:209 includes/App/Google/Connection.php:234
 msgid "Access was declined on the Google consent screen. Nothing has changed."
 msgstr ""
 
-#: includes/App/Google/Connection.php:235
+#: includes/App/Google/Connection.php:210
 msgid "The sign-in did not complete. Please try again."
 msgstr ""
 
-#: includes/App/Google/Connection.php:273
+#: includes/App/Google/Connection.php:241
 msgid "Google did not return an authorization code."
 msgstr ""
 
-#: includes/App/Google/Connection.php:296 includes/App/Google/Connection.php:435
+#: includes/App/Google/Connection.php:264 includes/App/Google/Connection.php:424
 msgid "Connected to Google Business Profile."
 msgstr ""
 
-#: includes/App/Google/Connection.php:335
+#: includes/App/Google/Connection.php:303
 msgid "Disconnected from Google Business Profile."
 msgstr ""
 
-#: includes/App/Google/Connection.php:336
+#: includes/App/Google/Connection.php:304
 msgid "Disconnected locally; Google did not confirm the revocation."
 msgstr ""
 
-#: includes/App/Google/Connection.php:357
+#: includes/App/Google/Connection.php:325
 msgid "Connect your Google account first."
 msgstr ""
 
-#: includes/App/Google/Connection.php:387
+#: includes/App/Google/Connection.php:355
 msgid "Google rejected the stored grant; the connection was cleared."
+msgstr ""
+
+#: includes/App/Google/Connection.php:463
+msgid "That sign-in could not be verified. Please start connecting again from the FoundHint Google screen."
+msgstr ""
+
+#: includes/App/Google/Connection.php:464
+msgid "Sign-in not verified"
+msgstr ""
+
+#: includes/App/Google/Connection.php:468
+msgid "Back to FoundHint"
 msgstr ""
 
 #: includes/App/Google/Import.php:133
@@ -527,6 +531,10 @@ msgstr ""
 
 #: includes/App/Google/OAuth.php:158
 msgid "That sign-in could not be verified."
+msgstr ""
+
+#: includes/App/Google/OAuth.php:165 includes/App/Google/OAuth.php:174
+msgid "That sign-in could not be verified. Please try connecting again."
 msgstr ""
 
 #: includes/App/Google/OAuth.php:178
@@ -719,11 +727,11 @@ msgstr ""
 msgid "Attributes and photos were read from Google."
 msgstr ""
 
-#: includes/App/Profile/Profile.php:91 src/admin/lib/errors.js:420
+#: includes/App/Profile/Profile.php:87 src/admin/lib/errors.js:420
 msgid "That location no longer exists."
 msgstr ""
 
-#: includes/App/Profile/Profile.php:209
+#: includes/App/Profile/Profile.php:130
 msgid "That is not a section of the profile."
 msgstr ""
 
@@ -765,23 +773,11 @@ msgid_plural "%d reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/components/GoogleRequired.jsx:18
-msgid "Connect Google to see your details"
-msgstr ""
-
-#: src/admin/components/GoogleRequired.jsx:22
-msgid "Your business details come from your Google Business Profile. Connect it to show them here and edit them. Until then the fields stay empty."
-msgstr ""
-
-#: src/admin/components/GoogleRequired.jsx:29 src/admin/pages/dashboard/components/GetStarted.jsx:288
-msgid "Could not start the Google sign-in"
-msgstr ""
-
 #: src/admin/components/GoogleSignInButton.jsx:47 src/admin/pages/google/index.jsx:602
 msgid "Continue with Google"
 msgstr ""
 
-#: src/admin/components/Hint.jsx:30 src/admin/pages/business/index.jsx:176 src/admin/pages/google/components/ImportFromGoogle.jsx:47 src/admin/pages/profile/components/InfoSection.jsx:38 src/admin/pages/profile/components/publish/labels.js:10 src/admin/pages/setup/components/BusinessStep.jsx:93
+#: src/admin/components/Hint.jsx:30 src/admin/pages/business/index.jsx:157 src/admin/pages/google/components/ImportFromGoogle.jsx:47 src/admin/pages/profile/components/InfoSection.jsx:38 src/admin/pages/profile/components/publish/labels.js:10 src/admin/pages/setup/components/BusinessStep.jsx:93
 msgid "Business name"
 msgstr ""
 
@@ -841,7 +837,7 @@ msgstr ""
 msgid "On Google, not set up here yet. Opening it brings its details across."
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:32 src/admin/pages/dashboard/index.jsx:126 src/admin/pages/dashboard/index.jsx:151
+#: src/admin/layouts/root/components/Sidebar.jsx:32 src/admin/pages/dashboard/components/DashboardSkeleton.jsx:12 src/admin/pages/dashboard/index.jsx:44
 msgid "Dashboard"
 msgstr ""
 
@@ -849,7 +845,7 @@ msgstr ""
 msgid "Setup"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:42 src/admin/pages/audit/index.jsx:40 src/admin/pages/business/index.jsx:147 src/admin/pages/dashboard/index.jsx:256 src/admin/pages/setup/index.jsx:73
+#: src/admin/layouts/root/components/Sidebar.jsx:42 src/admin/pages/audit/index.jsx:40 src/admin/pages/business/index.jsx:133 src/admin/pages/dashboard/components/StatRow.jsx:27 src/admin/pages/setup/index.jsx:73
 msgid "Business"
 msgstr ""
 
@@ -1379,7 +1375,7 @@ msgstr ""
 msgid "Hours"
 msgstr ""
 
-#: src/admin/pages/audit/index.jsx:44 src/admin/pages/business/index.jsx:350 src/admin/pages/google/components/ImportFromGoogle.jsx:55 src/admin/pages/profile/components/InfoSection.jsx:88 src/admin/pages/profile/components/publish/labels.js:12 src/admin/pages/setup/components/BusinessStep.jsx:177
+#: src/admin/pages/audit/index.jsx:44 src/admin/pages/business/index.jsx:331 src/admin/pages/google/components/ImportFromGoogle.jsx:55 src/admin/pages/profile/components/InfoSection.jsx:88 src/admin/pages/profile/components/publish/labels.js:12 src/admin/pages/setup/components/BusinessStep.jsx:177
 msgid "Website"
 msgstr ""
 
@@ -1493,240 +1489,124 @@ msgid_plural "%d things to look at, most urgent first."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/pages/business/index.jsx:133
+#: src/admin/pages/business/index.jsx:119
 msgid "Business details saved."
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:148
+#: src/admin/pages/business/index.jsx:134
 msgid "The details customers and search engines see. Everything else in FoundHint reads from here, so it only needs entering once."
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:167 src/admin/pages/profile/components/publish/labels.js:5 src/admin/pages/setup/components/DoneStep.jsx:6
+#: src/admin/pages/business/index.jsx:148 src/admin/pages/profile/components/publish/labels.js:5 src/admin/pages/setup/components/DoneStep.jsx:6
 msgid "Business details"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:168
+#: src/admin/pages/business/index.jsx:149
 msgid "How your business is identified."
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:189
+#: src/admin/pages/business/index.jsx:170
 msgid "The name customers know you by."
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:199
+#: src/admin/pages/business/index.jsx:180
 msgid "Legal name"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:211
+#: src/admin/pages/business/index.jsx:192
 msgid "Only if it differs from the trading name."
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:221 src/admin/pages/google/components/ImportFromGoogle.jsx:65 src/admin/pages/setup/components/BusinessStep.jsx:113
+#: src/admin/pages/business/index.jsx:202 src/admin/pages/google/components/ImportFromGoogle.jsx:65 src/admin/pages/setup/components/BusinessStep.jsx:113
 msgid "Business type"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:244 src/admin/pages/setup/components/BusinessStep.jsx:125
+#: src/admin/pages/business/index.jsx:225 src/admin/pages/setup/components/BusinessStep.jsx:125
 msgid "Choose a type"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:261
+#: src/admin/pages/business/index.jsx:242
 msgid "Used in your structured data."
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:268
+#: src/admin/pages/business/index.jsx:249
 msgid "Primary category"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:280
+#: src/admin/pages/business/index.jsx:261
 msgid "In your own words, e.g. Grocery Store."
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:293 src/admin/pages/google/components/ImportFromGoogle.jsx:57 src/admin/pages/posts/components/composer/WritingFields.jsx:64 src/admin/pages/profile/components/publish/labels.js:11 src/admin/pages/profile/components/services/ServiceDescriptionField.jsx:17
+#: src/admin/pages/business/index.jsx:274 src/admin/pages/google/components/ImportFromGoogle.jsx:57 src/admin/pages/posts/components/composer/WritingFields.jsx:64 src/admin/pages/profile/components/publish/labels.js:11 src/admin/pages/profile/components/services/ServiceDescriptionField.jsx:17
 msgid "Description"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:302
+#: src/admin/pages/business/index.jsx:283
 msgid "A short summary of what you do and who you serve."
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:313
+#: src/admin/pages/business/index.jsx:294
 msgid "Contact"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:314
+#: src/admin/pages/business/index.jsx:295
 msgid "Locations can override these; leave a location's field empty to use the business value."
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:322 src/admin/pages/google/components/BusinessProfiles.jsx:153 src/admin/pages/google/components/ImportFromGoogle.jsx:51 src/admin/pages/setup/components/BusinessStep.jsx:149
+#: src/admin/pages/business/index.jsx:303 src/admin/pages/google/components/BusinessProfiles.jsx:153 src/admin/pages/google/components/ImportFromGoogle.jsx:51 src/admin/pages/setup/components/BusinessStep.jsx:149
 msgid "Phone"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:336 src/admin/pages/setup/components/BusinessStep.jsx:163
+#: src/admin/pages/business/index.jsx:317 src/admin/pages/setup/components/BusinessStep.jsx:163
 msgid "Email"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:369
+#: src/admin/pages/business/index.jsx:350
 msgid "Presentation"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:374
+#: src/admin/pages/business/index.jsx:355
 msgid "Logo URL"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:391
+#: src/admin/pages/business/index.jsx:372
 msgid "Price range"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:407
+#: src/admin/pages/business/index.jsx:388
 msgid "Founded"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:425 src/admin/pages/google/components/ImportFromGoogle.jsx:67
+#: src/admin/pages/business/index.jsx:406 src/admin/pages/google/components/ImportFromGoogle.jsx:67
 msgid "Social profiles"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:426
+#: src/admin/pages/business/index.jsx:407
 msgid "Published as the profiles that belong to this business."
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:471
+#: src/admin/pages/business/index.jsx:452
 msgid "Save changes"
 msgstr ""
 
-#: src/admin/pages/business/index.jsx:475 src/admin/pages/settings/index.jsx:223
+#: src/admin/pages/business/index.jsx:456 src/admin/pages/settings/index.jsx:223
 msgid "You have unsaved changes."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/GetStarted.jsx:31
-msgid "BUILD"
+#: src/admin/pages/dashboard/components/DashboardCard.jsx:94
+msgid "This could not be loaded"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/GetStarted.jsx:32 src/admin/pages/setup/components/WelcomeStep.jsx:14
-msgid "Your details, once"
+#: src/admin/pages/dashboard/components/DashboardCard.jsx:108 src/admin/pages/profile/components/PublishDialog.jsx:145 src/admin/pages/setup/google.jsx:323 src/admin/pages/setup/google.jsx:476
+msgid "Try again"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/GetStarted.jsx:34 src/admin/pages/setup/components/WelcomeStep.jsx:15
-msgid "Name, address, hours and services live in one place."
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:40
-msgid "CONNECT"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:41
-msgid "Link Google"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:43
-msgid "See exactly how Google shows your business today."
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:49
-msgid "OPTIMIZE"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:50
-msgid "Fix what matters"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:52
-msgid "A short list of problems, most important first."
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:58
-msgid "TRACK"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:59
-msgid "Watch it improve"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:61
-msgid "See where you appear when people search nearby."
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:85
-msgid "Welcome to FoundHint"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:92 src/admin/pages/setup/index.jsx:26
-msgid "Make sure customers find you"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:95
-msgid "Set up your business details, connect your Google Business Profile, fix what is holding you back, and see where you show up when people search nearby — all from one place."
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:106 src/admin/pages/setup/components/WelcomeStep.jsx:51
-msgid "Get started"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:131
-msgid "Takes about 5 minutes. You can change anything later."
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:172
-msgid "Do you already have a Google Business Profile?"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:178
-msgid "A Google Business Profile is the business listing that shows up on Google Search and Google Maps — with your hours, phone number and reviews. If you are not sure, choose No and we will help you prepare one."
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:187
-msgid "Option A"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:188
-msgid "Yes, I have a Google Business Profile"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:192
-msgid "Connect it and we will bring your business name, address, hours and services into FoundHint so you do not have to type them twice."
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:197
-msgid "Import your existing details"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:198
-msgid "Compare Google with your website"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:199
-msgid "Keep both in step from here on"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:212
-msgid "Option B"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:213
-msgid "No, I don't have one"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:214
-msgid "Create one on Google first — FoundHint works from your Google Business Profile. Once it is set up, come back here and connect it."
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:219
-msgid "Creating one on Google is free"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:220
-msgid "Google checks the business is yours"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:221
-msgid "Then connect it here"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:239
-msgid "Create one on Google"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/GetStarted.jsx:285
+#: src/admin/pages/dashboard/components/GetStarted.jsx:36
 msgid "Getting started"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/GetStarted.jsx:39
+msgid "Could not start the Google sign-in"
 msgstr ""
 
 #: src/admin/pages/dashboard/components/GoogleCard.jsx:66 src/admin/pages/google/components/BusinessProfiles.jsx:93
@@ -1777,7 +1657,7 @@ msgstr ""
 msgid "Read from Google"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/GoogleCard.jsx:146 src/admin/pages/dashboard/index.jsx:312
+#: src/admin/pages/dashboard/components/GoogleCard.jsx:146 src/admin/pages/dashboard/components/StatRow.jsx:82
 msgid "Manage"
 msgstr ""
 
@@ -1857,76 +1737,208 @@ msgstr ""
 msgid "Run your first check"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:84
-msgid "Add your business name"
-msgstr ""
-
-#: src/admin/pages/dashboard/index.jsx:90
-msgid "Add a phone number or email"
-msgstr ""
-
-#: src/admin/pages/dashboard/index.jsx:96
-msgid "Add your website"
-msgstr ""
-
-#: src/admin/pages/dashboard/index.jsx:102
-msgid "Add your address"
-msgstr ""
-
-#: src/admin/pages/dashboard/index.jsx:108
-msgid "Set your opening hours"
-msgstr ""
-
-#: src/admin/pages/dashboard/index.jsx:114
-msgid "List what you offer"
-msgstr ""
-
-#: src/admin/pages/dashboard/index.jsx:152
-msgid "What you have told FoundHint about your business so far."
-msgstr ""
-
-#: src/admin/pages/dashboard/index.jsx:171 src/admin/pages/dashboard/index.jsx:196
+#: src/admin/pages/dashboard/components/SetupProgressCard.jsx:21 src/admin/pages/dashboard/components/SetupProgressCard.jsx:46
 msgid "Setup progress"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:176 src/admin/pages/setup/google.jsx:402
+#: src/admin/pages/dashboard/components/SetupProgressCard.jsx:26 src/admin/pages/setup/google.jsx:402
 msgid "%1$d of %2$d steps done"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:188
+#: src/admin/pages/dashboard/components/SetupProgressCard.jsx:38
 msgid "%d%%"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:226
+#: src/admin/pages/dashboard/components/SetupProgressCard.jsx:83
 msgid " — done"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:227
+#: src/admin/pages/dashboard/components/SetupProgressCard.jsx:84
 msgid " — still to do"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:236
+#: src/admin/pages/dashboard/components/SetupProgressCard.jsx:93
 msgid "Do this"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:261
+#: src/admin/pages/dashboard/components/StatRow.jsx:32
 msgid "%d%% complete"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:264
+#: src/admin/pages/dashboard/components/StatRow.jsx:35
 msgid "Not started"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:270
+#: src/admin/pages/dashboard/components/StatRow.jsx:41
 msgid "Locations"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:273 src/admin/pages/dashboard/index.jsx:283
+#: src/admin/pages/dashboard/components/StatRow.jsx:44 src/admin/pages/dashboard/components/StatRow.jsx:54
 msgid "%d added"
 msgstr ""
 
-#: src/admin/pages/dashboard/index.jsx:280 src/admin/pages/google/components/ImportFromGoogle.jsx:71 src/admin/pages/profile/components/publish/labels.js:21 src/admin/pages/profile/tabs.jsx:192 src/admin/pages/setup/components/DoneStep.jsx:9 src/admin/pages/setup/google.jsx:38
+#: src/admin/pages/dashboard/components/StatRow.jsx:51 src/admin/pages/google/components/ImportFromGoogle.jsx:71 src/admin/pages/profile/components/publish/labels.js:21 src/admin/pages/profile/tabs.jsx:192 src/admin/pages/setup/components/DoneStep.jsx:9 src/admin/pages/setup/google.jsx:38
 msgid "Services"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:25
+msgid "Do you already have a Google Business Profile?"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:31
+msgid "A Google Business Profile is the business listing that shows up on Google Search and Google Maps — with your hours, phone number and reviews. If you are not sure, choose No and we will help you prepare one."
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:40
+msgid "Option A"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:41
+msgid "Yes, I have a Google Business Profile"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:45
+msgid "Connect it and we will bring your business name, address, hours and services into FoundHint so you do not have to type them twice."
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:50
+msgid "Import your existing details"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:51
+msgid "Compare Google with your website"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:52
+msgid "Keep both in step from here on"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:65
+msgid "Option B"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:66
+msgid "No, I don't have one"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:67
+msgid "Enter your business details here instead. FoundHint builds your schema and audit from them, and you can connect a Google Business Profile any time later."
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:72
+msgid "Name, address, hours and services"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:73
+msgid "Schema and audit work straight away"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:74
+msgid "Connect Google whenever you like"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:82
+msgid "Enter details by hand"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Decision.jsx:98
+msgid "Create one on Google"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Welcome.jsx:30
+msgid "Welcome to FoundHint"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Welcome.jsx:37 src/admin/pages/setup/index.jsx:26
+msgid "Make sure customers find you"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Welcome.jsx:40
+msgid "Set up your business details, connect your Google Business Profile, fix what is holding you back, and see where you show up when people search nearby — all from one place."
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Welcome.jsx:51 src/admin/pages/setup/components/WelcomeStep.jsx:51
+msgid "Get started"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/getstarted/Welcome.jsx:76
+msgid "Takes about 5 minutes. You can change anything later."
+msgstr ""
+
+#: src/admin/pages/dashboard/index.jsx:45
+msgid "What you have told FoundHint about your business so far."
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:9
+msgid "BUILD"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:10 src/admin/pages/setup/components/WelcomeStep.jsx:14
+msgid "Your details, once"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:12 src/admin/pages/setup/components/WelcomeStep.jsx:15
+msgid "Name, address, hours and services live in one place."
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:18
+msgid "CONNECT"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:19
+msgid "Link Google"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:21
+msgid "See exactly how Google shows your business today."
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:27
+msgid "OPTIMIZE"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:28
+msgid "Fix what matters"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:30
+msgid "A short list of problems, most important first."
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:36
+msgid "TRACK"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:37
+msgid "Watch it improve"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/getStarted.js:39
+msgid "See where you appear when people search nearby."
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/setupSteps.js:20
+msgid "Add your business name"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/setupSteps.js:26
+msgid "Add a phone number or email"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/setupSteps.js:32
+msgid "Add your website"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/setupSteps.js:38
+msgid "Add your address"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/setupSteps.js:44
+msgid "Set your opening hours"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/setupSteps.js:50
+msgid "List what you offer"
 msgstr ""
 
 #: src/admin/pages/google/components/BusinessProfiles.jsx:30
@@ -3125,7 +3137,7 @@ msgstr ""
 msgid "Not saved"
 msgstr ""
 
-#: src/admin/pages/profile/components/ProfileTabs.jsx:62
+#: src/admin/pages/profile/components/ProfileTabs.jsx:59
 msgid "Profile sections"
 msgstr ""
 
@@ -3151,10 +3163,6 @@ msgstr ""
 
 #: src/admin/pages/profile/components/PublishDialog.jsx:107
 msgid "Sent to Google. It can take a few minutes to show on your listing."
-msgstr ""
-
-#: src/admin/pages/profile/components/PublishDialog.jsx:145 src/admin/pages/setup/google.jsx:323 src/admin/pages/setup/google.jsx:476
-msgid "Try again"
 msgstr ""
 
 #: src/admin/pages/profile/components/Section.jsx:19
@@ -3785,15 +3793,15 @@ msgstr ""
 msgid "Up to date with Google."
 msgstr ""
 
-#: src/admin/pages/profile/index.jsx:108
+#: src/admin/pages/profile/index.jsx:107
 msgid "You have unsaved changes for this location. Switch and discard them?"
 msgstr ""
 
-#: src/admin/pages/profile/index.jsx:141
+#: src/admin/pages/profile/index.jsx:140
 msgid "Save your changes first."
 msgstr ""
 
-#: src/admin/pages/profile/index.jsx:166
+#: src/admin/pages/profile/index.jsx:165
 msgid "Your profile could not be loaded"
 msgstr ""
 
