@@ -18,7 +18,7 @@ counted against a quota.
 | A | Header row | "A snapshot of how this profile is doing…", *Updated 2 hours ago*, **Refresh**, **Quick post** | Local; Quick post opens Posts | Phase 1 |
 | B | Auto-post banner | Switch + "Configure" for queued posts | Post scheduling | **Not in free** — scheduling is a removed Premium feature |
 | C | Grid visibility | Mini heat map, % of points at rank 1 / 2–5 / 6–10 / 11–20, change vs last scan | Ranking grid | **Later** (grid) |
-| D | Customer activity | Profile views, Calls, Direction requests, Website clicks; ranges 7D 30D 3M 6M 1Y 18M 24M 36M Custom; % vs previous period; "N of M days reported"; Google-delay note; error + retry | Google Performance API | Phase 3 |
+| D | Customer activity | Profile views, Calls, Direction requests, Website clicks; ranges 7D 30D 3M 6M 1Y 18M Custom (design's 24M/36M dropped — no stored history); % vs previous period; "N of M days reported"; Google-delay note; error + retry | Google Performance API | Phase 3 |
 | E | Activity trend | Line chart of the four series, toggles, ranges, hover tooltip, weekly points past 92 days; **Raw data** dialog with **Export CSV** | Google Performance API | Phase 3 |
 | F | Visibility Score + trend | 0–100 composite: rank 40%, action rate 30%, completeness 20%, reviews 10%; monthly bars since joining | Needs grid rank | **Later** (grid) |
 | G | Profile completeness | Ring %, label (Poor / Good / Almost there / Complete), missing items with **Fix**, the full checklist (18 items; design has 22) | Local profile + posts | Phase 1 |
@@ -125,35 +125,45 @@ blanks the page.
 
 ### Phase 3 — Google performance data (D, E)
 
-**New Google API: Business Profile Performance API.** Same OAuth scope
-(`business.manage`); the API must be enabled on FoundHint Connect's Google
-project and on any site's own Google client.
+**New Google API: Business Profile Performance API** — enabled on
+FoundHint Connect's project (2026-12-11); a site's own Google client needs
+it enabled too. Same OAuth scope (`business.manage`). Free; the limit is
+the project's quota, shared by every site on FoundHint Connect.
 
-1. **Client** — `App/Google/Performance.php`:
+Checked against the real API (2026-12-11): every requested day comes back;
+a day with nothing in it has **no `value`** (not "0"); the newest ~3 days
+are empty because Google reports late; one request covers 500+ days.
+
+**No table (decided).** Google is the store; the plugin keeps the last
+answer in a transient.
+
+1. **Client** — `App/Google/Performance.php` (built):
    `locations/{id}:fetchMultiDailyMetricsTimeSeries` for
    `BUSINESS_IMPRESSIONS_{DESKTOP,MOBILE}_{MAPS,SEARCH}` (summed into
-   *Profile views*), `CALL_CLICKS`, `BUSINESS_DIRECTION_REQUESTS`,
-   `WEBSITE_CLICKS`.
-2. **Storage** — new table `fhint_performance_daily` (location, date,
-   metric, value; unique on the three), so the dashboard never waits on
-   Google and history builds up beyond what Google keeps. dbDelta rules
-   and the 767-byte index check apply.
-3. **Reading** — a daily WP-Cron job per linked location fills the last
-   days; the first link backfills as far as Google allows. **Refresh** can
-   start a read, rate-limited. Never on a front-end request.
-4. **Gaps** — Google reports a few days late and leaves the newest days
-   empty: store "not reported" apart from 0, show "N of M days reported"
-   and no % change when the window is partial, and the delay note
-   ("Showing Sep 1 to Sep 29, the latest available").
-5. **Ranges** — 7D 30D 3M 6M 1Y 18M Custom from launch. **24M and 36M**
-   only once stored history reaches that far; until then they are not
-   offered, rather than shown empty. (Confirm how far back Google returns
-   daily metrics — expected about 18 months.)
-6. **D — Customer activity** cards with % vs the previous period of the
-   same length; **E — Activity trend** chart (daily up to 92 days, weekly
-   beyond), series toggles, keyboard-reachable tooltip, **Raw data**
-   dialog and **Export CSV** (formula-safe cells, as the reviews export).
-7. REST `GET /fhint/v1/dashboard/activity?range=&from=&to=&location_id=`.
+   *Profile views*, `App/Performance/Metrics.php`), `CALL_CLICKS`,
+   `BUSINESS_DIRECTION_REQUESTS`, `WEBSITE_CLICKS`.
+2. **Cache** — one read per listing covers the last 18 months; the parsed
+   days are kept in a transient for 12 hours, and every range is worked
+   out from that. Switching ranges never calls Google. **Refresh** reads
+   again, at most once an hour. Read from an admin REST request only —
+   never a front-end request, no cron job.
+3. **Gaps** — "reported up to" is the newest day with a value for any
+   metric; later days are "not reported yet", earlier empty days are 0.
+   No delay note on the dashboard (removed at the owner's request,
+   2026-12-11): every window simply ends on the newest reported day.
+4. **Ranges** — 7D 30D 3M 6M 1Y 18M and Custom, all inside the 18 months.
+   **24M and 36M are dropped** (they need stored history). % change is
+   shown only when the previous period of the same length also fits in
+   the 18 months (so not for 1Y or 18M).
+5. **D — Customer activity** cards with % vs the previous period;
+   **E — Activity trend** chart (daily up to 92 days, weekly beyond),
+   series toggles, keyboard-reachable tooltip, **Raw data** dialog and
+   **Export CSV** (formula-safe cells, as the reviews export).
+6. REST `GET /fhint/v1/dashboard/activity?range=&from=&to=&location_id=`
+   (reads the cache, filling it on a miss) and
+   `POST /fhint/v1/dashboard/activity/refresh` (rate-limited).
+7. **Without Google** — both cards say so in words and link to the Google
+   screen; no sample data.
 8. **Readme** — add the Performance API to *External services* (what is
    sent, when, which endpoint), as the review requires.
 
@@ -174,8 +184,8 @@ project and on any site's own Google client.
    focus to the heading; no status by colour alone (chips carry text).
 2. Responsive at WordPress's narrow admin widths.
 3. Tests: smoke tests for the completeness checklist, task rules, range
-   and change maths, partial-window rules; database suite for the new
-   tables; mutation-check each.
+   and change maths, partial-window rules; database suite for the cache
+   and the routes, with Google answered in-process; mutation-check each.
 4. Clean WordPress install with `WP_DEBUG` + `SCRIPT_DEBUG`, Plugin Check
    on the installed `foundhint-local-seo/` folder, then release.
 
@@ -200,9 +210,11 @@ Taken 2026-12-11 (the owner asked for the defaults):
 3. **Products, Menu, Reservation and Order links** are dropped from the
    checklist: Google's API has no products, and the other three are not
    stored. The checklist has 18 items.
-4. **New tables:** one, `fhint_performance_daily` (Phase 3). Search terms
-   are cached, not stored. Snoozed and dismissed tasks live in user meta.
-5. **Daily history** is kept for 36 months, then pruned.
+4. **No new tables.** Performance figures (Phase 3) and search terms
+   (Phase 4) are read from Google and cached in transients. Snoozed and
+   dismissed tasks live in user meta. (Changed 2026-12-11: the planned
+   `fhint_performance_daily` table was dropped at the owner's request.)
+5. **History** is what Google keeps (about 18 months); nothing is stored.
 6. **Audit card:** text-only "coming soon" (option C) until the audit is
    finished.
 
@@ -216,7 +228,7 @@ dashboard tasks, or two; and whether a Recommendations screen exists.
 | 0 Prepare | **Done** (2026-12-11): split into `hooks/`, `lib/`, `components/getstarted/`; shared `DashboardCard` frame; rendered output unchanged except 6 class names (`size-[17px]` → `size-4.25`, same size). `GoogleCard` (183 lines) and `ScoreCard` (323) are replaced in Phase 1. |
 | 1 Local cards (A, G, H) + L "coming soon" | **Done** (2026-12-11). Server: `App\Dashboard\Completeness`, `App\Dashboard\ReviewSummary`, `ReviewRepository::monthly_counts()`, `GET /dashboard` gains `completeness` and `reviews`. Admin: `HeaderRow` (Google status, Updated, Refresh, Quick post), `completeness/`, `reviews/` (reply uses the Reviews screen's `ReplyDialog`), `AuditComingSoon`. Removed from the dashboard: the audit score card, Setup progress, the Google card (its status is now in the header row) and the Business / Locations / Services counts. Both cards come from one request, so a failed read shows the error on both. Tests: smoke (`mentions`, `month_keys`), database (no listing, linked listing, removed reviews, recent posts, the route), each mutation-checked. |
 | 2 To-do (J) | Not started |
-| 3 Performance data (D, E) | Not started |
+| 3 Performance data (D, E) | **Done** (2026-12-11), no table. Server: `App/Google/Performance` (client), `App/Performance/Metrics`, `Activity` (window, period before, totals, change, points — pure), `ActivityCache` (transient, 12 h; refresh at most hourly), `ActivityReport`; routes `GET /dashboard/activity`, `POST /dashboard/activity/refresh` (`API/Activity`). Admin: `activity/` — `CustomerActivity`, `KpiCard`, `RangePicker`, `ActivityTrend`, `TrendChart` (+ `ChartTooltip`, keyboard arrows), `RawDataDialog` (CSV via the reviews export's formula-safe `csvText`), `ActivityNotice`; header Refresh also asks for a re-read. Readme *External services* names the Performance API. Tests: smoke (parse, query, from_google, windows, change, points) and `tests/Integration/activity.php` (25: cache, hourly limit, every state, guards), mutation-checked. Verified against the real API on the dev site. |
 | 4 Search terms (I) | Not started |
 | 5 Finish and release | Not started |
 | Later: full L | Waiting on the audit |

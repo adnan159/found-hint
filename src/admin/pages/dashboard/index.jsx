@@ -4,14 +4,17 @@ import AuditComingSoon from "./components/AuditComingSoon";
 import DashboardSkeleton from "./components/DashboardSkeleton";
 import GetStarted from "./components/GetStarted";
 import HeaderRow from "./components/HeaderRow";
+import ActivityTrend from "./components/activity/ActivityTrend";
+import CustomerActivity from "./components/activity/CustomerActivity";
 import CompletenessCard from "./components/completeness/CompletenessCard";
 import ReviewsCard from "./components/reviews/ReviewsCard";
 import useDashboardData from "./hooks/useDashboardData";
 
 /**
  * The dashboard, rebuilt to the "FoundHint Dashboard" design in phases — see
- * docs/DASHBOARD-PLAN.md. Phase 1: the header row, profile completeness, the
- * reviews card and the audit's "coming soon" card.
+ * docs/DASHBOARD-PLAN.md: the header row, Customer activity and Activity
+ * trend (Google's performance data), profile completeness, the reviews card
+ * and the audit's "coming soon" card.
  *
  * Cards only ever show real, stored data: a card with an invented number
  * would be indistinguishable from a real reading, and nobody would know not
@@ -26,6 +29,7 @@ export default function DashboardPage() {
     isError,
     isFetching,
     refetch,
+    refresh,
     updatedAt,
   } = useDashboardData();
 
@@ -49,8 +53,11 @@ export default function DashboardPage() {
         google={google}
         updatedAt={updatedAt}
         isFetching={isFetching}
-        onRefresh={refetch}
+        onRefresh={refresh}
       />
+
+      <CustomerActivity />
+      <ActivityTrend />
 
       <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:lg:grid-cols-2">
         <CompletenessCard

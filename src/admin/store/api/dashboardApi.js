@@ -19,7 +19,36 @@ export const dashboardApi = baseApi.injectEndpoints({
       transformResponse: (response) => response?.data ?? null,
       providesTags: ["Audit", "Dashboard", "Reviews", "Posts"],
     }),
+
+    // Customer activity and the activity trend, from Google's Business
+    // Profile Performance API through the server's 12-hour cache. Reads
+    // Google only when nothing is cached; changing range never does.
+    getActivity: builder.query({
+      query: ({ locationId = 0, range = "30D", from = "", to = "" }) =>
+        withQuery("/dashboard/activity", {
+          location_id: locationId,
+          range,
+          ...(range === "custom" ? { from, to } : {}),
+        }),
+      transformResponse: (response) => response?.data ?? null,
+      providesTags: ["Activity"],
+    }),
+
+    // Read Google again (the server allows it once an hour).
+    refreshActivity: builder.mutation({
+      query: ({ locationId = 0 } = {}) => ({
+        url: "/dashboard/activity/refresh",
+        method: "POST",
+        body: { location_id: locationId },
+      }),
+      transformResponse: (response) => response?.data ?? null,
+      invalidatesTags: (result) => (result?.refreshed ? ["Activity"] : []),
+    }),
   }),
 });
 
-export const { useGetDashboardQuery } = dashboardApi;
+export const {
+  useGetDashboardQuery,
+  useGetActivityQuery,
+  useRefreshActivityMutation,
+} = dashboardApi;

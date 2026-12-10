@@ -1,5 +1,8 @@
 import useSelectedLocation from "@/hooks/useSelectedLocation";
-import { useGetDashboardQuery } from "@/store/api/dashboardApi";
+import {
+  useGetDashboardQuery,
+  useRefreshActivityMutation,
+} from "@/store/api/dashboardApi";
 import { useGetGoogleQuery } from "@/store/api/googleApi";
 import { useGetStartedState } from "./useGetStartedState";
 
@@ -11,7 +14,7 @@ import { useGetStartedState } from "./useGetStartedState";
  * (`GET /dashboard`), which never contacts Google.
  *
  * @return {Object} `{ dashboard, google, showGetStarted, isLoading, isError,
- *                   isFetching, refetch, updatedAt }`.
+ *                   isFetching, refetch, refresh, updatedAt }`.
  */
 export function useDashboardData() {
   const { locationId, ready } = useSelectedLocation();
@@ -31,6 +34,18 @@ export function useDashboardData() {
   const { data: google } = useGetGoogleQuery();
   const { show: showGetStarted, isLoading: loadingGetStarted } =
     useGetStartedState();
+  const [refreshActivity, { isLoading: refreshingActivity }] =
+    useRefreshActivityMutation();
+
+  // Re-read the stored figures, and ask the server to read Google's
+  // activity again — it does so at most once an hour per listing.
+  const refresh = () => {
+    refetch();
+
+    if (google?.status === "connected") {
+      refreshActivity({ locationId }).catch(() => {});
+    }
+  };
 
   return {
     dashboard,
@@ -41,8 +56,9 @@ export function useDashboardData() {
     isLoading:
       !ready || loadingGetStarted || (isFetching && !dashboard && !isError),
     isError: isError && !dashboard,
-    isFetching,
+    isFetching: isFetching || refreshingActivity,
     refetch,
+    refresh,
     updatedAt: fulfilledTimeStamp ?? null,
   };
 }

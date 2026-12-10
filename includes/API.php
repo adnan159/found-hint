@@ -7,6 +7,7 @@
 
 namespace FHINT;
 
+use FHINT\API\Activity;
 use FHINT\API\Audits;
 use FHINT\API\Business;
 use FHINT\API\Dashboard;
@@ -47,6 +48,7 @@ class API {
 	 * @return void
 	 */
 	public static function init() {
+		Activity::init();
 		Audits::init();
 		Business::init();
 		Dashboard::init();

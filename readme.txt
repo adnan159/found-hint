@@ -106,6 +106,7 @@ Reads and updates the profiles your Google account manages.
 
 * Sent: your access token, the profile ID and, when you choose, business details, photos, posts and review replies.
 * When: when you connect, import, refresh, send updates, publish a post or reply to a review, when you open the Business Profile screen (to read the current listing), and when you search for a business category (Google's category list, cached for a day).
+* Dashboard activity: when you open the FoundHint dashboard, or press Refresh there, your profile's daily views, calls, direction requests and website clicks for the last 18 months are read from the Business Profile Performance API (businessprofileperformance.googleapis.com). Sent: your access token, the profile ID and the date range. The answer is kept for 12 hours and is not stored permanently.
 * Review and profile photos shown on the Business Profile, Reviews and Posts screens are loaded from Google's servers (googleusercontent.com).
 * [Terms](https://policies.google.com/terms) | [Privacy](https://policies.google.com/privacy)
 

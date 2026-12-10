@@ -23,6 +23,7 @@ import { Skeleton } from "@/components/ui/skeleton";
  * @param {Object}          props
  * @param {string}          props.title      Card heading (an `h2`).
  * @param {Object}          [props.link]     `{ to, label }` for the "→" link.
+ * @param {React.ReactNode} [props.actions]  Controls at the right of the title row.
  * @param {boolean}         [props.isLoading] Data is still loading.
  * @param {boolean}         [props.isError]  The data could not be read.
  * @param {string}          [props.errorTitle] What failed.
@@ -35,6 +36,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function DashboardCard({
   title,
   link,
+  actions,
   isLoading = false,
   isError = false,
   errorTitle,
@@ -55,13 +57,14 @@ export function DashboardCard({
         className,
       )}
     >
-      <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2">
+      <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2.5">
         <h2
           id={headingId}
           className="fhint:m-0 fhint:font-heading fhint:text-[15px] fhint:font-bold"
         >
           {title}
         </h2>
+        {actions ? <div className="fhint:ml-auto">{actions}</div> : null}
         {link ? (
           <Link
             to={link.to}

@@ -621,6 +621,71 @@ says "+6 since Sep 10" rather than a false "+6 in the last 30 days".
 - Runs are compared **for the same location only**, and ordered by when
   they finished rather than by id.
 
+### `GET /dashboard/activity`
+
+Customer activity and the activity trend for one location
+(`App\Performance\ActivityReport`): profile views (Google's four
+impression metrics added up), calls, direction requests and website clicks,
+from Google's **Business Profile Performance API**.
+
+Args: `location_id` (default 0), `range` — `7D` `30D` `3M` `6M` `1Y` `18M`
+or `custom` (default `30D`) — and, for `custom`, `from` / `to` (`Y-m-d`).
+
+**No table.** One Google read covers the last 18 months and is kept in a
+transient for 12 hours (`ActivityCache`); every range is worked out from it,
+so changing range never calls Google. This route reads Google only when
+nothing is cached for the listing.
+
+`state` says what there is:
+
+| `state` | Meaning |
+|---|---|
+| `no_listing` | The location has no Google listing linked. |
+| `not_connected` | Nothing cached and Google is not connected. |
+| `error` | Google refused or did not answer; `message` says why. Nothing is cached. |
+| `empty` | Google has no activity for the listing yet. |
+| `ready` | The figures below. |
+
+```json
+{
+  "state": "ready",
+  "fetched_at": "2026-12-10 19:31:33",
+  "latest": "2026-12-08",
+  "earliest": "2025-06-09",
+  "ranges": ["7D", "30D", "3M", "6M", "1Y", "18M"],
+  "window": { "from": "2026-11-09", "to": "2026-12-08", "days": 30 },
+  "previous": { "from": "2026-10-10", "to": "2026-11-08", "days": 30 },
+  "totals": { "views": 127, "calls": 1, "directions": 56, "clicks": 1 },
+  "before": { "views": 158, "calls": 0, "directions": 57, "clicks": 3 },
+  "change": { "views": -19.6, "calls": null, "directions": -1.8, "clicks": -66.7 },
+  "step": "day",
+  "points": [ { "from": "2026-11-09", "to": "2026-11-09", "views": 4, "calls": 0, "directions": 2, "clicks": 0 } ]
+}
+```
+
+- **`latest`** is the newest day Google has reported: Google is a few days
+  late and leaves a quiet day without a value, so the newest day with any
+  value marks the end; later days are "not reported yet" and left out,
+  earlier empty days count as 0. Every window ends on it.
+- **`previous`** is the period of the same length just before, or `null`
+  when it would reach past the 18 months Google keeps (`1Y`, `18M`); then
+  `before` is `null` too and every `change` is `null`.
+- **`change`** is a percentage, one decimal; `null` when the period before
+  had none.
+- **`step`** is `day` up to 92 days, else `week` (7-day points from the
+  window's first day; the last may be shorter).
+- A `custom` range is cut to `earliest`…`latest`; one that ends before it
+  starts, or lies wholly outside, is `400 fhint_activity_range`.
+
+### `POST /dashboard/activity/refresh`
+
+Reads the location's activity from Google again. Body: `location_id`.
+Needs Google connected (`google_write_check`, `409 fhint_google_required`).
+At most once an hour per listing — within the hour it answers
+`{ "refreshed": false }` without calling Google; otherwise
+`{ "refreshed": true, "fetched_at": "…" }`. `404 fhint_listing_not_found`
+when the location has no listing.
+
 ---
 
 # SEO audit

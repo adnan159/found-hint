@@ -182,4 +182,82 @@ check_same(
 	'the months cross the year boundary'
 );
 
+// -- Customer activity: Google's days, windows and changes ----------------
+
+use FHINT\App\Google\Performance;
+use FHINT\App\Performance\Activity;
+
+$fhint_google = Performance::parse(
+	array(
+		'multiDailyMetricTimeSeries' => array(
+			array(
+				'dailyMetricTimeSeries' => array(
+					array(
+						'dailyMetric' => 'BUSINESS_IMPRESSIONS_MOBILE_MAPS',
+						'timeSeries'  => array(
+							'datedValues' => array(
+								array( 'date' => array( 'year' => 2026, 'month' => 12, 'day' => 1 ), 'value' => '4' ),
+								array( 'date' => array( 'year' => 2026, 'month' => 12, 'day' => 2 ) ),
+								array( 'date' => array( 'year' => 2026, 'month' => 12, 'day' => 3 ), 'value' => '2' ),
+								array( 'date' => array( 'year' => 2026, 'month' => 12, 'day' => 4 ) ),
+							),
+						),
+					),
+					array(
+						'dailyMetric' => 'BUSINESS_IMPRESSIONS_DESKTOP_SEARCH',
+						'timeSeries'  => array(
+							'datedValues' => array(
+								array( 'date' => array( 'year' => 2026, 'month' => 12, 'day' => 1 ), 'value' => '1' ),
+							),
+						),
+					),
+					array(
+						'dailyMetric' => 'CALL_CLICKS',
+						'timeSeries'  => array( 'datedValues' => array( array( 'date' => array( 'year' => 2026, 'month' => 12, 'day' => 3 ), 'value' => '1' ) ) ),
+					),
+					array(
+						'dailyMetric' => 'SOMETHING_NEW',
+						'timeSeries'  => array( 'datedValues' => array( array( 'date' => array( 'year' => 2026, 'month' => 12, 'day' => 5 ), 'value' => '9' ) ) ),
+					),
+				),
+			),
+		),
+	)
+);
+
+check_same( null, $fhint_google['2026-12-02']['BUSINESS_IMPRESSIONS_MOBILE_MAPS'], 'a day Google sent without a value is null, not 0' );
+check( ! isset( $fhint_google['2026-12-05'] ), 'a metric this plugin does not use is ignored' );
+check( false !== strpos( Performance::query( '2026-12-01', '2026-12-04' ), 'dailyMetrics=CALL_CLICKS&dailyMetrics=' ), 'each metric is its own repeated parameter' );
+
+$fhint_days = Activity::from_google( $fhint_google );
+
+check_same( '2026-12-03', $fhint_days['latest'], 'reported up to the newest day with any value' );
+check( ! isset( $fhint_days['days']['2026-12-04'] ), 'days after it are not reported yet, and left out' );
+check_same( 0, $fhint_days['days']['2026-12-02']['views'], 'an empty day before it is a quiet day: 0' );
+check_same( 5, $fhint_days['days']['2026-12-01']['views'], 'the impression metrics add up to views' );
+check_same( 1, $fhint_days['days']['2026-12-03']['calls'], 'calls are their own figure' );
+check_same( null, Activity::from_google( array( '2026-12-01' => array( 'CALL_CLICKS' => null ) ) )['latest'], 'nothing reported: no latest day' );
+
+check_same( array( 'from' => '2026-11-09', 'to' => '2026-12-08', 'days' => 30 ), Activity::window( '30D', '2026-12-08' ), 'a range ends on the newest reported day' );
+check_same( null, Activity::window( '5Y', '2026-12-08' ), 'an unknown range is refused' );
+check_same( array( 'from' => '2026-10-01', 'to' => '2026-12-08', 'days' => 69 ), Activity::window( 'custom', '2026-12-08', '2026-10-01', '2026-12-31' ), 'a custom range is cut at the newest reported day' );
+check_same( '2025-06-09', Activity::window( 'custom', '2026-12-08', '2020-01-01', '2026-01-01' )['from'], 'and starts no earlier than Google keeps' );
+check_same( null, Activity::window( 'custom', '2026-12-08', '2026-12-05', '2026-12-01' ), 'a backwards custom range is refused' );
+
+check_same( array( 'from' => '2026-10-10', 'to' => '2026-11-08', 'days' => 30 ), Activity::previous( Activity::window( '30D', '2026-12-08' ), '2026-12-08' ), 'the period before has the same length' );
+check_same( null, Activity::previous( Activity::window( '1Y', '2026-12-08' ), '2026-12-08' ), 'no period before when it would reach past what Google keeps' );
+
+check_same( -20.0, Activity::change( 80, 100 ), 'change is a percentage of the period before' );
+check_same( null, Activity::change( 5, 0 ), 'nothing before: no percentage' );
+
+$fhint_window = array( 'from' => '2026-12-01', 'to' => '2026-12-03', 'days' => 3 );
+check_same( array( 'views' => 7, 'calls' => 1, 'directions' => 0, 'clicks' => 0 ), Activity::totals( $fhint_days['days'], $fhint_window ), 'totals add up the window' );
+check_same( 3, count( Activity::points( $fhint_days['days'], $fhint_window ) ), 'a short window has a point a day' );
+
+$fhint_long = Activity::points( array(), Activity::window( '3M', '2026-12-08' ) );
+check_same( 90, count( $fhint_long ), 'up to 92 days the trend is daily' );
+$fhint_weeks = Activity::points( array(), Activity::window( '6M', '2026-12-08' ) );
+check_same( 26, count( $fhint_weeks ), 'past 92 days it is weekly' );
+check_same( '2026-12-08', $fhint_weeks[25]['to'], 'and the last week ends on the newest day' );
+
 finish( 'Dashboard trend' );

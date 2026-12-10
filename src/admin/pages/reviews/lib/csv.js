@@ -44,8 +44,19 @@ export function toCsv(reviews) {
     formatDate(review.replied_at),
   ]);
 
-  // The byte-order mark makes Excel read the file as UTF-8, so names in
-  // Bengali or with accents arrive intact.
+  return csvText(header, rows);
+}
+
+/**
+ * A header row and rows as a CSV file's text, every cell quoted and made
+ * formula-safe. The byte-order mark makes Excel read the file as UTF-8, so
+ * names in Bengali or with accents arrive intact.
+ *
+ * @param {Array} header Column names.
+ * @param {Array<Array>} rows Cells.
+ * @return {string} CSV text.
+ */
+export function csvText(header, rows) {
   return `\uFEFF${[header, ...rows].map((row) => row.map(cell).join(",")).join("\r\n")}`;
 }
 
