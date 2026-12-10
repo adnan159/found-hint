@@ -409,7 +409,15 @@ feature that is locked, disabled, limited, greyed out, blurred, or shown
 "read-only until you upgrade". It must not know about licences. A version
 was rejected for exactly this (2026-11): Premium UI lived in this bundle
 behind `hasPro()`. That code was removed; the pre-removal state is on the
-branch `backup/develop-pre-wporg-review`.
+branch `backup/develop-pre-wporg-review` (never merge it back: it predates
+every review fix). With those features out, the plugin was **approved on
+WordPress.org after 1.2.7** (reported 2026-12-11).
+
+**The removed features are coming back later** — Schema Manager, review
+templates, auto-reply, post scheduling, blog sharing and cron warnings.
+What went, where the code is, and the rules a returning feature must meet
+are in [`docs/REMOVED-FEATURES.md`](docs/REMOVED-FEATURES.md). Update its
+status table as each one returns.
 
 - **No Premium code in this plugin** — no Premium screens, hidden or not, no
   feature flags read from Premium, no licence state, no Premium REST client
@@ -422,7 +430,7 @@ branch `backup/develop-pre-wporg-review`.
 - **Allowed:** a plain link to the add-on (plugin-row action link, a neutral
   readme FAQ). Never an upsell card where a feature would be.
 
-**FoundHint Premium** (`../found-hint-pro`) is a separate add-on that ships
+**FoundHint Premium** (`../found-hint-premium`) is a separate add-on that ships
 its own code — PHP and, when it needs screens, its own admin bundle and
 storage. Ship the free release a Premium release depends on first.
 

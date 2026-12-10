@@ -1,5 +1,11 @@
 # FoundHint and FoundHint Pro
 
+> **Out of date since 1.2.5.** The model below — all UI in this plugin,
+> shown behind `hasPro()` — was rejected by WordPress.org as trialware
+> (Guideline 5) and removed. Premium must ship its own screens and storage
+> (not built yet); this plugin offers only generic hooks. The rules are in `CLAUDE.md`
+> (*Free/Pro*); what was removed is in [REMOVED-FEATURES.md](REMOVED-FEATURES.md).
+
 **All UI is in this plugin. FoundHint Pro (`../found-hint-premium`) is
 server-side only** — REST routes, data, background jobs, limits. It has
 no admin page, script or style of its own, and it never edits this plugin.

@@ -3306,3 +3306,33 @@ loaded; the 85 `UnescapedDBParameter` warnings are table names from
 `package.json` and the readme's stable tag; changelog and upgrade notice
 cover the fixes above and the WordPress 6.6 requirement. Premium is
 unchanged (it does not need 1.2.4).
+
+## Step 103 — WordPress.org re-reviews (1.2.5–1.2.7) and approval
+
+The plugin was **approved on WordPress.org** after the 1.2.7 submission
+(reported 2026-12-11). Getting there took three more rounds:
+
+- **1.2.5** (`9c8fe36`, `8f4b2fd`, `864a2bc`): every Premium screen, the
+  `hasPro()` gating, licence state, upsell cards and "coming soon" banners
+  removed (Guideline 5); the three schema tables dropped; the bundled
+  Google category list replaced by a live search of Google's list
+  (Guideline 1); text domain header restored; client secret encrypted;
+  callback checks capability, then nonce, before reading anything.
+- **1.2.6**: rejected — local saves still waited on a Google connection,
+  and the callback wrote before verifying.
+- **1.2.7** (`b5ec79e`): business details, locations, services and photos
+  save without Google (`GoogleRequired` removed; `google_write_check` only
+  on routes that call Google); guided setup can be filled in by hand; the
+  callback writes nothing until its nonce passes.
+
+The removed features — Schema Manager, review templates, auto-reply, post
+scheduling, blog sharing, cron warnings — are to come back, in Premium
+with its own screens and storage. The full list, where the old code is
+(`backup/develop-pre-wporg-review`, not to be merged) and the rules for
+bringing each back: [`REMOVED-FEATURES.md`](REMOVED-FEATURES.md). Notes
+added to `AUTO-REPLY.md`, `POSTS-SCHEDULE-PLAN.md`, `SCHEMA-PLAN.md`,
+`EXTENDING.md` and `NAVIGATION.md` say what in them no longer applies.
+
+**Known gap:** Premium's schema code still refers to the free plugin's
+`Tables::SCHEMA_*` constants and `CreateSchemaEntitiesTable`, gone since
+1.2.5, so Premium needs its own tables before the Schema Manager returns.
