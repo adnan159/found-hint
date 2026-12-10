@@ -34,6 +34,18 @@ export const dashboardApi = baseApi.injectEndpoints({
       providesTags: ["Activity"],
     }),
 
+    // Top search terms for a period ("1", "2" or "3" months ending with
+    // last month). The server keeps each month range for a day.
+    getSearchTerms: builder.query({
+      query: ({ locationId = 0, period = "1" }) =>
+        withQuery("/dashboard/search-terms", {
+          location_id: locationId,
+          period,
+        }),
+      transformResponse: (response) => response?.data ?? null,
+      providesTags: ["Activity"],
+    }),
+
     // Read Google again (the server allows it once an hour).
     refreshActivity: builder.mutation({
       query: ({ locationId = 0 } = {}) => ({
@@ -50,5 +62,6 @@ export const dashboardApi = baseApi.injectEndpoints({
 export const {
   useGetDashboardQuery,
   useGetActivityQuery,
+  useGetSearchTermsQuery,
   useRefreshActivityMutation,
 } = dashboardApi;

@@ -66,9 +66,9 @@ docker exec foundhunt_app php \
   /var/www/html/wp-content/plugins/found-hint/tests/Integration/database.php
 ```
 
-`tests/Integration/activity.php` covers the dashboard's activity cache and
-routes (Google answered in-process): one read per listing, the hourly
-refresh limit, and every state.
+`tests/Integration/activity.php` covers the dashboard's activity and search
+terms caches and routes (Google answered in-process): one read per listing
+or month range, the hourly refresh limit, and every state.
 
 `tests/Integration/review-sync.php` covers reading reviews from Google
 (Google answered in-process): short reads, the page cap, and when a review

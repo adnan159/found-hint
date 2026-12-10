@@ -11,8 +11,9 @@ import { Button } from "@/components/ui/button";
  * @param {Object}    props
  * @param {Object}    props.report  The activity report (`state`, `message`).
  * @param {Function=} props.onRetry Read again, for an error.
+ * @param {string=}   props.notConnected What "connect Google" would show here.
  */
-export function ActivityNotice({ report, onRetry }) {
+export function ActivityNotice({ report, onRetry, notConnected }) {
   const state = report?.state;
 
   if (state === "error") {
@@ -52,7 +53,8 @@ export function ActivityNotice({ report, onRetry }) {
           "foundhint-local-seo",
         )
       : state === "not_connected"
-        ? __(
+        ? notConnected ||
+          __(
             "Connect Google to see how customers find you: profile views, calls, direction requests and website clicks.",
             "foundhint-local-seo",
           )

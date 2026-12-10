@@ -21,6 +21,7 @@ use FHINT\API\Posts;
 use FHINT\API\ProfilePublish;
 use FHINT\API\Reviews;
 use FHINT\API\Schema;
+use FHINT\API\SearchTerms;
 use FHINT\API\Services;
 use FHINT\API\Settings;
 
@@ -62,6 +63,7 @@ class API {
 		Posts::init();
 		Reviews::init();
 		Schema::init();
+		SearchTerms::init();
 		Services::init();
 		Settings::init();
 	}

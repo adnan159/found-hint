@@ -686,6 +686,47 @@ At most once an hour per listing — within the hour it answers
 `{ "refreshed": true, "fetched_at": "…" }`. `404 fhint_listing_not_found`
 when the location has no listing.
 
+### `GET /dashboard/search-terms`
+
+Top search terms for one location (`App\Performance\SearchTermsReport`):
+the words people searched on Google before the listing was shown to them,
+from the Business Profile Performance API
+(`locations/{id}/searchkeywords/impressions/monthly`).
+
+Args: `location_id` (default 0), `period` — `"1"`, `"2"` or `"3"` months
+(default `"1"`), the design's *Last month*, *60 days* and *90 days*.
+Google publishes a month's terms early the next month, so every period
+ends with **last month**; it is compared with as many months just before.
+
+**No table.** Each month range Google answers for is kept in a transient
+for a day; a tab therefore reads Google at most twice a day (the period and
+the one before). Up to 3 pages of 100 terms per read.
+
+`state` as `GET /dashboard/activity` (`no_listing`, `not_connected`,
+`error`), plus `not_ready` — nothing for the period up to the 10th of the
+month, when last month is most likely not published yet — and `empty`
+after that. `ready`:
+
+```json
+{
+  "state": "ready",
+  "months": { "from": "2026-11", "to": "2026-11" },
+  "previous": { "from": "2026-10", "to": "2026-10" },
+  "rows": [
+    { "term": "dentist near me", "value": 120, "threshold": null, "change": 20, "new": false },
+    { "term": "braces", "value": null, "threshold": 15, "change": null, "new": true }
+  ]
+}
+```
+
+- Google gives a small count only as a **threshold** (`value: null`,
+  `threshold: 15` — "fewer than 15"), never as a number.
+- Rows: counted terms first, biggest first, then threshold-only terms A–Z;
+  at most 10.
+- `change` is a whole percentage, only when both periods have a real count.
+- `new` is a term the period before did not have, said only when the
+  period before had terms at all.
+
 ---
 
 # SEO audit

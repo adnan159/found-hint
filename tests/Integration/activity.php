@@ -65,6 +65,7 @@ register_shutdown_function(
 		global $wpdb;
 
 		ActivityCache::forget( 'locations/act-1' );
+		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_%fhint\\_terms\\_%'" );
 
 		foreach ( array_keys( Tables::all() ) as $key ) {
 			$wpdb->query( "DROP TABLE IF EXISTS fhacttest_fhint_{$key}" );
@@ -127,7 +128,7 @@ $fail     = false;
 add_filter(
 	'pre_http_request',
 	static function ( $pre, $args, $url ) use ( &$requests, &$fail ) {
-		if ( false === strpos( (string) $url, 'businessprofileperformance.googleapis.com' ) ) {
+		if ( false === strpos( (string) $url, ':fetchMultiDailyMetricsTimeSeries' ) ) {
 			return $pre;
 		}
 
@@ -263,6 +264,77 @@ list( $status, $body ) = $refresh();
 check_same( true, $body['data']['refreshed'], 'refresh after the hour: read again' );
 check_same( 2, count( $requests ), 'refresh after the hour: Google asked once more' );
 
+// -- Top search terms ---------------------------------------------------------
+
+use FHINT\App\Performance\SearchTerms;
+use FHINT\App\Performance\SearchTermsReport;
+
+$term_requests = array();
+
+add_filter(
+	'pre_http_request',
+	static function ( $pre, $args, $url ) use ( &$term_requests ) {
+		if ( false === strpos( (string) $url, '/searchkeywords/impressions/monthly' ) ) {
+			return $pre;
+		}
+
+		$term_requests[] = (string) $url;
+		parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
+		$latest = ( (int) $query['monthlyRange_endMonth_month'] ) === (int) gmdate( 'n', strtotime( gmdate( 'Y-m-01', time() ) . ' -1 month' ) );
+		$counts = $latest
+			? array(
+				array( 'searchKeyword' => 'dentist near me', 'insightsValue' => array( 'value' => '120' ) ),
+				array( 'searchKeyword' => 'braces', 'insightsValue' => array( 'threshold' => '15' ) ),
+			)
+			: array(
+				array( 'searchKeyword' => 'dentist near me', 'insightsValue' => array( 'value' => '100' ) ),
+			);
+
+		return array(
+			'body'     => wp_json_encode( array( 'searchKeywordsCounts' => $counts ) ),
+			'response' => array( 'code' => 200, 'message' => 'OK' ),
+			'headers'  => array(),
+			'cookies'  => array(),
+		);
+	},
+	10,
+	3
+);
+
+$terms = static function ( $period ) use ( $loc_id ) {
+	$request = new WP_REST_Request( 'GET', '/fhint/v1/dashboard/search-terms' );
+	$request->set_query_params( array( 'location_id' => $loc_id, 'period' => $period ) );
+	$response = rest_do_request( $request );
+
+	return array( $response->get_status(), $response->get_data() );
+};
+
+$clear_terms = static function () {
+	foreach ( array( 1, 2, 3 ) as $months ) {
+		$range = SearchTerms::range( $months, time() );
+		delete_transient( SearchTermsReport::key( 'locations/act-1', $range ) );
+		delete_transient( SearchTermsReport::key( 'locations/act-1', SearchTerms::previous( $range, $months ) ) );
+	}
+};
+
+$clear_terms();
+list( $status, $body ) = $terms( '1' );
+$rows = array_column( $body['data']['rows'] ?? array(), null, 'term' );
+
+check_same( 200, $status, 'search terms: the route answers' );
+check_same( 'ready', $body['data']['state'], 'search terms: ready' );
+check_same( SearchTerms::range( 1, time() ), $body['data']['months'], 'search terms: last month' );
+check_same( 2, count( $term_requests ), 'search terms: this period and the one before, one request each' );
+check_same( 20, $rows['dentist near me']['change'] ?? null, 'search terms: change against the month before' );
+check_same( true, $rows['braces']['new'] ?? null, 'search terms: a term the month before lacked is new' );
+check_same( 15, $rows['braces']['threshold'] ?? null, 'search terms: a small count stays a threshold' );
+
+$terms( '1' );
+check_same( 2, count( $term_requests ), 'search terms: the same tab again is kept, Google not asked' );
+
+list( $status, $body ) = $terms( '9' );
+check_same( 400, $status, 'search terms: an unknown period is refused' );
+
 // Not connected and nothing cached: the card says to connect.
 ActivityCache::forget( 'locations/act-1' );
 $fake_tokens = array();
@@ -272,6 +344,11 @@ check_same( 2, count( $requests ), 'not connected: Google is not asked' );
 
 list( $status, $body ) = $refresh();
 check_same( 409, $status, 'not connected: refresh is refused' );
+
+$clear_terms();
+list( $status, $body ) = $terms( '1' );
+check_same( 'not_connected', $body['data']['state'], 'search terms, not connected: says so' );
+check_same( 2, count( $term_requests ), 'search terms, not connected: Google not asked' );
 
 // Capability: the route is for managers only.
 wp_set_current_user( 0 );

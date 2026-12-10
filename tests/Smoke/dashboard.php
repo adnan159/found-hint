@@ -260,4 +260,60 @@ $fhint_weeks = Activity::points( array(), Activity::window( '6M', '2026-12-08' )
 check_same( 26, count( $fhint_weeks ), 'past 92 days it is weekly' );
 check_same( '2026-12-08', $fhint_weeks[25]['to'], 'and the last week ends on the newest day' );
 
+// -- Top search terms: months, ordering, change and "new" ------------------
+
+use FHINT\App\Google\SearchKeywords;
+use FHINT\App\Performance\SearchTerms;
+
+$fhint_terms = SearchKeywords::parse(
+	array(
+		'searchKeywordsCounts' => array(
+			array( 'searchKeyword' => 'dentist near me', 'insightsValue' => array( 'value' => '1840' ) ),
+			array( 'searchKeyword' => 'emergency dentist', 'insightsValue' => array( 'value' => '112' ) ),
+			array( 'searchKeyword' => 'teeth whitening', 'insightsValue' => array( 'value' => '76' ) ),
+			array( 'searchKeyword' => 'zahnarzt', 'insightsValue' => array( 'threshold' => '15' ) ),
+			array( 'searchKeyword' => 'braces', 'insightsValue' => array( 'threshold' => '15' ) ),
+			array( 'searchKeyword' => '', 'insightsValue' => array( 'value' => '5' ) ),
+			array( 'searchKeyword' => 'no figure at all' ),
+		),
+	)
+);
+
+check_same( array( 'value' => 1840, 'threshold' => null ), $fhint_terms['dentist near me'], 'a counted term keeps its count' );
+check_same( array( 'value' => null, 'threshold' => 15 ), $fhint_terms['zahnarzt'], 'a small one is only "fewer than 15"' );
+check( ! isset( $fhint_terms[''] ) && ! isset( $fhint_terms['no figure at all'] ), 'a term with no name or no figure is dropped' );
+check( false !== strpos( SearchKeywords::query( '2026-09', '2026-11' ), 'monthlyRange.startMonth.month=9&monthlyRange.endMonth.year=2026&monthlyRange.endMonth.month=11' ), 'the month range is sent as Google names it' );
+
+$fhint_dec = strtotime( '2026-12-11 10:00:00 UTC' );
+check_same( array( 'from' => '2026-11', 'to' => '2026-11' ), SearchTerms::range( 1, $fhint_dec ), 'last month is the month before this one' );
+check_same( array( 'from' => '2026-09', 'to' => '2026-11' ), SearchTerms::range( 3, $fhint_dec ), 'three months end with last month' );
+check_same( array( 'from' => '2025-12', 'to' => '2025-12' ), SearchTerms::range( 1, strtotime( '2026-01-05 UTC' ) ), 'in January, last month is last year\'s December' );
+check_same( array( 'from' => '2026-06', 'to' => '2026-08' ), SearchTerms::previous( SearchTerms::range( 3, $fhint_dec ), 3 ), 'the period before has as many months' );
+
+$fhint_rows = SearchTerms::rows(
+	$fhint_terms,
+	array(
+		'dentist near me'   => array( 'value' => 1600, 'threshold' => null ),
+		'emergency dentist' => array( 'value' => null, 'threshold' => 15 ),
+		'braces'            => array( 'value' => null, 'threshold' => 15 ),
+	)
+);
+
+check_same( array( 'dentist near me', 'emergency dentist', 'teeth whitening', 'braces', 'zahnarzt' ), array_column( $fhint_rows, 'term' ), 'counted terms first, biggest first; then the small ones, A to Z' );
+check_same( 15, $fhint_rows[0]['change'], 'change is a whole percentage against the period before' );
+check_same( null, $fhint_rows[1]['change'], 'no change when the period before only had "fewer than 15"' );
+check_same( true, $fhint_rows[2]['new'], 'a term the period before did not have is new' );
+check_same( false, $fhint_rows[3]['new'], 'one it had is not' );
+check_same( false, SearchTerms::rows( $fhint_terms, array() )[0]['new'], 'nothing to compare with: nothing is called new' );
+
+$fhint_many = array();
+for ( $i = 1; $i <= 14; $i++ ) {
+	$fhint_many[ "term {$i}" ] = array( 'value' => $i, 'threshold' => null );
+}
+check_same( 10, count( SearchTerms::rows( $fhint_many, array() ) ), 'at most ten rows' );
+
+check_same( 'not_ready', SearchTerms::empty_state( strtotime( '2026-12-04 UTC' ) ), 'empty early in the month: not published yet' );
+check_same( 'empty', SearchTerms::empty_state( strtotime( '2026-12-20 UTC' ) ), 'empty later on: no searches' );
+check_same( '2025-11', SearchTerms::shift( '2026-02', -3 ), 'months shift across a year' );
+
 finish( 'Dashboard trend' );
