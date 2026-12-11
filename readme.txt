@@ -2,9 +2,9 @@
 Contributors: foundhint
 Tags: local seo, google business profile, local business schema, multi location, google reviews
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.7
+Stable tag: 1.2.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,7 +32,7 @@ Multiple locations are included for free, and no Google Cloud project is needed.
 * **Local SEO audit**, find what's missing, sorted by severity and explained in plain words.
 * **Review management**, read, filter and reply to Google reviews without leaving WordPress.
 * **Google Business Profile posts**, publish Update, Event and Offer posts to each location, with a live Google preview.
-* **Local SEO dashboard**, your health score, what to fix and your Google connection at a glance.
+* **Local SEO dashboard**, customer activity from Google, top search terms, profile completeness, reviews and a to-do list in one place.
 
 Multiple locations, Google Business Profile sync, schema, the audit and review replies are all included in the free version. No upsell to add your second branch.
 
@@ -106,6 +106,7 @@ Reads and updates the profiles your Google account manages.
 
 * Sent: your access token, the profile ID and, when you choose, business details, photos, posts and review replies.
 * When: when you connect, import, refresh, send updates, publish a post or reply to a review, when you open the Business Profile screen (to read the current listing), and when you search for a business category (Google's category list, cached for a day).
+* Dashboard activity: when you open the FoundHint dashboard, or press Refresh there, your profile's daily views, calls, direction requests and website clicks for the last 18 months are read from the Business Profile Performance API (businessprofileperformance.googleapis.com). Sent: your access token, the profile ID and the date range. The answer is kept for 12 hours and is not stored permanently. The dashboard's top search terms (the words people searched before your profile was shown) are read from the same API for whole months; each answer is kept for a day.
 * Review and profile photos shown on the Business Profile, Reviews and Posts screens are loaded from Google's servers (googleusercontent.com).
 * [Terms](https://policies.google.com/terms) | [Privacy](https://policies.google.com/privacy)
 
@@ -228,7 +229,7 @@ No. Google is never contacted on visitor-facing pages, and no scripts or stylesh
 
 == Screenshots ==
 
-1. The dashboard: your score, what to fix, and your Google connection at a glance.
+1. The dashboard: customer activity, profile completeness, reviews, top search terms and your to-do list.
 2. Business details, entered once and used everywhere.
 3. Connecting Google Business Profile with a single button.
 4. Importing from Google: every field side by side, nothing saved until you choose.
@@ -238,6 +239,17 @@ No. Google is never contacted on visitor-facing pages, and no scripts or stylesh
 8. Google Business Profile posts with a live Google preview.
 
 == Changelog ==
+
+= 1.2.8 =
+* New: Customer activity on the dashboard: profile views, calls, direction requests and website clicks from your Google Business Profile, for 7 days up to 18 months or your own dates, compared with the period before.
+* New: Activity trend chart, with the figures as a table and a CSV export.
+* New: Top search terms, the words people typed on Google before they found your profile.
+* New: Profile completeness, a score and a checklist of what is missing, each with a Fix link.
+* New: Reviews on the dashboard: your rating, reviews per month and the latest reviews, with Reply.
+* New: To-do list built from your profile, reviews and posts. Snooze or dismiss any task.
+* Changed: The dashboard has a new layout. Your health score is now on the SEO audit screen.
+* Improvement: FoundHint screens fit phones and small tablets.
+* Compatibility: Tested with WordPress 7.2, no issue found.
 
 = 1.2.7 =
 * Changed: Your business details, locations, services and photos can be viewed, edited and saved without connecting Google. Google is needed only for actions that send to or read from Google, such as publishing, refreshing from Google and posts.
@@ -327,6 +339,9 @@ No. Google is never contacted on visitor-facing pages, and no scripts or stylesh
 * Google reviews for each location, with replies.
 
 == Upgrade Notice ==
+
+= 1.2.8 =
+A new dashboard: customer activity, top search terms, profile completeness, reviews and a to-do list. Tested with WordPress 7.2.
 
 = 1.2.7 =
 Edit your business details without connecting Google, and stricter verification of the Google sign-in return.

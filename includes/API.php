@@ -7,6 +7,7 @@
 
 namespace FHINT;
 
+use FHINT\API\Activity;
 use FHINT\API\Audits;
 use FHINT\API\Business;
 use FHINT\API\Dashboard;
@@ -20,6 +21,8 @@ use FHINT\API\Posts;
 use FHINT\API\ProfilePublish;
 use FHINT\API\Reviews;
 use FHINT\API\Schema;
+use FHINT\API\SearchTerms;
+use FHINT\API\DashboardTasks;
 use FHINT\API\Services;
 use FHINT\API\Settings;
 
@@ -47,6 +50,7 @@ class API {
 	 * @return void
 	 */
 	public static function init() {
+		Activity::init();
 		Audits::init();
 		Business::init();
 		Dashboard::init();
@@ -60,6 +64,8 @@ class API {
 		Posts::init();
 		Reviews::init();
 		Schema::init();
+		SearchTerms::init();
+		DashboardTasks::init();
 		Services::init();
 		Settings::init();
 	}

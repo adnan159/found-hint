@@ -560,6 +560,47 @@ where they can be translated.
 
 With no audit yet, `score` is `{ "has_audit": false }`.
 
+`data` also carries two blocks for the dashboard's cards
+(`App\Dashboard\Completeness`, `App\Dashboard\ReviewSummary`). Both read
+stored rows only — **no Google call**:
+
+```json
+{
+  "completeness": {
+    "total": 18,
+    "passed": 14,
+    "percent": 77,
+    "items": [
+      { "id": "business_name", "passed": true, "screen": "business", "tab": "info" },
+      { "id": "recent_posts", "passed": false, "screen": "posts", "tab": "" }
+    ]
+  },
+  "reviews": {
+    "linked": true,
+    "location_name": "locations/123",
+    "average": 4.6,
+    "count": 184,
+    "unanswered": 7,
+    "per_month": [ { "month": "2026-07", "count": 9 } ],
+    "latest": [ { "review_id": "…", "star_rating": 5, "needs_reply": false } ],
+    "reply": { "location_name": "Downtown", "location_city": "Austin", "keyword": "dentist" }
+  }
+}
+```
+
+- **`completeness`** — the profile checklist for that location: up to 18
+  item ids (labels are the admin bundle's), each with where it is fixed.
+  `percent` is rounded down. An item that cannot apply is **left out**, not
+  failed: an appointment or messaging link Google does not offer in the
+  business's country, and `recent_posts` (a live post in the last 7 days)
+  when the location has no Google listing linked.
+- **`reviews`** — `{ "linked": false }` when the location has no Google
+  listing. Otherwise the rating summary and `unanswered` count (removed
+  reviews left out), reviews per calendar month for the last 6 months in
+  UTC (the current month last, partial), the 5 latest reviews as
+  `GET /reviews` shapes them, and the reply placeholders' values, as
+  `GET /reviews/state` gives them per listing.
+
 **`open_findings` is counted from the rows, not the run's totals.** Those
 totals are fixed when the audit finished; a finding since fixed or ignored
 is no longer something to send the operator to.
@@ -579,6 +620,141 @@ says "+6 since Sep 10" rather than a false "+6 in the last 30 days".
 - `0` is a real measurement — the score genuinely did not move.
 - Runs are compared **for the same location only**, and ordered by when
   they finished rather than by id.
+
+### `GET /dashboard/activity`
+
+Customer activity and the activity trend for one location
+(`App\Performance\ActivityReport`): profile views (Google's four
+impression metrics added up), calls, direction requests and website clicks,
+from Google's **Business Profile Performance API**.
+
+Args: `location_id` (default 0), `range` — `7D` `30D` `3M` `6M` `1Y` `18M`
+or `custom` (default `30D`) — and, for `custom`, `from` / `to` (`Y-m-d`).
+
+**No table.** One Google read covers the last 18 months and is kept in a
+transient for 12 hours (`ActivityCache`); every range is worked out from it,
+so changing range never calls Google. This route reads Google only when
+nothing is cached for the listing.
+
+`state` says what there is:
+
+| `state` | Meaning |
+|---|---|
+| `no_listing` | The location has no Google listing linked. |
+| `not_connected` | Nothing cached and Google is not connected. |
+| `error` | Google refused or did not answer; `message` says why. Nothing is cached. |
+| `empty` | Google has no activity for the listing yet. |
+| `ready` | The figures below. |
+
+```json
+{
+  "state": "ready",
+  "fetched_at": "2026-12-10 19:31:33",
+  "latest": "2026-12-08",
+  "earliest": "2025-06-09",
+  "ranges": ["7D", "30D", "3M", "6M", "1Y", "18M"],
+  "window": { "from": "2026-11-09", "to": "2026-12-08", "days": 30 },
+  "previous": { "from": "2026-10-10", "to": "2026-11-08", "days": 30 },
+  "totals": { "views": 127, "calls": 1, "directions": 56, "clicks": 1 },
+  "before": { "views": 158, "calls": 0, "directions": 57, "clicks": 3 },
+  "change": { "views": -19.6, "calls": null, "directions": -1.8, "clicks": -66.7 },
+  "step": "day",
+  "points": [ { "from": "2026-11-09", "to": "2026-11-09", "views": 4, "calls": 0, "directions": 2, "clicks": 0 } ]
+}
+```
+
+- **`latest`** is the newest day Google has reported: Google is a few days
+  late and leaves a quiet day without a value, so the newest day with any
+  value marks the end; later days are "not reported yet" and left out,
+  earlier empty days count as 0. Every window ends on it.
+- **`previous`** is the period of the same length just before, or `null`
+  when it would reach past the 18 months Google keeps (`1Y`, `18M`); then
+  `before` is `null` too and every `change` is `null`.
+- **`change`** is a percentage, one decimal; `null` when the period before
+  had none.
+- **`step`** is `day` up to 92 days, else `week` (7-day points from the
+  window's first day; the last may be shorter).
+- A `custom` range is cut to `earliest`…`latest`; one that ends before it
+  starts, or lies wholly outside, is `400 fhint_activity_range`.
+
+### `POST /dashboard/activity/refresh`
+
+Reads the location's activity from Google again. Body: `location_id`.
+Needs Google connected (`google_write_check`, `409 fhint_google_required`).
+At most once an hour per listing — within the hour it answers
+`{ "refreshed": false }` without calling Google; otherwise
+`{ "refreshed": true, "fetched_at": "…" }`. `404 fhint_listing_not_found`
+when the location has no listing.
+
+### `GET /dashboard/tasks`
+
+The To-do card (`App\Dashboard\Tasks`): what to do next, written from
+stored rows only — never Google. Arg: `location_id` (default 0). Returns a
+list, urgent (`tone: "high"`) first, without the current user's snoozed or
+dismissed tasks. Each has a stable `id` (`<location row id>:<rule>[:subject]`)
+and a `type`; labels are the admin app's.
+
+| `type` | When | Extra fields |
+|---|---|---|
+| `gap` | a completeness item fails (not the description or posts items, which have their own) | `item`, `screen`, `tab` |
+| `low_review` | the **oldest** 1–3★ review without a reply | `review` (as the reviews listing) |
+| `unanswered` | any review without a reply | `count` |
+| `description_missing` | no description | `screen`, `tab` |
+| `description` | under 250 characters, or the city is not named | `length`, `short`, `has_city` |
+| `no_post` | a listing is linked and the newest live post is over 7 days old, or there is none | `days` (`null`: never), `last_post` |
+
+### `POST /dashboard/tasks`
+
+Snooze or dismiss a task **for the current user** (user meta
+`fhint_dashboard_tasks`, task id => until; 0 = dismissed). Body: `id`
+(pattern above), `action` — `snooze` | `dismiss`, `days` — `1` | `7`
+(snooze only, default 1). 400 on anything else. Local: needs the
+capability, never Google.
+
+A dismissal is forgotten as soon as its task stops appearing — the problem
+was fixed — so if it comes back, so does the task. An expired snooze is
+forgotten too.
+
+### `GET /dashboard/search-terms`
+
+Top search terms for one location (`App\Performance\SearchTermsReport`):
+the words people searched on Google before the listing was shown to them,
+from the Business Profile Performance API
+(`locations/{id}/searchkeywords/impressions/monthly`).
+
+Args: `location_id` (default 0), `period` — `"1"`, `"2"` or `"3"` months
+(default `"1"`), the design's *Last month*, *60 days* and *90 days*.
+Google publishes a month's terms early the next month, so every period
+ends with **last month**; it is compared with as many months just before.
+
+**No table.** Each month range Google answers for is kept in a transient
+for a day; a tab therefore reads Google at most twice a day (the period and
+the one before). Up to 3 pages of 100 terms per read.
+
+`state` as `GET /dashboard/activity` (`no_listing`, `not_connected`,
+`error`), plus `not_ready` — nothing for the period up to the 10th of the
+month, when last month is most likely not published yet — and `empty`
+after that. `ready`:
+
+```json
+{
+  "state": "ready",
+  "months": { "from": "2026-11", "to": "2026-11" },
+  "previous": { "from": "2026-10", "to": "2026-10" },
+  "rows": [
+    { "term": "dentist near me", "value": 120, "threshold": null, "change": 20, "new": false },
+    { "term": "braces", "value": null, "threshold": 15, "change": null, "new": true }
+  ]
+}
+```
+
+- Google gives a small count only as a **threshold** (`value: null`,
+  `threshold: 15` — "fewer than 15"), never as a number.
+- Rows: counted terms first, biggest first, then threshold-only terms A–Z;
+  at most 10.
+- `change` is a whole percentage, only when both periods have a real count.
+- `new` is a term the period before did not have, said only when the
+  period before had terms at all.
 
 ---
 

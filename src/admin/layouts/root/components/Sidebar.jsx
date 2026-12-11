@@ -309,7 +309,7 @@ export function Sidebar({ counts }) {
     <nav
       aria-label={__("FoundHint", "foundhint-local-seo")}
       data-slot="sidebar-nav"
-      className="fhint:flex fhint:w-[236px] fhint:shrink-0 fhint:flex-col fhint:self-stretch fhint:border-r fhint:border-r-divider fhint:bg-sidebar fhint:text-sidebar-foreground"
+      className="fhint:flex fhint:w-full fhint:shrink-0 fhint:flex-col fhint:self-stretch fhint:border-b fhint:border-b-divider fhint:md:w-[236px] fhint:md:border-r fhint:md:border-b-0 fhint:md:border-r-divider fhint:bg-sidebar fhint:text-sidebar-foreground"
     >
       {/* 68px with its rule, the same as the bar at the top of every screen
           (`PageHeader`, `ProfileHeader`), so the two rules meet as one line. */}

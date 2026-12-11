@@ -1,5 +1,9 @@
 # Navigation
 
+> **Since 1.2.5:** ignore every Free/Pro gating pattern below (PRO badges,
+> greyed "PRO ONLY" rows, sample-data cards, upsells). WordPress.org
+> rejected them as trialware; see [REMOVED-FEATURES.md](REMOVED-FEATURES.md).
+
 This plugin's target IA, carried over from two prior artifacts and now the
 thing being built rather than a proposal:
 

@@ -1,5 +1,11 @@
 # Review auto-reply
 
+> **Removed from the free plugin in 1.2.5 (WordPress.org Guideline 5).**
+> Review templates and auto-reply are no longer in this plugin. The screens
+> described below exist only on the branch `backup/develop-pre-wporg-review`;
+> the server side is still in `../found-hint-premium`. They will come back
+> as part of FoundHint Premium — see [REMOVED-FEATURES.md](REMOVED-FEATURES.md).
+
 How FoundHint answers Google reviews automatically: what the owner sees,
 how a reply is chosen and sent, and where each part lives. Built from the
 FHReviews design (`Product roadmap priorities – FHReviews.html`), without

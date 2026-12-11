@@ -51,7 +51,7 @@ export const RootLayout = () => {
       {/* One location for every screen; the bar at the top switches it. */}
       <SelectedLocationProvider>
         <HeaderActionsProvider>
-          <div className="fhint:flex fhint:min-h-[calc(100vh-32px)] fhint:border-t fhint:border-t-border fhint:bg-background fhint:font-sans fhint:text-foreground">
+          <div className="fhint:flex fhint:min-h-[calc(100vh-32px)] fhint:flex-col fhint:md:flex-row fhint:border-t fhint:border-t-border fhint:bg-background fhint:font-sans fhint:text-foreground">
             <Sidebar counts={counts} />
             <main className="fhint:min-w-0 fhint:flex-1">
               <LocationBar />

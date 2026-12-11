@@ -1,5 +1,12 @@
 # Schema Manager — build plan
 
+> **Removed from the free plugin in 1.2.5 (WordPress.org Guideline 5).**
+> The free plugin now prints LocalBusiness JSON-LD and its Schema screen
+> shows what is printed and who publishes it. The six-tab Schema Manager,
+> its three tables and every locked preview are gone; the screens are on
+> the branch `backup/develop-pre-wporg-review`. Premium's schema code still
+> expects those tables. See [REMOVED-FEATURES.md](REMOVED-FEATURES.md).
+
 The five-tab Schema screen from the "FoundHint Schema" design, built to the
 "FoundHint Schema Management — Developer Documentation" (the **doc**),
 step by step. This file is the plan; tick each step's checklist as it lands

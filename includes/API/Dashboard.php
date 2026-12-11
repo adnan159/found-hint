@@ -8,6 +8,8 @@
 namespace FHINT\API;
 
 use FHINT\App\Audit\AuditRepository;
+use FHINT\App\Dashboard\Completeness;
+use FHINT\App\Dashboard\ReviewSummary;
 use FHINT\App\Location\LocationRepository;
 use FHINT\App\Audit\Runner;
 use FHINT\App\Audit\Trend;
@@ -83,7 +85,9 @@ class Dashboard extends AbstractController {
 
 		return $this->envelope(
 			array(
-				'score' => self::score_summary( time(), $location_id ),
+				'score'        => self::score_summary( time(), $location_id ),
+				'completeness' => Completeness::for_location( $location_id ),
+				'reviews'      => ReviewSummary::for_location( $location_id, time() ),
 			),
 			array( 'location_id' => $location_id )
 		);
