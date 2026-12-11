@@ -26,7 +26,7 @@ import { pillButton } from "./services/styles";
  * which. A **Google service** is one Google already has on its own list for
  * the listing's categories — "Cat grooming" — and is sent as that entry, so
  * Google can match it to searches. A **custom name** is the owner's own
- * words. The name is kept either way, because this site's markup uses it.
+ * words. The name is kept either way, because the rest of FoundHint uses it.
  *
  * It edits a copy: nothing reaches the list until "Save service", and
  * nothing reaches the server until the page is saved.
@@ -118,7 +118,7 @@ export function ServiceDialog({
           </DialogTitle>
           <DialogDescription className="fhint:sr-only">
             {__(
-              "This service is shown on your Google profile and in your website markup.",
+              "This service is shown on your Google profile.",
               "foundhint-local-seo",
             )}
           </DialogDescription>

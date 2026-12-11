@@ -44,10 +44,6 @@ class Registry {
 			Rules\HoursSet::class,
 			Rules\HoursComplete::class,
 
-			Rules\SchemaPublished::class,
-			Rules\SchemaHours::class,
-			Rules\SchemaConflict::class,
-
 			Rules\WebsiteAddress::class,
 			Rules\WebsiteSecure::class,
 			Rules\SocialProfiles::class,

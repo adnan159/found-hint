@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { __ } from "@wordpress/i18n";
+import { hasPro } from "@/lib/pro";
 import { cn } from "cn";
 import { focus, input, label, tag, tagTones } from "@/pages/profile/styles";
 
@@ -19,6 +20,10 @@ function selects() {
         ["", __("All statuses", "foundhint-local-seo")],
         ["live", __("Live", "foundhint-local-seo")],
         ["draft", __("Draft", "foundhint-local-seo")],
+        // FoundHint Premium's status: the list refuses it without the add-on.
+        ...(hasPro("posts.schedule")
+          ? [["scheduled", __("Scheduled", "foundhint-local-seo")]]
+          : []),
         ["failed", __("Failed", "foundhint-local-seo")],
       ],
     ],

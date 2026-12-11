@@ -22,13 +22,11 @@ export const settingsApi = baseApi.injectEndpoints({
     updateSettings: builder.mutation({
       query: (body) => ({ url: "/settings", method: "PUT", body }),
       transformResponse: (response) => response?.data ?? {},
-      // The schema mode lives in settings, so a save can change what the
-      // site publishes without touching any business data.
-      invalidatesTags: ["Settings", "Schema"],
+      invalidatesTags: ["Settings"],
     }),
 
     purgeLogs: builder.mutation({
-      // Through withQuery() for the same reason as the schema read: a site
+      // Through withQuery() because a site
       // with plain permalinks serves REST from `index.php?rest_route=…`, and
       // a second "?" makes WordPress answer 404.
       query: (mode = "expired") => ({

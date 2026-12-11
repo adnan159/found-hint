@@ -274,7 +274,7 @@ Writable: `name`, `address_line_1`, `address_line_2`, `city`, `region`,
 - Out-of-range coordinates are a `400`, never a silent discard.
 - The first location created is automatically `is_primary`. Setting
   `is_primary` on another demotes the rest, so exactly one always holds it.
-- Deleting the primary promotes the next remaining location, so schema
+- Deleting the primary promotes the next remaining location, so the dashboard
   output is never left with nothing to point at.
 - `POST` returns `409 fhint_business_required` when no business exists.
 - `DELETE` returns `{ "deleted": true, "previous": { } }`.
@@ -393,8 +393,7 @@ rows moved).
 {
   "data": {
     "delete_data_on_uninstall": false,
-    "log_retention_days": 30,
-    "schema_mode": "auto"
+    "log_retention_days": 30
   },
   "meta": {
     "system": {
@@ -422,10 +421,9 @@ Partial. Writable:
 |---|---|---|
 | `delete_data_on_uninstall` | boolean | Default **false**. Deleting the plugin to troubleshoot must not cost the operator their work, so removing data is opt-in. |
 | `log_retention_days` | integer | 1–365, default 30. |
-| `schema_mode` | string | `auto`, `plugin`, `seo_plugin`, `disabled`. Read by `App\Schema\Ownership` — the Schema screen's "Who publishes it": whether FoundHint publishes the business markup or leaves it to an SEO plugin that already does. |
 
 Settings are stored as one option (`fhint_settings`) in grouped form
-(`general`, `logs`, `schema`) and flattened for this route. **A key must
+(`general`, `logs`) and flattened for this route. **A key must
 exist in `FHINT\App\Core\Settings::defaults()` before it can be persisted** —
 `save()` strips anything else.
 
@@ -1430,7 +1428,7 @@ A post:
 |---|---|---|
 | `location_name` | resource name | |
 | `type` | `''` `update` `event` `offer` | |
-| `status` | `''` `live` (incl. processing) `draft` `failed` (incl. rejected) | |
+| `status` | `''` `live` (incl. processing) `draft` `failed` (incl. rejected) | more through the `fhint_post_statuses` filter |
 | `source` | a source key, or `''` | unknown keys are ignored |
 | `days` | `0` `7` `30` `90` | published (or, never published, last edited) within |
 | `sort` | `new` `old` | |
@@ -1446,8 +1444,9 @@ reverse.
 
 ### `GET /posts/state?location_name=`
 
-`{ locations: [{ location_name, title, location_id }], synced_at, website,
-uploads_reachable }`
+`{ locations: [{ location_name, title, location_id }], synced_at, timezone,
+website, uploads_reachable }`
+— `timezone` the site's own (Settings → General), for times shown on screen;
 — `website` for "Use my website address" (the listing's, else the site's);
 `uploads_reachable` whether Google can fetch a file from this site's uploads
 (when not, uploads go via the gallery).
@@ -1569,145 +1568,6 @@ Filters: `fhint_audit_rules` (add or remove rules),
 
 Audits also run daily on `fhint_run_audit`, and history is pruned to the
 last 30 runs, their findings going with them.
-
----
-
-# Schema
-
-### What the site publishes
-
-Every public page prints **one business entry per location** that can be
-published (it has a name and a complete address, and is not permanently
-closed). Each location's entry carries its own name, description, phone,
-website, address, map pin, hours, links (`sameAs`) and — when it has
-services — its own `OfferCatalog`. A location whose own main category maps
-to a schema.org type is published as that type (a pet shop on the same
-account as a software company is a `PetStore`).
-
-| Node | `@id` |
-|---|---|
-| The primary location | `{home}#localbusiness`, catalog `{home}#services` — unchanged |
-| Any other location | `{home}#localbusiness-{location_id}`, catalog `{home}#services-{location_id}` |
-
-A location that trades under the business's own name is a branch, and its
-entry carries `"parentOrganization": { "@id": "{home}#localbusiness" }`. One
-with a name of its own is a separate business and claims no parent.
-
-A location that cannot be published is left out on its own; it does not
-stop the others. The `fhint_schema_locations` filter (location ids, primary
-first) narrows which locations a page prints — e.g. only the one a location
-page is about.
-
-### `GET /schema`
-
-The graph for **one** location, for the admin preview: optional
-`location_id` (default 0, the primary location). `404` for a location that
-does not exist.
-
-```json
-{
-  "data": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Dentist",
-        "@id": "https://example.com/#localbusiness",
-        "name": "Northside Dental Care",
-        "telephone": "+1 512 555 0134",
-        "address": { "@type": "PostalAddress", "streetAddress": "401 Congress Ave", "addressLocality": "Austin" },
-        "openingHoursSpecification": [
-          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "09:00", "closes": "17:00" }
-        ]
-      }
-    ]
-  },
-  "meta": {
-    "ownership": {
-      "mode": "auto",
-      "modes": ["auto", "plugin", "seo_plugin", "disabled"],
-      "should_publish": true,
-      "detected": [],
-      "conflict_certain": false,
-      "conflict_possible": false,
-      "deferring_to_plugin": false
-    },
-    "is_publishable": true,
-    "blockers": [],
-    "recommendations": ["schema.geo.missing"],
-    "location_id": 0
-  }
-}
-```
-
-**Read-only, and there is no write method.** The markup is derived from the
-business, its location, hours and services; the way to change it is to
-change those. A route that could edit the graph directly would be a second
-place where `name` lives, which the data model forbids. **Who** publishes it
-is a setting, saved through `/settings` as `schema_mode`.
-
-`data` comes from the same cache the front end prints, so the preview is
-what search engines see rather than a second rendering that could diverge.
-
-**`blockers` stop publication; `recommendations` do not.** A blocker means
-nothing is printed at all — no name, an incomplete address, or a location
-marked permanently closed, which schema.org has no way to express, so the
-honest output is none. A recommendation is a value that is simply absent.
-
-| Blocker | |
-|---|---|
-| `schema.business.missing` | No business record. |
-| `schema.location.missing` | No location. |
-| `schema.name.missing` | No name to publish. |
-| `schema.address.incomplete` | Street, city or country missing. |
-| `schema.location.permanently_closed` | Nothing is published for a closed place. |
-
-Recommendations: `schema.phone.missing`, `schema.website.missing`,
-`schema.logo.missing`, `schema.description.missing`, `schema.geo.missing`,
-`schema.hours.missing`.
-
-## Opening hours in the markup
-
-The three-state model survives into the output, and this is the rule most
-worth knowing:
-
-- A day **nobody configured** is omitted entirely. Publishing `00:00–00:00`
-  for it would tell Google the business is shut that day, which is a claim
-  the plugin has no basis to make.
-- A day **explicitly marked closed** *is* published as `00:00–00:00` —
-  there the operator did say so.
-- A **split shift** becomes two specifications for the same day.
-- **24 hours** becomes `00:00–23:59`.
-- A **temporarily closed** location publishes no hours at all: its stored
-  hours describe normal weeks, and normal weeks are not what is happening.
-
-Day names are the schema.org English identifiers and are never translated —
-they are vocabulary, not text for a reader.
-
-## Who publishes it
-
-`schema_mode` decides, and `meta.ownership` explains the outcome:
-
-| Mode | Behaviour |
-|---|---|
-| `auto` | Publish, unless a plugin **known** to publish LocalBusiness is active. |
-| `plugin` | Always publish. |
-| `seo_plugin` | Never publish; the SEO plugin owns it. |
-| `disabled` | Never publish. |
-
-Two LocalBusiness nodes on one page is a real problem — search engines pick
-one and the other's claims are ignored or merged unpredictably. But *an SEO
-plugin being active* does not mean it publishes this markup: Yoast only does
-with its Local SEO add-on, Rank Math only when configured as a local
-business. So `detected[].emits_local_business` is three-valued — `true`,
-`false`, or `null` when it cannot be determined — and **`auto` stands aside
-only for `true`**. A `null` never changes behaviour on its own; it is
-surfaced so the operator can look at their own page source and decide.
-Deferring to anything uncertain would leave many sites silently publishing
-nothing, which is the worse failure because it is invisible.
-
-Filters: `fhint_schema_graph` (add or change nodes),
-`fhint_schema_detected_plugins` (correct the detection),
-`fhint_schema_render` (suppress output on a particular request).
 
 ---
 

@@ -13,18 +13,16 @@ defined( 'ABSPATH' ) || exit;
  * The areas a score is broken down into.
  *
  * Weights are relative, not percentages, and they are **renormalised over
- * the categories that actually ran**. A site with schema publishing turned
- * off is not a site that failed its schema checks — the category simply has
- * nothing to say, and its weight is redistributed rather than counted as
- * zero. Scoring a switched-off feature as failure would push every such
- * site into a band it does not belong in.
+ * the categories that actually ran**. A category whose rules all skipped
+ * has nothing to say, and its weight is redistributed rather than counted
+ * as zero. Scoring an unused feature as failure would push every such site
+ * into a band it does not belong in.
  */
 final class Category {
 
 	const BUSINESS  = 'business';
 	const LOCATION  = 'location';
 	const HOURS     = 'hours';
-	const SCHEMA    = 'schema';
 	const WEBSITE   = 'website';
 	const TECHNICAL = 'technical';
 
@@ -47,7 +45,6 @@ final class Category {
 			self::BUSINESS  => 30,
 			self::LOCATION  => 25,
 			self::HOURS     => 15,
-			self::SCHEMA    => 15,
 			self::WEBSITE   => 10,
 			self::TECHNICAL => 5,
 		);

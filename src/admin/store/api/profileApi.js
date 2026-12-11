@@ -87,9 +87,7 @@ export const profileApi = baseApi.injectEndpoints({
       // Only a save that happened makes other screens stale; a refused one
       // changed nothing and should not cost a re-read.
       invalidatesTags: (result, error) =>
-        error
-          ? []
-          : ["Business", "Location", "Service", "Schema", "Audit", "Dashboard"],
+        error ? [] : ["Business", "Location", "Service", "Audit", "Dashboard"],
     }),
 
     // The four below answer with the whole profile, so each writes its

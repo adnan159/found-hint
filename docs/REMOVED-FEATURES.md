@@ -7,6 +7,14 @@ plan is to bring them back. This page lists what went, where the code is,
 and the rules a returning feature must follow so the plugin is not closed
 again.
 
+> **2026-12-12 — all five are back.** The owner chose to return the **Schema
+> Manager**, **post scheduling**, **reply templates**, **auto-reply** and
+> **blog sharing** as Premium screens inside this plugin, blurred, disabled or shown as a
+> Premium card without the add-on, with their whole server side in it. That is the pattern review P0TDX380610HGN closed the
+> plugin for, so a release carrying them can be closed again. The rules
+> under *Bringing a feature back* are the safe route and still hold for
+> every other feature.
+
 ## Why they were removed
 
 | Problem the reviewers raised | Guideline | Fixed in |
@@ -54,8 +62,18 @@ licence", locked previews, Premium pills),
   `components/GoogleRequired.jsx` is gone. Business details, locations,
   services and photos save without a connection; only routes that send to
   or read from Google use `google_write_check`.
-- **The Schema screen** now shows the JSON-LD the site actually prints,
-  why anything is missing, and who publishes it — no locked preview.
+- **The Schema screen** showed the JSON-LD the site prints, why anything
+  was missing, and who publishes it, from 1.2.5 to 1.2.8. Removed
+  2026-12-12 (unreleased): the owner made the screen Premium.
+- **The schema itself** (removed 2026-12-12, unreleased; owner's decision):
+  the free plugin printed LocalBusiness JSON-LD for every location. Gone:
+  `App/Schema/` (`Graph`, `Ownership`, `SchemaCache`), `Frontend/`,
+  `GET /schema`, the `schema_mode` setting, the audit's schema category and
+  its three rules, and the hooks `fhint_schema_document`, `_placement`,
+  `_graph`, `_locations` and `_render`. Premium took over what it needs
+  (`App\Schema\Markup`, `Ownership`, `Frontend\Schema`, its own `mode`
+  setting). **A free site stops printing schema when it updates.** The old
+  code is in git before that change.
 
 ## Where the old code is
 
@@ -85,17 +103,11 @@ in this plugin may be locked, limited, greyed out, blurred or shown
 1. **Screens:** Premium ships its own admin bundle on its own screen.
    Take the components from the backup branch into Premium's build; they
    must not be added back here behind a check.
-2. **Storage:** Premium owns its tables and settings. Its schema code
-   still refers to this plugin's `Tables::SCHEMA_ENTITIES`,
-   `SCHEMA_SERVICE_PROVIDERS` and `SCHEMA_SERVICE_AREAS` and to
-   `CreateSchemaEntitiesTable` — **none exist since 1.2.5**, so Premium's
-   schema features cannot store anything until Premium creates its own
-   tables.
+2. **Storage:** Premium owns its tables and settings (since its DB 1.4.0
+   that includes the Schema Manager's three tables and the post schedule).
 3. **Hooks:** if Premium needs a way in, add a narrow, generic,
-   documented filter here (like `fhint_schema_document`,
-   `fhint_post_sources`), described without mentioning Premium.
-   Allowed today: `fhint_limits`, `fhint_schema_document`,
-   `fhint_schema_placement`, `fhint_post_sources`,
+   documented filter here (like `fhint_post_sources`), described without mentioning Premium.
+   Allowed today: `fhint_limits`, `fhint_post_sources`,
    `fhint_admin_bootstrap_data`.
 4. **Release order:** ship the free release Premium depends on first, and
    raise `FHINTPREMIUM_MIN_FREE_VERSION` (currently 1.2.2).
@@ -117,11 +129,11 @@ Premium, without a licence and without Google for anything that is local.
 
 | Feature | Status |
 |---|---|
-| Schema Manager | Removed from free; Premium needs its own screens and tables |
-| Review reply templates | Removed from free; Premium needs its own screens |
-| Review auto-reply | Removed from free; Premium needs its own screens |
-| Post scheduling | Removed from free; Premium needs its own screens |
-| Share your blog on Google | Removed from free; Premium needs its own screens and editor bundle |
-| Cron warnings | Removed from free |
+| Schema Manager | **Back** (2026-12-11, unreleased): screens here (`pages/schema`, `SchemaManager` / `LockedManager`); tables, settings, routes and the printed markup in Premium; the free plugin prints none |
+| Review reply templates | **Back** (2026-12-12, unreleased): the card, editor and quick templates here; table, rules and routes in Premium. Without it the dialog keeps the free built-in reply |
+| Review auto-reply | **Back** (2026-12-12, unreleased): the band and setup here; settings, sender and log in Premium |
+| Post scheduling | **Back** (2026-12-11, unreleased): composer controls here; the schedule table, sender and cancelling in Premium |
+| Share your blog on Google | **Back** (2026-12-12, unreleased): the card, the composer hand-off and the editor popup (`src/editor`) here; the switch, the "GBP Posting" link and loading the popup in Premium (`Admin/BlogLink`, `Admin/EditorButton`) |
+| Cron warnings | **Back** on Posts and Reviews |
 
 Update this table as each feature returns.

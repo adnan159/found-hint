@@ -58,10 +58,6 @@ function context( array $overrides = array() ) {
 			'coordinates'     => array( 'has_both' => true ),
 			'hours'           => hours_payload( true, array() ),
 		),
-		'schema'           => array( '@graph' => array( array( 'openingHoursSpecification' => array( array() ) ) ) ),
-		'schema_published' => true,
-		'schema_mode'      => 'auto',
-		'schema_ownership' => array( 'detected' => array() ),
 		'google'           => array( 'status' => 'connected' ),
 		'google_location'  => array(
 			'location_name' => 'locations/456',
@@ -146,7 +142,7 @@ function check_rule( $id, $expected, Context $context, $label ) {
 
 $rules = Registry::rules();
 
-check( count( $rules ) >= 20, 'the core rule set is registered' );
+check( count( $rules ) >= 19, 'the core rule set is registered' );
 
 $ids = array();
 
@@ -263,75 +259,6 @@ check_rule( 'hours.complete', Result::FAIL, $partial, 'days with no answer are r
 check_same( 2, count( run_rule( 'hours.complete', $partial )->context['days'] ), 'naming each unanswered day' );
 
 check_rule( 'hours.complete', Result::PASS, context(), 'a fully answered week passes' );
-
-// -- Schema ----------------------------------------------------------------
-
-check_rule( 'schema.published', Result::FAIL, context( array( 'schema_published' => false ) ), 'not publishing fails' );
-
-// Choosing not to publish is a decision, not a failure.
-check_rule(
-	'schema.published',
-	Result::SKIP,
-	context( array( 'schema_published' => false, 'schema_mode' => 'disabled' ) ),
-	'publishing switched off deliberately is skipped, not failed'
-);
-check_rule(
-	'schema.published',
-	Result::SKIP,
-	context( array( 'schema_published' => false, 'schema_mode' => 'seo_plugin' ) ),
-	'and so is handing the job to an SEO plugin'
-);
-
-check_rule(
-	'schema.hours',
-	Result::FAIL,
-	context( array( 'schema' => array( '@graph' => array( array() ) ) ) ),
-	'markup without opening hours fails'
-);
-check_rule(
-	'schema.hours',
-	Result::SKIP,
-	context( array( 'schema_published' => false ) ),
-	'and is skipped when nothing is published at all'
-);
-
-// -- Conflicting markup ----------------------------------------------------
-
-$conflict = context(
-	array(
-		'schema_ownership' => array(
-			'detected' => array(
-				array( 'name' => 'Yoast SEO', 'emits_local_business' => true ),
-			),
-		),
-	)
-);
-
-check_rule( 'schema.conflict', Result::FAIL, $conflict, 'a plugin known to publish the same markup is reported' );
-
-$unknown = context(
-	array(
-		'schema_ownership' => array(
-			'detected' => array(
-				array( 'name' => 'Rank Math', 'emits_local_business' => null ),
-			),
-		),
-	)
-);
-
-check_rule( 'schema.conflict', Result::FAIL, $unknown, 'so is one that might be — it cannot be ruled out' );
-
-$harmless = context(
-	array(
-		'schema_ownership' => array(
-			'detected' => array(
-				array( 'name' => 'The SEO Framework', 'emits_local_business' => false ),
-			),
-		),
-	)
-);
-
-check_rule( 'schema.conflict', Result::PASS, $harmless, 'a plugin known not to publish it is no conflict' );
 
 // -- Website ---------------------------------------------------------------
 
@@ -583,22 +510,22 @@ $with_skip = Score::calculate(
 check_same( 100, $with_skip['score'], 'a skipped check does not drag the score down' );
 check_same( 1, $with_skip['categories'][ Category::BUSINESS ]['checks'], 'and is not counted as a check' );
 
-$skip_only = Score::calculate( array( entry( Category::SCHEMA, Result::SKIP ) ) );
+$skip_only = Score::calculate( array( entry( Category::TECHNICAL, Result::SKIP ) ) );
 
 check_same( 0, $skip_only['score'], 'a run where everything skipped has no score' );
 check( false === $skip_only['scored'], 'and says so, rather than claiming a zero was earned' );
 
 // -- A category with nothing to judge is redistributed, not failed ---------
 
-$without_schema = Score::calculate(
+$without_technical = Score::calculate(
 	array(
 		entry( Category::BUSINESS, Result::PASS ),
-		entry( Category::SCHEMA, Result::SKIP ),
+		entry( Category::TECHNICAL, Result::SKIP ),
 	)
 );
 
-check_same( 100, $without_schema['score'], 'a site not publishing schema can still score 100' );
-check( ! isset( $without_schema['categories'][ Category::SCHEMA ] ), 'and the empty category is absent from the breakdown' );
+check_same( 100, $without_technical['score'], 'a site with no Google connection to judge can still score 100' );
+check( ! isset( $without_technical['categories'][ Category::TECHNICAL ] ), 'and the empty category is absent from the breakdown' );
 
 // -- Bands -----------------------------------------------------------------
 
@@ -624,5 +551,9 @@ check_same( 3, $counted['rules_run'], 'a skipped rule is not counted as run' );
 check_same( 2, $counted['issues_total'], 'findings are counted' );
 check_same( 1, $counted['issues_passed'], 'and so are passes' );
 check_same( 2, $counted['issues_medium'], 'severity is tallied from the rule, not the result' );
+
+// -- No schema here --------------------------------------------------------
+
+check( ! in_array( 'schema', Category::all(), true ), 'the audit has no schema category: this plugin publishes none' );
 
 finish( 'Audit engine' );

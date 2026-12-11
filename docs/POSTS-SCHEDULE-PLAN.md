@@ -1,10 +1,10 @@
 # Posts scheduling — build plan
 
-> **Removed from the free plugin in 1.2.5 (WordPress.org Guideline 5).**
-> Post scheduling and blog sharing (including the block-editor button) are
-> no longer in this plugin; posting to Google stays. The removed screens
-> are on the branch `backup/develop-pre-wporg-review`, the server side in
-> `../found-hint-premium`. See [REMOVED-FEATURES.md](REMOVED-FEATURES.md).
+> **2026-12-12:** Scheduling and blog sharing are back, after being removed in
+> 1.2.5: screens in this plugin; storage, routes and the block-editor hook-up
+> in FoundHint Premium. Where this plan says the free plugin owns a table,
+> setting, filter or route for them, Premium now does. See
+> [REMOVED-FEATURES.md](REMOVED-FEATURES.md).
 
 Source: the "FoundHint Posts" design (`Product roadmap priorities – FoundHint
 Posts.html`, 2026-11-05). Scheduling is FoundHint Premium (feature keys

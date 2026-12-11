@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       FoundHint – Local SEO, Schema & Google Business Profile Manager
  * Plugin URI:        https://foundhint.com/local-seo/
- * Description:       Local SEO WordPress plugin to manage business info, locations, schema, audits, and Google Business Profile from one simple dashboard.
+ * Description:       Local SEO WordPress plugin to manage business info, locations, audits, and Google Business Profile from one simple dashboard.
  * Version:           1.2.8
  * Requires at least: 6.6
  * Requires PHP:      7.4
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - init_plugin()       → dispatch_hooks() wires every module
  *
  * dispatch_hooks() is the single source of truth for which top-level
- * modules exist. Each module (Database, API, Frontend, Admin) is a thin
+ * modules exist. Each module (Database, API, Admin) is a thin
  * dispatcher class with a static init() that wires its own hooks and
  * instantiates one class per sub-concern from the matching includes/
  * subdirectory. When adding a capability, add a class under the matching
@@ -145,7 +145,6 @@ final class FHINT {
 		FHINT\API::init();
 		FHINT\Google::init();
 		FHINT\Audit::init();
-		FHINT\Frontend::init();
 
 		if ( is_admin() ) {
 			FHINT\Admin::init();

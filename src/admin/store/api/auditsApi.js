@@ -53,7 +53,7 @@ export const auditsApi = baseApi.injectEndpoints({
         fix: response?.meta?.fix ?? null,
       }),
       // A fix changes business data, so everything derived from it is stale.
-      invalidatesTags: ["Audit", "Business", "Location", "Schema"],
+      invalidatesTags: ["Audit", "Business", "Location"],
     }),
   }),
 });

@@ -12,8 +12,6 @@ use FHINT\App\Google\Connection;
 use FHINT\App\Google\GoogleLocationRepository;
 use FHINT\App\Location\LocationRepository;
 use FHINT\App\Nap\Nap;
-use FHINT\App\Schema\Graph;
-use FHINT\App\Schema\Ownership;
 use FHINT\App\Service\Service;
 use FHINT\App\Service\ServiceRepository;
 
@@ -69,34 +67,6 @@ class Context {
 	public $services = array();
 
 	/**
-	 * The JSON-LD document this site would publish.
-	 *
-	 * @var array
-	 */
-	public $schema = array();
-
-	/**
-	 * Whether this plugin is publishing that markup.
-	 *
-	 * @var bool
-	 */
-	public $schema_published = false;
-
-	/**
-	 * The schema publishing mode in force.
-	 *
-	 * @var string
-	 */
-	public $schema_mode = '';
-
-	/**
-	 * The full ownership picture from Ownership::status().
-	 *
-	 * @var array
-	 */
-	public $schema_ownership = array();
-
-	/**
 	 * Google connection state.
 	 *
 	 * @var array
@@ -132,11 +102,6 @@ class Context {
 				'location_id' => \FHINT\App\Location\LocationDetails::services_list( $location ),
 			)
 		);
-
-		$context->schema           = Graph::from_parts( $context->nap, $context->services );
-		$context->schema_published = Ownership::should_publish() && Graph::is_publishable( $context->nap );
-		$context->schema_mode      = Ownership::mode();
-		$context->schema_ownership = Ownership::status();
 
 		$context->google = Connection::state();
 

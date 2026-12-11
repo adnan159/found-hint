@@ -1,6 +1,6 @@
 === FoundHint – Local SEO, Schema & Google Business Profile Manager ===
 Contributors: foundhint
-Tags: local seo, google business profile, local business schema, multi location, google reviews
+Tags: local seo, google business profile, local seo audit, multi location, google reviews
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,15 +8,15 @@ Stable tag: 1.2.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Local SEO plugin to manage Google Business Profile info, schema, audits, reviews and posts for every location from your WordPress dashboard.
+Local SEO plugin to manage Google Business Profile info, audits, reviews and posts for every location from your WordPress dashboard.
 
 == Description ==
 
-Your business info, locations, schema and Google reviews in one place. Free multi-location support, and no Google Cloud project or API key needed.
+Your business info, locations and Google reviews in one place. Free multi-location support, and no Google Cloud project or API key needed.
 
 ## FoundHint – Local SEO Plugin to Get Found by Local Customers
 
-**FoundHint** is a free **[local SEO plugin for WordPress](https://foundhint.com/)** that helps you manage your Google Business Profile info, LocalBusiness schema, audits, posts, multiple locations and reviews from your WordPress dashboard.
+**FoundHint** is a free **[local SEO plugin for WordPress](https://foundhint.com/)** that helps you manage your Google Business Profile info, audits, posts, multiple locations and reviews from your WordPress dashboard.
 
 When your details are right everywhere, local customers find you, trust you and visit you. That is what [local SEO](https://foundhint.com/local-seo/) is really about.
 
@@ -28,19 +28,18 @@ Multiple locations are included for free, and no Google Cloud project is needed.
 
 * **Multi-location management**, run every branch from one WordPress dashboard, free.
 * **Accurate business info with Google sync**, keep your website and Google Business Profile in step, and review every change before it's sent.
-* **LocalBusiness schema**, accurate structured data for every location, with no coding and no duplicates alongside other SEO plugins.
 * **Local SEO audit**, find what's missing, sorted by severity and explained in plain words.
 * **Review management**, read, filter and reply to Google reviews without leaving WordPress.
 * **Google Business Profile posts**, publish Update, Event and Offer posts to each location, with a live Google preview.
 * **Local SEO dashboard**, customer activity from Google, top search terms, profile completeness, reviews and a to-do list in one place.
 
-Multiple locations, Google Business Profile sync, schema, the audit and review replies are all included in the free version. No upsell to add your second branch.
+Multiple locations, Google Business Profile sync, the audit and review replies are all included in the free version. No upsell to add your second branch.
 
 ## Business Information and NAP Consistency
 
 Add your details once: name, business type and categories (from Google's own list), description with its earlier versions, phone numbers, email, website, opening date, price range, social profiles, booking and messaging links (appointment link, texting number, WhatsApp), hours, services, service area, logo, cover and gallery photos.
 
-Your name, address and phone (NAP) are stored once and reused in your schema, your audit and your Google Business Profile, so they stay consistent everywhere.
+Your name, address and phone (NAP) are stored once and reused in your audit and your Google Business Profile, so they stay consistent everywhere.
 
 ## Multi-Location SEO Plugin for WordPress
 
@@ -50,19 +49,13 @@ Run many branches from one WordPress site, free, and switch between them from th
 
 **Services:** a name, description, price, currency, URL and status for each, matched to a ready-made service from Google's list for your category.
 
-## Local Business Schema for WordPress
-
-Get accurate structured data with no coding. FoundHint builds LocalBusiness schema (with subtypes, address, geo coordinates, opening hours, services, contact details, social profiles and areas served) from the details you have already saved. Every location is published, and in your page source the JSON-LD sits between two FoundHint comments, so you can always see which plugin printed it.
-
-**No duplicate schema.** FoundHint detects **Yoast SEO**, **Rank Math**, **All in One SEO** and **SEOPress**. If one of them already outputs LocalBusiness schema, FoundHint can stand aside. It never changes or disables another plugin's settings.
-
 ## Works Alongside Your SEO Plugin
 
 FoundHint focuses only on local search: multiple locations, Google Business Profile sync and review replies, all free. Keep your current SEO plugin for content and on-page SEO, and let FoundHint handle the local side.
 
 ## Local SEO Audit and Health Score
 
-A built-in local SEO checklist for WordPress. The audit checks your business and location details, opening hours, structured data (and conflicts with other plugins), HTTPS, homepage availability, indexability and canonical URL, and your Google Business Profile connection, including whether the name and phone match your website.
+A built-in local SEO checklist for WordPress. The audit checks your business and location details, opening hours, HTTPS, homepage availability, indexability and canonical URL, and your Google Business Profile connection, including whether the name and phone match your website.
 
 Every issue is sorted by severity (**Critical**, **High**, **Medium**, **Low**, **Passed**) and explained in plain words. One simple health score, with a trend over time, shows your progress.
 
@@ -94,7 +87,7 @@ FoundHint works alongside Gutenberg, the Classic Editor, Yoast SEO, Rank Math, A
 
 ## Local SEO for Every Local Business
 
-Restaurants, cafes and hotels; plumbers, electricians, HVAC and other service area businesses; dentists, doctors and clinics; lawyers, accountants and real estate agents; salons, spas and gyms; auto repair shops and dealerships; retail stores; and agencies managing many client locations. Pick the right Google category and LocalBusiness subtype, list your services, and your schema and Google Business Profile follow from the same data.
+Restaurants, cafes and hotels; plumbers, electricians, HVAC and other service area businesses; dentists, doctors and clinics; lawyers, accountants and real estate agents; salons, spas and gyms; auto repair shops and dealerships; retail stores; and agencies managing many client locations. Pick the right Google category, list your services, and your Google Business Profile follows from the same data.
 
 == External services ==
 
@@ -157,11 +150,11 @@ No scripts, styles or fonts are loaded from remote hosts; the only remote conten
 
 = Do I need a Google account? =
 
-No. Your business details, locations, opening hours, services, schema and the audit all work without one. You enter the details yourself on the Business screen or in the guided setup. A Google account is only needed for the features that work with Google: importing from and publishing to your Google Business Profile, its photos and posts, and Google reviews. You connect it with FoundHint Connect or with your own Google Cloud client.
+No. Your business details, locations, opening hours, services and the audit all work without one. You enter the details yourself on the Business screen or in the guided setup. A Google account is only needed for the features that work with Google: importing from and publishing to your Google Business Profile, its photos and posts, and Google reviews. You connect it with FoundHint Connect or with your own Google Cloud client.
 
 = Is FoundHint a free WordPress local SEO plugin? =
 
-Yes. Multiple locations, schema, the audit, Google Business Profile sync and review replies are free.
+Yes. Multiple locations, the audit, Google Business Profile sync and review replies are free.
 
 = Do I need a Google Cloud project, API key or client secret? =
 
@@ -179,17 +172,9 @@ In your own site's database, encrypted with a key derived from your WordPress sa
 
 Your locations stay as they are. Each location remembers its own Google listing, so connecting the same account again links them back instead of importing them a second time.
 
-= Will this fight with my SEO plugin over schema? =
-
-No. FoundHint detects when another plugin already publishes business schema and stands aside, because two descriptions of one business on a page is worse than one. You can override that choice on the Schema screen.
-
 = Can I have more than one location? =
 
 Yes, free. Each Google listing keeps its own location, with its own address, phone numbers, opening hours, services, photos and reviews.
-
-= How do I add local business schema in WordPress? =
-
-Enter your business and location details, or import them from Google. FoundHint publishes LocalBusiness JSON-LD for every location automatically. No code needed.
 
 = What happens to my data if I delete the plugin? =
 
@@ -197,11 +182,11 @@ Nothing is removed unless you ask for it. Turn on *Delete data on uninstall* in 
 
 = Will FoundHint help me rank in the Google map pack? =
 
-It helps with the parts you control: complete and consistent business details, accurate LocalBusiness schema, a matching Google Business Profile, and replies to your reviews. No plugin can guarantee rankings, which also depend on distance, competition and your reviews.
+It helps with the parts you control: complete and consistent business details, a matching Google Business Profile, and replies to your reviews. No plugin can guarantee rankings, which also depend on distance, competition and your reviews.
 
 = Does it work for service area businesses? =
 
-Yes. Each location can list the places you serve beyond your address, and that service area is used in your schema and can be sent to your Google Business Profile.
+Yes. Each location can list the places you serve beyond your address, and that service area can be sent to your Google Business Profile.
 
 = Can I publish Google Business Profile posts from WordPress? =
 
@@ -219,10 +204,6 @@ Yes. FoundHint runs alongside WooCommerce, so stores with physical locations can
 
 Yes. FoundHint Premium is a separate add-on, sold on [foundhint.com](https://foundhint.com/pricing/). Everything in this plugin works fully without it.
 
-= How can I see the schema FoundHint adds to my pages? =
-
-Open your page source and look for the comment *This site uses FoundHint Local SEO*. The JSON-LD sits between it and the closing *FoundHint Local SEO* comment. The Schema screen shows the same markup.
-
 = Will FoundHint slow down my website? =
 
 No. Google is never contacted on visitor-facing pages, and no scripts or stylesheets are loaded from remote hosts.
@@ -234,9 +215,8 @@ No. Google is never contacted on visitor-facing pages, and no scripts or stylesh
 3. Connecting Google Business Profile with a single button.
 4. Importing from Google: every field side by side, nothing saved until you choose.
 5. The audit: plain findings, most urgent first.
-6. The schema FoundHint publishes, exactly as search engines see it.
-7. Reviews for each location, with replies posted from WordPress.
-8. Google Business Profile posts with a live Google preview.
+6. Reviews for each location, with replies posted from WordPress.
+7. Google Business Profile posts with a live Google preview.
 
 == Changelog ==
 

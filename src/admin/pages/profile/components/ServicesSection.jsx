@@ -90,10 +90,7 @@ export function ServicesSection({ model, onChange, errors, services }) {
             "fhint:m-0 fhint:min-w-0 fhint:flex-1 fhint:text-sm",
           )}
         >
-          {__(
-            "Services shown on your Google profile and in your website markup.",
-            "foundhint-local-seo",
-          )}
+          {__("Services shown on your Google profile.", "foundhint-local-seo")}
         </p>
         <button
           type="button"

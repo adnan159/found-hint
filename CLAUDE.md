@@ -5,8 +5,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 ## What this is
 
 **FoundHint** — a WordPress plugin that builds a local SEO command center:
-business profile, locations, services, JSON-LD schema, an audit with a
-score, and (planned) Google Business Profile sync and ranking tracking.
+business profile, locations, services, an audit with a score, and (planned) Google Business Profile sync and ranking tracking.
 
 The PHP side is a flat set of top-level **modules**, each a thin dispatcher
 class with a static `init()` owning one subdirectory of classes. The admin
@@ -15,12 +14,15 @@ is a Vite-built React SPA mounted on a single WordPress admin page.
 The data layer (business, locations, opening hours, services), its REST API
 and the admin screens for all of it are built.
 
-**Schema:** the free plugin prints LocalBusiness JSON-LD for every
-location, built from saved data (`App\Schema\Graph`). The Schema screen
-shows exactly what is printed, why anything is not, and who publishes it
-(`schema.mode`). The Schema Manager, review auto-reply, reply templates,
-post scheduling and blog sharing belong to **FoundHint Premium** and live
-entirely in that add-on — see *Free/Pro* below.
+**Schema is Premium, all of it** (owner's decision, 2026-12-12): this plugin
+prints no JSON-LD, has no schema code, route, setting or audit rule, and
+runs nothing on a visitor's page. FoundHint Premium builds and prints the
+markup. No text here may say the free plugin publishes structured data.
+
+The Schema Manager, post scheduling, blog sharing, reply
+templates and auto-reply are **FoundHint Premium**: their React screens are here, marked Premium and blurred or
+disabled without the add-on; their server side is all in the add-on — see
+*Free/Pro* below.
 
 The sibling `local-seo` plugin in this same directory is the reference for
 the *product*: its `docs/DATABASE.md`, `API.md` and `FEATURES.md` describe
@@ -31,7 +33,8 @@ from there; the structure is defined here.
 
 ```bash
 npm run dev              # Vite dev server for the admin React SPA (vite.admin.config.js)
-npm run build            # Production build of the admin SPA → assets/build/admin
+npm run build            # Production build → assets/build/admin (the SPA) and assets/build/editor
+npm run dev:editor       # Vite dev server for the block editor's GBP Posting popup (src/editor)
 npm run lint              # eslint over src/
 npm run plugin:prepare    # build + copy everything (minus buildExclude globs in package.json) into ./build
 npm run plugin:publish    # plugin:prepare + zip ./build into found-hint.zip (folder inside: foundhint-local-seo/)
@@ -47,7 +50,6 @@ php tests/Smoke/rest-routes.php        # every route is registered and guarded
 php tests/Smoke/onboarding.php         # the guided-setup position store
 php tests/Smoke/google.php             # the OAuth handshake
 php tests/Smoke/google-profiles.php    # profile sync and mapping rules
-php tests/Smoke/schema-graph.php       # the JSON-LD graph and who publishes it
 php tests/Smoke/audit.php              # the rule set, scoring and the registry
 php tests/Smoke/dashboard.php          # the score trend and what the card may claim
 php tests/Smoke/google-refresh.php     # categories, attributes and photos read from a listing
@@ -115,11 +117,10 @@ FHINT\App\Core\Capabilities::init();  // grants manage_fhint via user_has_cap
 FHINT\Installer::check_update();      // version-gated dbDelta migrations
 FHINT\Database::init();               // table creation + init-hook wiring
 FHINT\API::init();                    // registers all REST controllers
-FHINT\Frontend::init();
 FHINT\Admin::init();                  // only if is_admin()
 ```
 
-Every top-level namespace (`API`, `Frontend`, `Admin`, `Database`) follows
+Every top-level namespace (`API`, `Admin`, `Database`) follows
 the same pattern: a thin dispatcher class with a static `init()` that
 instantiates one class per sub-concern and calls its hook-registration
 method (`register_routes()` via `rest_api_init` for REST controllers).
@@ -149,8 +150,6 @@ includes/
 ├── Database/Tables.php     the one place a table name is spelled out
 ├── Database.php            create_tables() + init-hook wiring
 ├── Database/               one Create<Name>Table class per table
-├── Frontend.php            dispatcher (public requests)
-├── Frontend/               public-facing handlers
 ├── Installer.php           activation + version-gated migrations
 ├── functions.php           global non-class helpers only
 └── hooks.php               global hook wiring only
@@ -283,7 +282,10 @@ route in `routes.jsx` and an entry in the sidebar; do not add
 - **Assets load on our screen only.** `Enqueue` gates on the exact hook
   suffix `toplevel_page_fhint`. Verify by loading an unrelated admin page
   and grepping the HTML for `fhint-admin`. Shared look lives in
-  `src/admin/styles/theme.css` (FoundHint-only selectors).
+  `src/admin/styles/theme.css` (FoundHint-only selectors). This plugin never
+  loads the second bundle, `assets/build/editor` (`src/editor`: the GBP
+  Posting popup in the block editor) — FoundHint Premium does, on a blog
+  post, while blog sharing is on.
 - **CSS never reaches WordPress's own interface** — not even on our
   screen (Plugin Directory review). Tailwind's reset runs inside `@scope`:
   `src/admin/preflight-scoped.css` (the app's `#fhint-app` and the
@@ -401,15 +403,15 @@ gating pattern described there — see *Free/Pro*.)
 
 - Audits never run on a front-end request; the front end reads stored
   results.
-- Cache schema output and audit results; invalidate on write.
+- Cache audit results; invalidate on write.
 - No external HTTP during page rendering, ever.
 - Watch for N+1: load a location's hours in one query, not one per day.
 
 ## Free/Pro
 
 **WordPress.org Guideline 5 (trialware) applies to everything here.** The
-free plugin must be fully functional on its own and must not contain any
-feature that is locked, disabled, limited, greyed out, blurred, or shown
+free plugin must be fully functional on its own and, by the guideline, must
+not contain any feature that is locked, disabled, limited, greyed out, blurred, or shown
 "read-only until you upgrade". It must not know about licences. A version
 was rejected for exactly this (2026-11): Premium UI lived in this bundle
 behind `hasPro()`. That code was removed; the pre-removal state is on the
@@ -417,27 +419,40 @@ branch `backup/develop-pre-wporg-review` (never merge it back: it predates
 every review fix). With those features out, the plugin was **approved on
 WordPress.org after 1.2.7** (reported 2026-12-11).
 
-**The removed features are coming back later** — Schema Manager, review
-templates, auto-reply, post scheduling, blog sharing and cron warnings.
-What went, where the code is, and the rules a returning feature must meet
-are in [`docs/REMOVED-FEATURES.md`](docs/REMOVED-FEATURES.md). Update its
-status table as each one returns.
+**Owner's decision, 2026-12-11 and 12: the Schema Manager, post scheduling,
+reply templates, auto-reply and blog sharing are back, as Premium screens in this bundle**
+(blurred, disabled or a marked card without the add-on), knowing Guideline 5
+is what the plugin was closed for. It covers those five features only.
+Writing posts with AI is still out; what went, where the code is and each one's status are in
+[`docs/REMOVED-FEATURES.md`](docs/REMOVED-FEATURES.md).
 
 **Dashboard rebuild:** roadmap, phases and open decisions in
 [`docs/DASHBOARD-PLAN.md`](docs/DASHBOARD-PLAN.md). The ranking-grid cards
 and the SEO audit card come later (the audit is not finished); no card
 there may be locked, badged PRO or quota-limited.
 
-- **No Premium code in this plugin** — no Premium screens, hidden or not, no
-  feature flags read from Premium, no licence state, no Premium REST client
-  code, no settings keys or tables that only Premium uses.
+- **A Premium screen here is only React.** Its routes, tables, settings,
+  jobs and rules live in FoundHint Premium. No PHP in this plugin may
+  refer to Premium, a licence or a plan.
+- **Ask `hasPro( feature )`** (`src/admin/lib/pro.js`, from `window.FHINT.pro`,
+  which the add-on fills in) and call its routes through `proRestUrl()`.
+  Without the feature: no request to Premium, and the screen is blurred
+  (`LockedTab`, with `inert` set by hand), the control disabled, or — on
+  Reviews — a card saying what it does (`AutoReplyBand`, `TemplatesUpsell`),
+  with `SoonTag kind="pro"` or "Premium" in words.
+- **Never take a working free feature away to do it.** The
+  reply dialog keeps its built-in reply (`QuickReply`) without the add-on.
+  The one exception is schema — the screen and the markup — which the
+  owner made Premium.
+  Nothing else in the plugin may be locked, limited or blurred.
 - **Allowed:** generic, documented extension hooks (`fhint_limits` — free
-  defaults are unlimited and must stay so —, `fhint_schema_document`,
-  `fhint_schema_placement`, `fhint_post_sources`,
-  `fhint_admin_bootstrap_data`). Docblocks describe them generically, never
+  defaults are unlimited and must stay so —,
+  `fhint_post_sources`, `fhint_post_statuses`,
+  `fhint_post_list_args`, `fhint_post_presented`, `fhint_post_needs_ready`,
+  `fhint_post_refused`, `fhint_admin_bootstrap_data`). Docblocks describe them generically, never
   as "for Pro".
 - **Allowed:** a plain link to the add-on (plugin-row action link, a neutral
-  readme FAQ). Never an upsell card where a feature would be.
+  readme FAQ).
 
 **FoundHint Premium** (`../found-hint-premium`) is a separate add-on that ships
 its own code — PHP and, when it needs screens, its own admin bundle and

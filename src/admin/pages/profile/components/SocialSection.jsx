@@ -1,10 +1,11 @@
-import { useState } from "react";
-import { __, _n, sprintf } from "@wordpress/i18n";
+import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
+import { hasPro } from "@/lib/pro";
 import { linkState } from "../model";
-import { help, label, linkButton } from "../styles";
+import { help, label } from "../styles";
 import BookingCards from "./social/BookingCards";
 import LinkCard from "./social/LinkCard";
+import SameAsPreview from "./social/SameAsPreview";
 import { NETWORKS, ORDER } from "./social/networks";
 
 const GRID =
@@ -21,7 +22,6 @@ const GRID =
  * missing feature.
  */
 export function SocialSection({ model, onChange, errors, social }) {
-  const [showJson, setShowJson] = useState(false);
   const profiles = model.profiles ?? {};
 
   const networks = [
@@ -99,7 +99,7 @@ export function SocialSection({ model, onChange, errors, social }) {
             </h3>
             <p className={cn(help, "fhint:m-0")}>
               {__(
-                "Other places your business is listed. These are not shown on your Google profile, but every working link goes into your website markup so search engines can tell they all belong to you.",
+                "Other places your business is listed. These are not shown on your Google profile.",
                 "foundhint-local-seo",
               )}
             </p>
@@ -108,61 +108,15 @@ export function SocialSection({ model, onChange, errors, social }) {
         </div>
       ) : null}
 
-      <div className="fhint:grid fhint:gap-2 fhint:border fhint:border-border fhint:bg-muted fhint:px-[15px] fhint:py-[13px]">
-        <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3">
-          <span className="fhint:min-w-0 fhint:flex-1 fhint:text-sm">
-            <strong>
-              {sprintf(
-                /* translators: %d: number of links. */
-                _n(
-                  "%d link will be added to your business markup as sameAs.",
-                  "%d links will be added to your business markup as sameAs.",
-                  sameAs.length,
-                  "foundhint-local-seo",
-                ),
-                sameAs.length,
-              )}
-            </strong>{" "}
-            <span className="fhint:text-muted-strong">
-              {__(
-                "Empty and broken links are left out.",
-                "foundhint-local-seo",
-              )}
-            </span>
-          </span>
-          {sameAs.length ? (
-            <button
-              type="button"
-              onClick={() => setShowJson((value) => !value)}
-              aria-expanded={showJson}
-              className={linkButton}
-            >
-              {showJson
-                ? __("Hide the markup", "foundhint-local-seo")
-                : __("Show the markup", "foundhint-local-seo")}
-            </button>
-          ) : null}
-        </div>
-        {showJson && sameAs.length ? (
-          <pre className="fhint:m-0 fhint:overflow-auto fhint:border fhint:border-border fhint:bg-card fhint:p-3 fhint:font-mono fhint:text-[12px] fhint:leading-[1.5]">
-            {JSON.stringify({ sameAs }, null, 2)}
-          </pre>
-        ) : null}
-        {social?.same_as && !sameAs.length && social.same_as.length ? (
-          <span className={help}>
-            {__(
-              "The links saved before are still in your markup until you save.",
-              "foundhint-local-seo",
-            )}
-          </span>
-        ) : null}
-      </div>
+      {/* The links reach the website through FoundHint Premium's schema. */}
+      {hasPro("schema.output") ? (
+        <SameAsPreview sameAs={sameAs} saved={social?.same_as} />
+      ) : null}
     </>
   );
 }
 
-// How many working profile links a model holds — the section's badge, the
-// links that go into the markup. Booking links are not counted: they are
+// How many working profile links a model holds — the section's badge. Booking links are not counted: they are
 // not profiles of the business.
 export function workingLinks(model) {
   return Object.values(model?.profiles ?? {}).filter(

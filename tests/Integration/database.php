@@ -41,8 +41,6 @@ use FHINT\App\Post\PostRepository;
 use FHINT\App\Review\ReviewReply;
 use FHINT\App\Review\ReviewRepository;
 use FHINT\App\Review\Reviews as ReviewService;
-use FHINT\App\Schema\Graph;
-use FHINT\App\Schema\SchemaCache;
 use FHINT\App\Service\ServiceRepository;
 use FHINT\Database;
 use FHINT\Database\Tables;
@@ -1149,36 +1147,14 @@ OpeningHoursRepository::replace(
 	)
 );
 
-// -- Nap and the schema graph, from real rows ------------------------------
+// -- Nap, from real rows ---------------------------------------------------
 
 $nap = Nap::resolve();
 
 check_same( 'Downtown', $nap['name'], 'Nap resolves the location name over the business name' );
 check_same( '+1 512 555 0134', $nap['phone'], 'and falls back to the business phone' );
-check( Graph::is_publishable( $nap ), 'the real record is publishable' );
 
-$graph = Graph::build();
-$node  = $graph['@graph'][0];
-
-check_same( 'Dentist', $node['@type'], 'the graph is built from real rows' );
-check_same( 'Downtown', $node['name'], 'with the resolved name' );
-check( isset( $node['openingHoursSpecification'] ), 'and the hours read back out of the database' );
-
-$days = array();
-
-foreach ( $node['openingHoursSpecification'] as $spec ) {
-	$days[] = $spec['dayOfWeek'];
-}
-
-check( ! in_array( 'Wednesday', $days, true ), 'a day never configured stays out of the published markup' );
-check( in_array( 'Tuesday', $days, true ), 'an explicitly closed day is published' );
-check_same( 3, count( array_keys( array_flip( $days ) ) ), 'exactly the three configured days appear' );
-
-// -- The schema cache against a real stamp ---------------------------------
-
-$first_graph = SchemaCache::graph();
-
-check( ! empty( $first_graph['@graph'] ), 'the cache returns a graph' );
+// -- The data-changed stamp ------------------------------------------------
 
 $stamp_before = (int) get_option( 'fhint_data_changed_at', 0 );
 
@@ -1187,16 +1163,6 @@ LocationRepository::update( $location_id, array( 'name' => 'Downtown Renamed' ) 
 $stamp_after = (int) get_option( 'fhint_data_changed_at', 0 );
 
 check( $stamp_after >= $stamp_before, 'a write moves the data-changed stamp' );
-
-// Force the stamp forward so the comparison cannot be lost to same-second
-// writes, then confirm the cache rebuilds rather than serving the old name.
-update_option( 'fhint_data_changed_at', $stamp_after + 1, false );
-
-check_same(
-	'Downtown Renamed',
-	SchemaCache::graph()['@graph'][0]['name'],
-	'a moved stamp rebuilds the cached graph'
-);
 
 // -- The audit engine, stored -----------------------------------------------
 
@@ -1851,6 +1817,49 @@ check( is_wp_error( $fhint_result ) && 409 === $fhint_result->get_error_data()['
 check_same( 3, PostRepository::count( array( 'location_name' => 'locations/1' ) ), 'posts: three stored' );
 check_same( 1, PostRepository::count( array( 'location_name' => 'locations/1', 'status' => 'draft' ) ), 'posts: one draft' );
 check_same( 2, PostRepository::count( array( 'location_name' => 'locations/1', 'status' => 'live' ) ), 'posts: live includes still-processing' );
+
+// What another plugin can do with a post, through the filters.
+$fhint_one = array( 'location_name' => 'locations/1' );
+check_same( 1, PostRepository::count( $fhint_one + array( 'include' => array( $fhint_draft['id'] ) ) ), 'posts: include keeps only those ids' );
+check_same( 0, PostRepository::count( $fhint_one + array( 'include' => array() ) ), 'posts: an empty include matches nothing' );
+check_same( 2, PostRepository::count( $fhint_one + array( 'exclude' => array( $fhint_draft['id'] ) ) ), 'posts: exclude leaves those ids out' );
+check_same( 3, PostRepository::count( $fhint_one + array( 'exclude' => array() ) ), 'posts: an empty exclude leaves out nothing' );
+check_same( array( '', 'live', 'draft', 'failed' ), FHINT\App\Post\Posts::statuses(), 'posts: four statuses to filter by' );
+
+$fhint_narrow = static function ( $args ) use ( $fhint_draft ) {
+	return $args + array( 'include' => array( $fhint_draft['id'] ) );
+};
+add_filter( 'fhint_post_list_args', $fhint_narrow );
+$fhint_list = FHINT\App\Post\Posts::listing( $fhint_one + array( 'status' => '' ) );
+check_same( array( 1, 1 ), array( $fhint_list['total'], count( $fhint_list['items'] ) ), 'posts: fhint_post_list_args narrows the list and its total' );
+remove_filter( 'fhint_post_list_args', $fhint_narrow );
+
+// A source another plugin added, after that plugin is gone.
+$wpdb->update( fhint_table( 'posts' ), array( 'source' => 'elsewhere' ), array( 'id' => $fhint_draft['id'] ) );
+$fhint_result = FHINT\App\Post\Posts::update( $fhint_draft['id'], array( 'source' => 'elsewhere' ), false );
+check( is_array( $fhint_result ) && 'elsewhere' === $fhint_result['source'], 'posts: a stored post with a source nobody offers any more can still be saved' );
+check( FHINT\App\Post\Posts::create( 'locations/1', array( 'source' => 'elsewhere' ), false ) instanceof FHINT\App\Core\ValidationResult, 'posts: a new one with it is refused' );
+$wpdb->update( fhint_table( 'posts' ), array( 'source' => 'manual' ), array( 'id' => $fhint_draft['id'] ) );
+
+add_filter( 'fhint_post_needs_ready', '__return_true' );
+check( FHINT\App\Post\Posts::update( $fhint_draft['id'], array( 'summary' => '' ), false ) instanceof FHINT\App\Core\ValidationResult, 'posts: fhint_post_needs_ready holds a draft to the publishing rules' );
+remove_filter( 'fhint_post_needs_ready', '__return_true' );
+
+$fhint_refuse = static function ( $error, $post, $action ) {
+	return new WP_Error( 'fhint_test_refused', $action );
+};
+add_filter( 'fhint_post_refused', $fhint_refuse, 10, 3 );
+$fhint_answers = array();
+foreach ( array(
+	FHINT\App\Post\Posts::update( $fhint_draft['id'], array( 'summary' => 'No' ), false ),
+	FHINT\App\Post\Posts::publish( $fhint_draft['id'] ),
+	FHINT\App\Post\Posts::delete( $fhint_draft['id'] ),
+) as $fhint_result ) {
+	$fhint_answers[] = is_wp_error( $fhint_result ) ? $fhint_result->get_error_code() . ':' . $fhint_result->get_error_message() : 'done';
+}
+remove_filter( 'fhint_post_refused', $fhint_refuse, 10 );
+check( null !== PostRepository::find( $fhint_draft['id'] ), 'posts: a refused delete deletes nothing' );
+check_same( array( 'fhint_test_refused:update', 'fhint_test_refused:publish', 'fhint_test_refused:delete' ), $fhint_answers, 'posts: fhint_post_refused stops an update, a publish and a delete' );
 check_same( 1, PostRepository::count( array( 'source' => 'review' ) ), 'posts: one from a review' );
 check_same(
 	array( 'all' => 2, 'update' => 2, 'event' => 0, 'offer' => 0 ),
@@ -2871,7 +2880,7 @@ if ( $admins ) {
 	check_same( 2, count( $fhint_hours['special_hours'][0]['periods'] ), 'a special day keeps its break' );
 	check_same( 'Christmas Day', $fhint_hours['special_hours'][1]['note'], 'and a closed one its label' );
 	check_same( 1, count( OpeningHoursRepository::for_location( (int) $fhint_place['id'] ) ), 'the week is stored beside them' );
-	check( (int) get_option( 'fhint_data_changed_at' ) > 1, 'and the data is marked changed, so cached schema is rebuilt' );
+	check( (int) get_option( 'fhint_data_changed_at' ) > 1, 'and the data is marked changed' );
 
 	// Each key is saved on its own: a week sent alone must not be read as
 	// "and no special days".
@@ -3230,81 +3239,9 @@ if ( $admins ) {
 	FHINT\App\Profile\Profile::select( 0 );
 	check_same( 'gcid:dentist', FHINT\App\Google\Push\Publisher::local()['primary_category_id'], 'the main listing the business\'s' );
 
-	// The site's structured data: one business per location, each its own.
 	LocationRepository::update( (int) $fhint_branch['id'], array( 'postal_code' => '4100' ) );
 
-	$fhint_site_nodes = static function () {
-		$nodes = array();
-
-		foreach ( Graph::build_site()['@graph'] as $node ) {
-			$nodes[ $node['@id'] ] = $node;
-		}
-
-		return $nodes;
-	};
-
-	$fhint_nodes      = $fhint_site_nodes();
-	$fhint_branch_id  = Graph::location_business_id( (int) $fhint_branch['id'] );
-	$fhint_branch_node = isset( $fhint_nodes[ $fhint_branch_id ] ) ? $fhint_nodes[ $fhint_branch_id ] : array();
-
-	check( ! empty( $fhint_branch_node ), 'the site\'s structured data has a business entry for each location' );
-	check_same(
-		array( 'Harbour Pets', 'Pet food and grooming by the harbour.', 'PetStore', array( 'https://facebook.com/harbourpets' ) ),
-		array(
-			isset( $fhint_branch_node['name'] ) ? $fhint_branch_node['name'] : '',
-			isset( $fhint_branch_node['description'] ) ? $fhint_branch_node['description'] : '',
-			isset( $fhint_branch_node['@type'] ) ? $fhint_branch_node['@type'] : '',
-			isset( $fhint_branch_node['sameAs'] ) ? $fhint_branch_node['sameAs'] : array(),
-		),
-		'with that location\'s own name, description, type from its own category, and links'
-	);
-	check_same( '4100', isset( $fhint_branch_node['address']['postalCode'] ) ? $fhint_branch_node['address']['postalCode'] : '', 'and its own address' );
-	check( ! isset( $fhint_branch_node['parentOrganization'] ), 'a location with a name of its own is published as a business of its own' );
-
-	$fhint_branch_catalog_id = isset( $fhint_branch_node['hasOfferCatalog']['@id'] ) ? $fhint_branch_node['hasOfferCatalog']['@id'] : '';
-
-	check( '' !== $fhint_branch_catalog_id && Graph::catalog_id() !== $fhint_branch_catalog_id, 'its services are a catalog of their own' );
-	check_same(
-		array( 'Dog grooming' ),
-		isset( $fhint_nodes[ $fhint_branch_catalog_id ] ) ? array_column( array_column( $fhint_nodes[ $fhint_branch_catalog_id ]['itemListElement'], 'itemOffered' ), 'name' ) : array(),
-		'listing that location\'s services only'
-	);
-
-	if ( isset( $fhint_nodes[ Graph::business_id() ] ) ) {
-		check( 'Harbour Pets' !== $fhint_nodes[ Graph::business_id() ]['name'], 'while the main location keeps its own entry' );
-	}
-
-	LocationRepository::update( (int) $fhint_branch['id'], array( 'business_name' => '' ) );
-
-	$fhint_nodes = $fhint_site_nodes();
-
-	check_same(
-		array( '@id' => Graph::business_id() ),
-		isset( $fhint_nodes[ $fhint_branch_id ]['parentOrganization'] ) ? $fhint_nodes[ $fhint_branch_id ]['parentOrganization'] : null,
-		'a branch trading under the business\'s name points to the business as its parent'
-	);
-
-	$fhint_only_branch = static function () use ( $fhint_branch ) {
-		return array( (int) $fhint_branch['id'] );
-	};
-
-	add_filter( 'fhint_schema_locations', $fhint_only_branch );
-	check_same( array( $fhint_branch_id, trailingslashit( home_url( '/' ) ) . '#services-' . (int) $fhint_branch['id'] ), array_keys( $fhint_site_nodes() ), 'a page can be limited to one location' );
-	remove_filter( 'fhint_schema_locations', $fhint_only_branch );
-
-	LocationRepository::update( (int) $fhint_branch['id'], array( 'postal_code' => '' ) );
-
-	check( ! isset( $fhint_site_nodes()[ $fhint_branch_id ] ), 'a location that cannot be published is left out on its own' );
-
-	LocationRepository::update(
-		(int) $fhint_branch['id'],
-		array(
-			'business_name' => 'Harbour Pets',
-			'postal_code'   => '4100',
-		)
-	);
-
-	// The audit and the schema preview are per location too.
+	// The audit is per location too.
 	$fhint_audit_at = static function ( $location_id ) {
 		$request = new WP_REST_Request( 'GET', '/fhint/v1/audits' );
 
@@ -3348,15 +3285,6 @@ if ( $admins ) {
 	check( false === $fhint_dashboard_at( (int) $fhint_unaudited['id'] )->get_data()['data']['score']['has_audit'], 'a location never audited shows no score, not another location\'s' );
 
 	LocationRepository::delete( (int) $fhint_unaudited['id'] );
-
-	$fhint_schema_request = new WP_REST_Request( 'GET', '/fhint/v1/schema' );
-	$fhint_schema_request->set_query_params( array( 'location_id' => (int) $fhint_branch['id'] ) );
-
-	check_same( 'Harbour Pets', rest_do_request( $fhint_schema_request )->get_data()['data']['@graph'][0]['name'], 'GET /schema?location_id previews that location\'s own markup' );
-
-	$fhint_schema_request->set_query_params( array( 'location_id' => 999999 ) );
-
-	check_same( 404, rest_do_request( $fhint_schema_request )->get_status(), 'and a location that does not exist is a 404' );
 
 	// The dashboard checks further down count on their own runs being the
 	// newest, so these two go.
@@ -3795,22 +3723,6 @@ if ( $admins ) {
 	check_same( false, $fhint_kept_area['meta']['refresh']['service_area'], 'a refresh leaves an area edited here alone' );
 	check_same( 2, count( LocationRepository::find( (int) $fhint_branch['id'] )['service_area'] ), 'with both its places' );
 
-	$fhint_branch_node = null;
-
-	foreach ( FHINT\App\Schema\Graph::build_site()['@graph'] as $fhint_graph_node ) {
-		if ( isset( $fhint_graph_node['@id'] ) && FHINT\App\Schema\Graph::location_business_id( (int) $fhint_branch['id'] ) === $fhint_graph_node['@id'] ) {
-			$fhint_branch_node = $fhint_graph_node;
-		}
-	}
-
-	check_same(
-		array(
-			array( '@type' => 'Place', 'name' => 'Mirpur, Dhaka' ),
-			array( '@type' => 'Place', 'name' => 'Uttara, Dhaka' ),
-		),
-		$fhint_branch_node && isset( $fhint_branch_node['areaServed'] ) ? $fhint_branch_node['areaServed'] : null,
-		"the website's markup names every place, the typed one too"
-	);
 	check_same(
 		array(
 			'appointment'    => '',
@@ -4401,9 +4313,6 @@ if ( $admins ) {
 
 	check_same( 400, $response->get_status(), 'an invalid write is refused with a 400' );
 
-	$schema = rest_do_request( new WP_REST_Request( 'GET', '/fhint/v1/schema' ) );
-	check_same( 200, $schema->get_status(), '/schema answers' );
-
 	// -- The dashboard reads stored figures and never measures -------------
 
 	// Push the first run 40 days back and give it a known score, so the
@@ -4537,9 +4446,6 @@ if ( $admins ) {
 
 	$denied = rest_do_request( new WP_REST_Request( 'GET', '/fhint/v1/business' ) );
 	check_same( 401, $denied->get_status(), 'a logged-out request is refused' );
-
-	$denied = rest_do_request( new WP_REST_Request( 'GET', '/fhint/v1/schema' ) );
-	check_same( 401, $denied->get_status(), 'including the schema route' );
 
 	$denied = rest_do_request( new WP_REST_Request( 'GET', '/fhint/v1/dashboard' ) );
 	check_same( 401, $denied->get_status(), 'and the dashboard route' );

@@ -65,12 +65,12 @@ export function Decision({ onConnect, isConnecting, headingRef }) {
           label={__("Option B", "foundhint-local-seo")}
           title={__("No, I don't have one", "foundhint-local-seo")}
           body={__(
-            "Enter your business details here instead. FoundHint builds your schema and audit from them, and you can connect a Google Business Profile any time later.",
+            "Enter your business details here instead. FoundHint audits them, and you can connect a Google Business Profile any time later.",
             "foundhint-local-seo",
           )}
           points={[
             __("Name, address, hours and services", "foundhint-local-seo"),
-            __("Schema and audit work straight away", "foundhint-local-seo"),
+            __("The audit works straight away", "foundhint-local-seo"),
             __("Connect Google whenever you like", "foundhint-local-seo"),
           ]}
           action={

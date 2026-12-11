@@ -239,7 +239,10 @@ export default function BusinessPage() {
                   <FieldError>{errors.business_type}</FieldError>
                 ) : (
                   <FieldDescription>
-                    {__("Used in your structured data.", "foundhint-local-seo")}
+                    {__(
+                      "The closest match to what you do.",
+                      "foundhint-local-seo",
+                    )}
                   </FieldDescription>
                 )}
               </Field>

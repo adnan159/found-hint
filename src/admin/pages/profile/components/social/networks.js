@@ -4,7 +4,7 @@
  * is always written out beside it.
  *
  * `google: false` marks a link Google has no place for. It is still worth
- * having: it goes into the site's own markup.
+ * having: FoundHint keeps it for the website's schema.
  */
 export const NETWORKS = {
   facebook: {

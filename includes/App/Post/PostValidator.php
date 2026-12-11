@@ -120,7 +120,9 @@ class PostValidator {
 			return $result;
 		}
 
-		if ( ! in_array( (string) $post['source'], self::sources(), true ) ) {
+		// Only for a new post. A stored one keeps the source it was written
+		// with, even if whatever added that source is gone.
+		if ( empty( $post['id'] ) && ! in_array( (string) $post['source'], self::sources(), true ) ) {
 			$result->add( 'source', 'post.source.invalid' );
 		}
 
