@@ -20,7 +20,7 @@ runs nothing on a visitor's page. FoundHint Premium builds and prints the
 markup. No text here may say the free plugin publishes structured data.
 
 The Schema Manager, post scheduling, blog sharing, reply
-templates and auto-reply are **FoundHint Premium**: their React screens are here, marked Premium and blurred or
+templates and auto-reply are **FoundHint Premium**: their React screens are here, left out, marked Premium or
 disabled without the add-on; their server side is all in the add-on — see
 *Free/Pro* below.
 
@@ -34,8 +34,6 @@ from there; the structure is defined here.
 ```bash
 npm run dev              # Vite dev server for the admin React SPA (vite.admin.config.js)
 npm run build            # Production build → assets/build/admin (the SPA) and assets/build/editor
-npm run build:premium    # FoundHint Premium's own screens (src/premium) → ../found-hint-premium/assets/build/app
-npm run dev:premium      # the same, rebuilt on every change
 npm run dev:editor       # Vite dev server for the block editor's GBP Posting popup (src/editor)
 npm run lint              # eslint over src/
 npm run plugin:prepare    # build + copy everything (minus buildExclude globs in package.json) into ./build
@@ -57,7 +55,6 @@ php tests/Smoke/dashboard.php          # the score trend and what the card may c
 php tests/Smoke/google-refresh.php     # categories, attributes and photos read from a listing
 php tests/Smoke/posts.php              # post mapping to/from Google, validation, photo reachability
 node tests/Vite/forward-refs.mjs      # ui/ components take refs on WordPress's React 18
-node tests/Vite/premium-split.mjs     # src/premium stays out of the release; shared modules; class prefix
 ```
 
 The smoke suites run on plain PHP against stubbed WordPress
@@ -157,7 +154,6 @@ includes/
 ├── functions.php           global non-class helpers only
 └── hooks.php               global hook wiring only
 src/admin/                  Vite-built React SPA (see below)
-src/premium/                FoundHint Premium's screens; built into the add-on, never released here
 assets/build/               Vite output, gitignored — never hand-edit
 assets/static/              hand-written, directly-enqueued, no build step
 libs/assets.php             vite-for-wp integration (FHINT\Libs\Assets)
@@ -425,7 +421,7 @@ WordPress.org after 1.2.7** (reported 2026-12-11).
 
 **Owner's decision, 2026-12-11 and 12: the Schema Manager, post scheduling,
 reply templates, auto-reply and blog sharing are back, as Premium screens in this bundle**
-(blurred, disabled or a marked card without the add-on), knowing Guideline 5
+(a description with a link, disabled, or a marked card without the add-on), knowing Guideline 5
 is what the plugin was closed for. It covers those five features only.
 Writing posts with AI is still out; what went, where the code is and each one's status are in
 [`docs/REMOVED-FEATURES.md`](docs/REMOVED-FEATURES.md).
@@ -435,24 +431,18 @@ Writing posts with AI is still out; what went, where the code is and each one's 
 and the SEO audit card come later (the audit is not finished); no card
 there may be locked, badged PRO or quota-limited.
 
-- **Schema is split out** (owner's decision, 2026-12-13): its source stays in
-  this project, in `src/premium/`, but `npm run build:premium` builds it into
-  FoundHint Premium, and neither source nor bundle is in this plugin's
-  release (`buildExclude`). Here the Schema screen is a description, a
-  picture and a link (`SchemaIntro`) — no controls. The add-on registers the
-  real screen on `window.FHINTApp` (`src/admin/lib/extensions.js`). Nothing
-  in `src/admin` or `src/editor` may import from `src/premium`. Strings there
-  use the add-on's text domain, `found-hint-premium`. State a Premium screen
-  shares with the app goes in `vite/shared-modules.js`; raise
-  `Enqueue::APP_API` with it. The other four features still follow the rules
-  below until they are split the same way.
+- **One bundle** (owner's decision, 2026-12-15): Premium's screens are in
+  `src/admin` and ship in this plugin's own build. Building them into the
+  add-on from a separate folder (`src/premium`) was tried and undone; don't
+  bring it back unasked.
 - **A Premium screen here is only React.** Its routes, tables, settings,
   jobs and rules live in FoundHint Premium. No PHP in this plugin may
   refer to Premium, a licence or a plan.
 - **Ask `hasPro( feature )`** (`src/admin/lib/pro.js`, from `window.FHINT.pro`,
   which the add-on fills in) and call its routes through `proRestUrl()`.
-  Without the feature: no request to Premium, and the screen is blurred
-  (`LockedTab`, with `inert` set by hand), the control disabled, or — on
+  Without the feature: no request to Premium, and a description with a link
+  in its place (`SchemaIntro` on Schema, `ScheduleNote` in the post
+  composer, which then offers Now and Draft), the control disabled, or — on
   Reviews — a card saying what it does (`AutoReplyBand`, `TemplatesUpsell`),
   with `SoonTag kind="pro"` or "Premium" in words.
 - **Never take a working free feature away to do it.** The

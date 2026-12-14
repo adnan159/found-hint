@@ -316,20 +316,6 @@ const MESSAGES = {
     __("Choose a status from the list.", "foundhint-local-seo"),
 };
 
-const added = { fields: {}, requests: {} };
-
-/**
- * Add the wording of error codes this file does not know, for screens built
- * outside this app. A code already worded here keeps its wording.
- *
- * @param {Object} messages `{ fields, requests }`: code -> function that
- *                          returns the sentence.
- */
-export function addErrorMessages({ fields = {}, requests = {} }) {
-  Object.assign(added.fields, fields);
-  Object.assign(added.requests, requests);
-}
-
 /**
  * Turn one domain code into a sentence.
  *
@@ -341,7 +327,13 @@ export function addErrorMessages({ fields = {}, requests = {} }) {
  * @return {string} Human-readable message.
  */
 export function messageForCode(code) {
-  const entry = MESSAGES[code] ?? PREMIUM_FIELDS[code] ?? added.fields[code];
+  // A branch field shares the business field's wording.
+  const entry =
+    MESSAGES[code] ??
+    PREMIUM_FIELDS[code] ??
+    PREMIUM_FIELDS[
+      String(code).replace("schema.location.", "schema.business.")
+    ];
 
   return entry ? entry() : code;
 }
@@ -391,7 +383,6 @@ export function errorMessage(error) {
   const code = error?.data?.code;
 
   const known = {
-    ...added.requests,
     ...PREMIUM_REQUESTS,
     fhint_not_logged_in: () =>
       __(

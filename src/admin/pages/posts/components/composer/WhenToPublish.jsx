@@ -1,9 +1,9 @@
 import { __ } from "@wordpress/i18n";
 import { CalendarClockIcon, FileIcon, ZapIcon } from "lucide-react";
 import { help, label } from "@/pages/profile/styles";
-import SoonTag from "@/components/SoonTag";
 import { choice } from "../../styles";
 import ScheduleField from "./ScheduleField";
+import ScheduleNote from "./ScheduleNote";
 
 function note(when, canSchedule) {
   if (when === "draft") {
@@ -33,8 +33,8 @@ function note(when, canSchedule) {
 
 /**
  * Now, Schedule or Draft. Schedule is FoundHint Premium: without it the
- * choice is drawn with its PRO tag and disabled — unless this post is
- * already scheduled, which it then shows (its time read-only) so it is
+ * choice is not offered, and a line says where to get it — unless this post
+ * is already scheduled, which it then shows (its time read-only) so it is
  * clear why the post is waiting.
  */
 export function WhenToPublish({
@@ -49,7 +49,9 @@ export function WhenToPublish({
 }) {
   const options = [
     ["now", ZapIcon, __("Now", "foundhint-local-seo")],
-    ["schedule", CalendarClockIcon, __("Schedule", "foundhint-local-seo")],
+    ...(canSchedule || when === "schedule"
+      ? [["schedule", CalendarClockIcon, __("Schedule", "foundhint-local-seo")]]
+      : []),
     ["draft", FileIcon, __("Draft", "foundhint-local-seo")],
   ];
 
@@ -65,7 +67,6 @@ export function WhenToPublish({
       >
         {options.map(([value, Icon, text]) => {
           const on = when === value;
-          const premium = value === "schedule" && !canSchedule;
 
           return (
             <button
@@ -73,21 +74,11 @@ export function WhenToPublish({
               type="button"
               role="radio"
               aria-checked={on}
-              disabled={premium && !on}
-              title={
-                premium
-                  ? __(
-                      "Scheduling posts is part of FoundHint Premium.",
-                      "foundhint-local-seo",
-                    )
-                  : undefined
-              }
               onClick={() => onChange(value)}
               className={choice(on)}
             >
               <Icon aria-hidden="true" className="fhint:size-3.5" />
               {text}
-              {premium ? <SoonTag kind="pro" /> : null}
             </button>
           );
         })}
@@ -105,6 +96,7 @@ export function WhenToPublish({
       <span className={help} aria-live="polite">
         {note(when, canSchedule)}
       </span>
+      {canSchedule ? null : <ScheduleNote />}
     </div>
   );
 }

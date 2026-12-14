@@ -26,8 +26,6 @@ function walk(target) {
 
   for (const entry of fs.readdirSync(target)) {
     if (entry === "node_modules" || entry.startsWith(".")) continue;
-    // Not in this plugin's release, and in the add-on's own text domain.
-    if (path.relative(root, path.join(target, entry)) === path.join("src", "premium")) continue;
     walk(path.join(target, entry));
   }
 }

@@ -1,6 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import { pluginFile } from "@/lib/bootstrap";
-import { proInfo, upgradeUrl } from "@/lib/pro";
+import { activateUrl, licenseInactive, upgradeUrl } from "@/lib/pro";
 import { primaryButton } from "@/pages/profile/styles";
 
 const POINTS = [
@@ -23,11 +23,10 @@ const POINTS = [
 
 /**
  * A description of the add-on's Schema Manager: words, a picture and a
- * link. Nothing here is a control, because the tool is not in this plugin.
+ * link. Nothing here is a control.
  */
 export function SchemaIntro() {
-  // The add-on is active but brought no screen: it is an older version.
-  const outdated = Boolean(proInfo());
+  const inactive = Boolean(licenseInactive() && activateUrl());
 
   return (
     <section className="fhint:grid fhint:max-w-280 fhint:gap-6 fhint:border fhint:border-border fhint:bg-card fhint:p-6">
@@ -36,9 +35,9 @@ export function SchemaIntro() {
           {__("Schema Manager", "foundhint-local-seo")}
         </h2>
         <p className="fhint:m-0 fhint:text-sm fhint:leading-relaxed fhint:text-muted-strong">
-          {outdated
+          {inactive
             ? __(
-                "Update FoundHint Premium to its latest version to open the Schema Manager here.",
+                "FoundHint Premium is installed; activate its licence to use the Schema Manager. Everything you saved comes back as it was.",
                 "foundhint-local-seo",
               )
             : __(
@@ -46,7 +45,14 @@ export function SchemaIntro() {
                 "foundhint-local-seo",
               )}
         </p>
-        {outdated ? null : (
+        {inactive ? (
+          <a
+            href={activateUrl()}
+            className={`${primaryButton} fhint:text-primary-foreground! fhint:no-underline`}
+          >
+            {__("Activate licence", "foundhint-local-seo")}
+          </a>
+        ) : (
           <>
             <ul className="fhint:m-0 fhint:grid fhint:list-disc fhint:gap-1.5 fhint:pl-5 fhint:text-sm fhint:leading-relaxed">
               {POINTS.map((point, index) => (
