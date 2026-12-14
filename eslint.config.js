@@ -82,6 +82,8 @@ export default defineConfig([
       "src/admin/preflight-scoped.css",
       "src/editor/editor.css",
       "src/editor/preflight-scoped.css",
+      "src/premium/premium.css",
+      "src/admin/styles/tokens.css",
     ],
     plugins: { css },
     language: "css/css",

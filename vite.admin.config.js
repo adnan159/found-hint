@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { forwardRefs } from "./vite/forward-refs.js";
+import { provideSharedModules } from "./vite/shared-modules.js";
 import { wpRequire } from "./vite/wp-require.js";
 
 export default {
@@ -17,6 +18,7 @@ export default {
     // (Plugin Directory guideline 13). react-dom/client is ReactDOM there.
     wp_scripts({ extraScripts: { "react-dom/client": "ReactDOM" } }),
     wpRequire(),
+    provideSharedModules(),
     forwardRefs(),
     react(),
   ],

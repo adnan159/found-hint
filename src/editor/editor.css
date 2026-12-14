@@ -14,5 +14,6 @@
 
 @source "./**/*.{js,jsx}";
 @source "../admin/**/*.{js,jsx}";
+@source not "../premium";
 
 @import "../admin/styles/theme.css";

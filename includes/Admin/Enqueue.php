@@ -37,6 +37,16 @@ class Enqueue {
 	const ENTRY = 'src/admin/main.jsx';
 
 	/**
+	 * Version of what the app offers other plugins' scripts on
+	 * `window.FHINTApp` (src/admin/lib/extensions.js): the places they can
+	 * add a component to, and the modules they share with the app
+	 * (vite/shared-modules.js). Raised with every addition; nothing released
+	 * is removed, so a script needs this to be at least what it was built
+	 * for. Such a script depends on SCRIPT_HANDLE.
+	 */
+	const APP_API = 1;
+
+	/**
 	 * window global the React app reads its bootstrap data from.
 	 */
 	const LOCALIZE_OBJ_NAME = 'FHINT';
@@ -144,7 +154,9 @@ class Enqueue {
 		 * Filters the first-paint data handed to the admin app as
 		 * `window.FHINT`. It is page source: never add a secret.
 		 *
-		 * Other plugins may add keys of their own. The keys above are the
+		 * Other plugins may add keys of their own. `extensions` lists the
+		 * names a plugin's script will register on `window.FHINTApp`, so the
+		 * app waits for that script instead of drawing without it. The keys above are the
 		 * app's own and are restored if a callback drops or replaces them.
 		 *
 		 * @param array $data Bootstrap data.

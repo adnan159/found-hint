@@ -1,11 +1,10 @@
 import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
-import { hasPro } from "@/lib/pro";
+import { useExtension } from "@/lib/extensions";
 import { linkState } from "../model";
 import { help, label } from "../styles";
 import BookingCards from "./social/BookingCards";
 import LinkCard from "./social/LinkCard";
-import SameAsPreview from "./social/SameAsPreview";
 import { NETWORKS, ORDER } from "./social/networks";
 
 const GRID =
@@ -35,6 +34,7 @@ export function SocialSection({ model, onChange, errors, social }) {
     (network) => NETWORKS[network]?.google === false,
   );
 
+  const [SocialPanel] = useExtension("profile.social");
   const sameAs = networks
     .map((network) => String(profiles[network] ?? "").trim())
     .filter((url) => linkState(url) === "ok");
@@ -108,9 +108,8 @@ export function SocialSection({ model, onChange, errors, social }) {
         </div>
       ) : null}
 
-      {/* The links reach the website through FoundHint Premium's schema. */}
-      {hasPro("schema.output") ? (
-        <SameAsPreview sameAs={sameAs} saved={social?.same_as} />
+      {SocialPanel ? (
+        <SocialPanel sameAs={sameAs} saved={social?.same_as} />
       ) : null}
     </>
   );

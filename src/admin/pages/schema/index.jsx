@@ -1,28 +1,29 @@
 import { __ } from "@wordpress/i18n";
 import PageHeader from "@/components/PageHeader";
-import { hasPro } from "@/lib/pro";
-import SchemaManager from "./components/SchemaManager";
-import LockedManager from "./components/page/LockedManager";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useExtension } from "@/lib/extensions";
+import SchemaIntro from "./components/SchemaIntro";
 
 /**
- * Schema: the Schema Manager, served by FoundHint Premium. Without the
- * add-on it is shown locked and marked Premium.
+ * Schema: what FoundHint Premium does, and where to get it. The Schema
+ * Manager itself is not in this plugin; the add-on brings its own screen,
+ * which takes this page's place (`useExtension`).
  */
 export default function SchemaPage() {
-  if (hasPro("schema.business")) {
-    return <SchemaManager />;
+  const [Manager, loading] = useExtension("schema");
+
+  if (Manager) {
+    return <Manager />;
   }
 
   return (
     <>
-      <PageHeader
-        title={__("Schema", "foundhint-local-seo")}
-        description={__(
-          "The structured data that tells search engines what your business is, where it is, and when it is open.",
-          "foundhint-local-seo",
-        )}
-      />
-      <LockedManager />
+      <PageHeader title={__("Schema", "foundhint-local-seo")} />
+      {loading ? (
+        <Skeleton className="fhint:h-[60vh] fhint:w-full" />
+      ) : (
+        <SchemaIntro />
+      )}
     </>
   );
 }

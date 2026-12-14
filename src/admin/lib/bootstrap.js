@@ -24,3 +24,6 @@ export const serviceStatuses = reference.service_statuses ?? [
 export const timezones = reference.timezones ?? [];
 export const defaultCurrency = reference.currency ?? "";
 export const pluginVersion = bootstrap.version ?? "";
+
+/** A file shipped in the plugin, e.g. "assets/images/logo.svg". */
+export const pluginFile = (path) => `${bootstrap.plugin_url ?? ""}${path}`;

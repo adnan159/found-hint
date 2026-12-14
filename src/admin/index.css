@@ -7,6 +7,8 @@
 @import "@fontsource-variable/dm-sans";
 
 @source "./**/*.{js,jsx,ts,tsx}";
+/* Built into the add-on, with a stylesheet of its own. */
+@source not "../premium";
 
 /* Tokens and component rules, shared with the editor bundle. */
 @import "./styles/theme.css";

@@ -14,6 +14,10 @@ again.
 > plugin for, so a release carrying them can be closed again. The rules
 > under *Bringing a feature back* are the safe route and still hold for
 > every other feature.
+>
+> **2026-12-13 — schema no longer follows that pattern.** Its screens are
+> built into Premium and are not in this plugin's release. The other four are
+> still locked screens here.
 
 ## Why they were removed
 
@@ -129,7 +133,7 @@ Premium, without a licence and without Google for anything that is local.
 
 | Feature | Status |
 |---|---|
-| Schema Manager | **Back** (2026-12-11, unreleased): screens here (`pages/schema`, `SchemaManager` / `LockedManager`); tables, settings, routes and the printed markup in Premium; the free plugin prints none |
+| Schema Manager | **Moved out** (2026-12-13, unreleased): source in `src/premium/schema`, built into Premium and left out of this plugin's release; here only a description and a link (`SchemaIntro`); tables, settings, routes and the printed markup in Premium; the free plugin prints none |
 | Review reply templates | **Back** (2026-12-12, unreleased): the card, editor and quick templates here; table, rules and routes in Premium. Without it the dialog keeps the free built-in reply |
 | Review auto-reply | **Back** (2026-12-12, unreleased): the band and setup here; settings, sender and log in Premium |
 | Post scheduling | **Back** (2026-12-11, unreleased): composer controls here; the schedule table, sender and cancelling in Premium |

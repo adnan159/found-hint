@@ -1,0 +1,21 @@
+/*
+ * Utilities for FoundHint Premium's screens, loaded beside the app's own
+ * stylesheet, which brings the reset, the theme's values and the font. The
+ * classes are renamed to `fhintp:` in the build (vite/class-prefix.js).
+ */
+@layer theme, base, components;
+@import "tailwindcss/theme.css" layer(theme) prefix(fhint);
+@import "tailwindcss/utilities.css" source(none);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@source "./**/*.{js,jsx}";
+/* Components and class strings these screens borrow from the app. */
+@source "../admin/**/*.{js,jsx}";
+
+@import "../admin/styles/tokens.css";
+
+/* Popups above WordPress: the same rule as in theme.css, for our class. */
+.fhint\:z-50 {
+  z-index: 100000;
+}
