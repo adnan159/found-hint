@@ -31,20 +31,6 @@ export function upgradeUrl() {
 }
 
 /**
- * Premium is installed but its licence isn't active (Freemius): every
- * Premium feature is locked until it is. Different from "no Premium", so
- * the screen asks to activate rather than to buy.
- */
-export function licenseInactive() {
-  return Boolean(pro?.license && !pro.license.active);
-}
-
-/** Where the licence is activated (the Plugins screen, by Freemius). */
-export function activateUrl() {
-  return pro?.license?.activate_url || "";
-}
-
-/**
  * The licence page the sidebar's Licence opens in a new tab with Premium
  * installed: the add-on's own PHP page (Freemius) — where a key is entered, or, once one
  * is, the licence and plan. "" without Premium.

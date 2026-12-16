@@ -2,7 +2,7 @@ import { __ } from "@wordpress/i18n";
 import { Settings2Icon, ZapIcon } from "lucide-react";
 import { cn } from "cn";
 import { Switch } from "@/components/ui/switch";
-import { activateUrl, licenseInactive, upgradeUrl } from "@/lib/pro";
+import { upgradeUrl } from "@/lib/pro";
 import { focus, help } from "@/pages/profile/styles";
 import { primaryAction } from "../../styles";
 
@@ -22,7 +22,6 @@ const pill =
 export function AutoReplyBand({ autoReply, onSetUp }) {
   const { available, state, toggle, saving } = autoReply;
   const on = Boolean(state?.on);
-  const inactive = licenseInactive() && activateUrl();
 
   return (
     <section
@@ -109,14 +108,12 @@ export function AutoReplyBand({ autoReply, onSetUp }) {
         </>
       ) : (
         <a
-          href={inactive ? activateUrl() : upgradeUrl()}
-          target={inactive ? undefined : "_blank"}
-          rel={inactive ? undefined : "noopener noreferrer"}
+          href={upgradeUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
           className={primaryAction}
         >
-          {inactive
-            ? __("Activate licence", "foundhint-local-seo")
-            : __("Unlock with Premium", "foundhint-local-seo")}
+          {__("Unlock with Premium", "foundhint-local-seo")}
         </a>
       )}
     </section>
