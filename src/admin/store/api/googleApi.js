@@ -78,7 +78,7 @@ export const googleApi = baseApi.injectEndpoints({
       query: (body) => ({ url: "/google/import", method: "POST", body }),
       transformResponse: (response) => response?.data ?? null,
       // What was imported is now the business's own data.
-      invalidatesTags: ["Business", "Location", "Schema", "Audit"],
+      invalidatesTags: ["Business", "Location", "Audit"],
     }),
 
     // The guided import. The list of steps costs nothing; each step is one
@@ -99,7 +99,6 @@ export const googleApi = baseApi.injectEndpoints({
         "Business",
         "Location",
         "Service",
-        "Schema",
         "Audit",
         "Dashboard",
         "GoogleProfiles",

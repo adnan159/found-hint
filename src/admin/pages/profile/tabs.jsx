@@ -88,14 +88,14 @@ export function buildProfileTabs({
           />
           <p className="fhint:m-0 fhint:text-sm fhint:text-muted-strong">
             {__(
-              "Legal name, business type, email, logo, price range and founding date are used only in your website markup.",
+              "Legal name, business type, email, logo, price range and founding date are not part of your Google profile.",
               "foundhint-local-seo",
             )}{" "}
             <Link
               to="/business/details"
               className="fhint:font-extrabold fhint:text-foreground! fhint:underline"
             >
-              {__("Edit markup details", "foundhint-local-seo")}
+              {__("Edit these details", "foundhint-local-seo")}
             </Link>
           </p>
         </>
@@ -147,7 +147,7 @@ export function buildProfileTabs({
       saveLabel: __("Save Links", "foundhint-local-seo"),
       badge: sprintf(
         /* translators: %d: number of links. */
-        __("%d in your markup", "foundhint-local-seo"),
+        _n("%d link", "%d links", workingLinkCount, "foundhint-local-seo"),
         workingLinkCount,
       ),
       content: (

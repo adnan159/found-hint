@@ -37,11 +37,6 @@ class Settings {
 			'logs'    => array(
 				'retention_days' => 30,
 			),
-			'schema'  => array(
-				// auto | plugin | seo_plugin | disabled — who publishes the
-				// local business markup when an SEO plugin is also present.
-				'mode' => 'auto',
-			),
 		);
 	}
 

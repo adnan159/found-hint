@@ -62,7 +62,7 @@ export function TitleBar({
             side="bottom"
             align="start"
             text={__(
-              "Your business name, address, hours, links, attributes, services and photos, all in one place. FoundHint uses these details for your website markup and your location pages.",
+              "Your business name, address, hours, links, attributes, services and photos, all in one place. FoundHint uses these details for your Google profile and your audit.",
               "foundhint-local-seo",
             )}
           />

@@ -167,6 +167,8 @@ class PostRepository {
 	 * - `status`: live (Google's LIVE or still processing), draft, failed
 	 *   (failed or rejected by Google), or '' for any.
 	 * - `source`: manual | review | … , or '' for any.
+	 * - `include`: only these row ids; an empty list matches nothing.
+	 * - `exclude`: not these row ids.
 	 * - `days`: only posts published — or, for one never published, last
 	 *   edited — in the last N days. 0 for any time.
 	 *
@@ -203,6 +205,20 @@ class PostRepository {
 		if ( ! empty( $args['source'] ) ) {
 			$where   .= ' AND source = %s';
 			$params[] = (string) $args['source'];
+		}
+
+		foreach ( array(
+			'include' => 'IN',
+			'exclude' => 'NOT IN',
+		) as $key => $operator ) {
+			if ( ! isset( $args[ $key ] ) ) {
+				continue;
+			}
+
+			// 0 is no row's id: it keeps an empty list valid SQL.
+			$ids    = array_merge( array( 0 ), array_map( 'intval', (array) $args[ $key ] ) );
+			$where .= " AND id {$operator} ( " . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ' )';
+			$params = array_merge( $params, $ids );
 		}
 
 		$days = isset( $args['days'] ) ? (int) $args['days'] : 0;

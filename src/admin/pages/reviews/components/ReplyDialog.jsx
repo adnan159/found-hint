@@ -7,8 +7,10 @@ import { useSaveReviewReplyMutation } from "@/store/api/reviewsApi";
 import { MAX_BYTES, bytes, firstNameOf } from "../lib/replies";
 import ReviewsDialog from "./ReviewsDialog";
 import QuickReply from "./reply/QuickReply";
+import QuickTemplates from "./reply/QuickTemplates";
 import ReplyField from "./reply/ReplyField";
 import ReviewQuote from "./reply/ReviewQuote";
+import useTemplates from "../hooks/useTemplates";
 
 /**
  * Writing, or rewriting, the reply to one review.
@@ -18,12 +20,14 @@ import ReviewQuote from "./reply/ReviewQuote";
  * reply shown on the card afterwards is what Google accepted.
  *
  * The built-in reply comes first: pressing it fills the reply with this
- * review's details — the reviewer's first name, the location and its
- * city — ready to edit before it is published.
+ * review's details, ready to edit before it is published. With FoundHint
+ * Premium the listing's own templates for this rating are beside it.
  */
 export function ReplyDialog({ review, context, onClose }) {
   const id = useId();
   const editing = Boolean(review.reply_comment);
+  // The review's own listing's templates, whatever the bar shows.
+  const { templates, editable } = useTemplates(review.location_name);
   const [draft, setDraft] = useState(review.reply_comment ?? "");
   const [save, { isLoading: saving, error, reset }] =
     useSaveReviewReplyMutation();
@@ -42,6 +46,11 @@ export function ReplyDialog({ review, context, onClose }) {
     error && !fieldErrors(error).comment ? errorMessage(error) : "";
   const name = firstNameOf(review);
   const rating = Number(review.star_rating) || 0;
+
+  const change = (text) => {
+    reset();
+    setDraft(text);
+  };
 
   const publish = async (event) => {
     event?.preventDefault();
@@ -107,14 +116,17 @@ export function ReplyDialog({ review, context, onClose }) {
     >
       <ReviewQuote review={review} rating={rating} />
 
-      <QuickReply
-        review={review}
-        context={context}
-        onPick={(text) => {
-          reset();
-          setDraft(text);
-        }}
-      />
+      {editable ? (
+        <QuickTemplates
+          review={review}
+          context={context}
+          templates={templates.filter((item) => item.rating === rating)}
+          rating={rating}
+          onPick={change}
+        />
+      ) : (
+        <QuickReply review={review} context={context} onPick={change} />
+      )}
 
       <form
         id={`${id}-form`}
@@ -128,10 +140,7 @@ export function ReplyDialog({ review, context, onClose }) {
           tooLong={tooLong}
           fieldError={fieldError}
           requestError={requestError}
-          onChange={(text) => {
-            reset();
-            setDraft(text);
-          }}
+          onChange={change}
         />
       </form>
     </ReviewsDialog>

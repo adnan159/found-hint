@@ -1,8 +1,9 @@
 /*
- * FoundHint's look, used by the admin app (src/admin/index.css): theme
- * tokens, colours, and rules aimed only at FoundHint's own elements —
- * `#fhint-app`, `[data-slot]` components and `.fhint-*` classes. Nothing
- * here may style a bare element page-wide.
+ * FoundHint's look, shared by the admin app (src/admin/index.css) and the
+ * post editor's GBP Posting popup (src/editor/editor.css): theme tokens,
+ * colours, and rules aimed only at FoundHint's own elements — `#fhint-app`,
+ * `[data-slot]` components and `.fhint-*` classes. Nothing here may style a
+ * bare element page-wide: the editor bundle loads on WordPress's screen.
  */
 
 @custom-variant dark (&:is(.dark *));
@@ -266,7 +267,8 @@
   border-color: var(--ring);
 }
 
-#fhint-app input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"],
+#fhint-app
+  input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"],
 #fhint-app textarea[aria-invalid="true"],
 #fhint-app select[aria-invalid="true"],
 [data-slot="dialog-content"]

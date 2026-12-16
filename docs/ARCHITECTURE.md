@@ -23,7 +23,6 @@ found-hint.php
            │    ├─ Installer::check_update()       version-gated dbDelta (admin/CLI/cron only)
            │    ├─ Database::init()
            │    ├─ API::init()
-           │    ├─ Frontend::init()
            │    └─ Admin::init()                    is_admin() only
            └─ do_action( 'fhint_init' )
 ```
@@ -43,7 +42,6 @@ attached during boot would never fire.
 | Installer | `Installer.php` | activation, version-gated migrations, self-repair |
 | Database | `Database.php` + `Database/` | `dbDelta` table creation, `Tables` registry |
 | API | `API.php` + `API/` | REST controllers under `fhint/v1` |
-| Frontend | `Frontend.php` + `Frontend/` | JSON-LD output on `wp_head` |
 | Admin | `Admin.php` + `Admin/` | menu page, SPA asset loading |
 | Google | `Google.php` + `App/Google/` | the Business Profile OAuth connection |
 | Secrets | `App/Core/Secrets.php` | encrypting tokens at rest, keyed from this site's salts |
@@ -64,10 +62,8 @@ and renormalised), `Registry` (the filterable rule set), `Runner`,
 `AuditRepository` and `Fixes/FixRunner`. Rules live one per file in
 `App/Audit/Rules/`.
 
-`App/Schema/` builds the structured data: `Graph` (the JSON-LD document,
-built entirely from `Nap`), `Ownership` (the four publishing modes and SEO
-plugin detection) and `SchemaCache` (invalidated by the data stamp rather
-than by a purge anyone has to remember).
+There is no front-end module: nothing here runs on a visitor's page.
+Structured data is FoundHint Premium's, from its own `App/Schema/`.
 
 `App/Core/` holds the cross-cutting pieces: `Settings` (one serialized
 option, dot-notation), `Capabilities`, `Limits`, `Logger`, `Validator`,
@@ -110,7 +106,7 @@ run inside a transaction.
 
 `App\Nap\Nap` is the **single reader** of name, address, phone, website,
 hours and logo. Nothing else may keep its own copy. That is what guarantees
-the same phone number appears identically in a block, in JSON-LD and in an
+the same phone number appears identically on every screen, on Google and in an
 audit finding — the moment a second place caches it, the plugin becomes the
 cause of the inconsistency it exists to prevent.
 

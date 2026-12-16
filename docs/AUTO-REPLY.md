@@ -1,10 +1,8 @@
 # Review auto-reply
 
-> **Removed from the free plugin in 1.2.5 (WordPress.org Guideline 5).**
-> Review templates and auto-reply are no longer in this plugin. The screens
-> described below exist only on the branch `backup/develop-pre-wporg-review`;
-> the server side is still in `../found-hint-premium`. They will come back
-> as part of FoundHint Premium — see [REMOVED-FEATURES.md](REMOVED-FEATURES.md).
+> **Back in this plugin since 2026-12-12 (unreleased)**, after being removed
+> in 1.2.5 for WordPress.org Guideline 5. See
+> [REMOVED-FEATURES.md](REMOVED-FEATURES.md).
 
 How FoundHint answers Google reviews automatically: what the owner sees,
 how a reply is chosen and sent, and where each part lives. Built from the
@@ -34,9 +32,9 @@ listing must be linked to a FoundHint location to be set up.
 - **Set up**: opens the setup dialog.
 - **ON/OFF switch**: saves at once and confirms with a toast ("Auto-reply is
   on. New reviews are checked every 10 minutes." / "Auto-reply is paused…").
-- Without Premium: a *Premium* pill and **Unlock with Premium**
-  (foundhint.com/pricing/), or **Activate licence** when Premium is
-  installed but its licence is not active. No switch, no count.
+- Without Premium, or with its licence not active (Premium then lists no
+  features): a *Premium* pill and **Unlock with Premium**
+  (foundhint.com/pricing/). No switch, no count.
 
 **"Set up auto-reply"** (`AutoReplyDialog.jsx`, nothing changes until Save):
 

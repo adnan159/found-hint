@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Exactly one location must be the primary one.
  *
- * Anything that needs a single place — the schema output, the dashboard —
+ * Anything that needs a single place — the profile, the dashboard —
  * asks for the primary location. None, or several, and which one answers
  * becomes a matter of row order.
  */

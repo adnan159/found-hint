@@ -62,14 +62,14 @@ export const SKIP_REASONS = {
     ),
   no_place_id: () =>
     __(
-      "Typed here. Google only accepts places chosen on Google, so these stay on your website.",
+      "Typed here. Google only accepts places chosen on Google, so these stay in FoundHint.",
       "foundhint-local-seo",
     ),
   not_allowed: () =>
     __("Google does not let this listing change it.", "foundhint-local-seo"),
   not_on_google: () =>
     __(
-      "Google has no place for it. It stays in your website markup.",
+      "Google has no place for it. It stays in FoundHint.",
       "foundhint-local-seo",
     ),
 };

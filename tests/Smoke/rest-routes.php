@@ -85,7 +85,6 @@ $expected = array(
 	'fhint/v1/posts/sync',
 	'fhint/v1/posts/(?P<id>\d+)',
 	'fhint/v1/posts/(?P<id>\d+)/publish',
-	'fhint/v1/schema',
 	'fhint/v1/audits',
 	'fhint/v1/dashboard',
 	'fhint/v1/dashboard/activity',

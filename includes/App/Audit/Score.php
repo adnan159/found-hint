@@ -18,9 +18,8 @@ defined( 'ABSPATH' ) || exit;
  * total, so "78" can always be decomposed into where the missing 22 went.
  * A number an operator cannot take apart is a number they cannot act on.
  *
- * **A category with nothing to judge is removed, not failed.** If schema
- * publishing is off, or there is no Google connection, those rules skip and
- * their category's weight is redistributed across the categories that did
+ * **A category with nothing to judge is removed, not failed.** If there is
+ * no Google connection, those rules skip and their category's weight is redistributed across the categories that did
  * run. Scoring an unused feature as zero would tell every such site it is
  * broken, which is both untrue and unactionable.
  */

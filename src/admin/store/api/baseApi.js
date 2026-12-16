@@ -13,7 +13,7 @@ const { rest_url, rest_nonce } = window.FHINT ?? {};
  * 404. Choosing the separator from the base URL is what makes one path work
  * on both.
  *
- * @param {string} path   Path under the namespace, e.g. "/schema".
+ * @param {string} path   Path under the namespace, e.g. "/audits".
  * @param {Object} params Query parameters.
  * @return {string} The path with its parameters attached.
  */
@@ -58,9 +58,10 @@ export const baseApi = createApi({
     "Settings",
     "Google",
     "GoogleProfiles",
-    "Schema",
     "Audit",
     "Reviews",
+    "ReviewTemplates",
+    "AutoReply",
     "Posts",
     "Profile",
     "Dashboard",

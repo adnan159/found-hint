@@ -72,7 +72,7 @@ class Posts extends AbstractController {
 								),
 								'status'   => array(
 									'type'    => 'string',
-									'enum'    => array( '', 'live', 'draft', 'failed' ),
+									'enum'    => PostService::statuses(),
 									'default' => '',
 								),
 								'source'   => array(

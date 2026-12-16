@@ -10,7 +10,7 @@ import { errorText, focus, help, label as labelClass } from "../../styles";
  *
  * A place is `{ name, place_id }`. One read from Google has Google's place
  * id and can be sent back; one typed here has none — Google needs a place
- * picked on Google — so it is kept for the website's markup and not sent.
+ * picked on Google — so it is kept in FoundHint and not sent.
  * Those are drawn with a dashed outline *and* said in words, so the
  * difference is never carried by the outline alone.
  *

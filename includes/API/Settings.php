@@ -59,10 +59,6 @@ class Settings extends AbstractController {
 								'minimum' => 1,
 								'maximum' => 365,
 							),
-							'schema_mode'              => array(
-								'type' => 'string',
-								'enum' => array( 'auto', 'plugin', 'seo_plugin', 'disabled' ),
-							),
 						)
 					),
 				),
@@ -127,10 +123,6 @@ class Settings extends AbstractController {
 			$settings['logs']['retention_days'] = min( 365, max( 1, (int) $body['log_retention_days'] ) );
 		}
 
-		if ( array_key_exists( 'schema_mode', $body ) ) {
-			$settings['schema']['mode'] = (string) $body['schema_mode'];
-		}
-
 		SettingsStore::save( $settings );
 
 		Logger::info( 'settings', 'settings.updated', 'Settings updated.', array( 'metadata' => array( 'fields' => array_keys( $body ) ) ) );
@@ -182,7 +174,6 @@ class Settings extends AbstractController {
 		return array(
 			'delete_data_on_uninstall' => (bool) SettingsStore::get( 'general.delete_data_on_uninstall', false ),
 			'log_retention_days'       => (int) SettingsStore::get( 'logs.retention_days', 30 ),
-			'schema_mode'              => (string) SettingsStore::get( 'schema.mode', 'auto' ),
 		);
 	}
 

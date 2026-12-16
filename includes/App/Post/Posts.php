@@ -92,6 +92,12 @@ class Posts {
 			return self::not_found();
 		}
 
+		$refused = self::refused( $existing, 'update' );
+
+		if ( $refused ) {
+			return $refused;
+		}
+
 		$clean = PostValidator::sanitize( $input );
 
 		// Where a post came from is fixed when it is written.
@@ -124,7 +130,15 @@ class Posts {
 			return self::result( PostPublisher::send_edit( $existing, self::changes( $merged ) ) );
 		}
 
-		$validation = PostValidator::validate( $merged, $publish );
+		/**
+		 * Filters whether a saved post must pass the rules for publishing,
+		 * not only a draft's. Always so when it is being published.
+		 *
+		 * @param bool  $ready    Whether it must.
+		 * @param array $existing The post as stored before this save.
+		 */
+		$ready      = (bool) apply_filters( 'fhint_post_needs_ready', $publish, $existing );
+		$validation = PostValidator::validate( $merged, $publish || $ready );
 
 		if ( ! $validation->is_valid() ) {
 			return $validation;
@@ -134,6 +148,12 @@ class Posts {
 
 		if ( ! $stored ) {
 			return self::save_failed();
+		}
+
+		$refused = $publish ? self::refused( $stored, 'publish' ) : null;
+
+		if ( $refused ) {
+			return $refused;
 		}
 
 		return $publish ? self::result( PostPublisher::send_new( $stored ) ) : self::present( $stored );
@@ -166,7 +186,9 @@ class Posts {
 			return $validation;
 		}
 
-		return self::result( PostPublisher::send_new( $post ) );
+		$refused = self::refused( $post, 'publish' );
+
+		return $refused ? $refused : self::result( PostPublisher::send_new( $post ) );
 	}
 
 	/**
@@ -182,7 +204,9 @@ class Posts {
 			return self::not_found();
 		}
 
-		return PostPublisher::delete( $post );
+		$refused = self::refused( $post, 'delete' );
+
+		return $refused ? $refused : PostPublisher::delete( $post );
 	}
 
 	/**
@@ -192,6 +216,13 @@ class Posts {
 	 * @return array{items: array[], total: int, counts: array}
 	 */
 	public static function listing( array $args ) {
+		/**
+		 * Filters what the posts list is narrowed by.
+		 *
+		 * @param array $args See PostRepository::where(), plus sort and paging.
+		 */
+		$args = (array) apply_filters( 'fhint_post_list_args', $args );
+
 		$filters = $args;
 
 		unset( $filters['per_page'], $filters['offset'], $filters['sort'] );
@@ -231,6 +262,8 @@ class Posts {
 		return array(
 			'locations'  => $locations,
 			'synced_at'  => PostRepository::last_synced_at( (string) $location_name ),
+			// The time zone the site's own times are shown in.
+			'timezone'   => wp_timezone_string(),
 			'website'    => $listing && PostValidator::is_url( $listing['website'] ) ? $listing['website'] : home_url( '/' ),
 			// Whether Google can fetch a photo stored on this site. When it
 			// cannot, an uploaded post photo goes on the listing's gallery.
@@ -252,7 +285,48 @@ class Posts {
 		$post['on_google']      = self::on_google( $post );
 		$post['media_reachable'] = '' === $post['media_url'] || PostMedia::is_reachable( $post['media_url'] );
 
-		return $post;
+		/**
+		 * Filters a post as the screen shows it. Nothing here is stored.
+		 *
+		 * @param array $post The post.
+		 */
+		return (array) apply_filters( 'fhint_post_presented', $post );
+	}
+
+	/**
+	 * The statuses the list can be filtered by; '' for any.
+	 *
+	 * @return string[]
+	 */
+	public static function statuses() {
+		/**
+		 * Filters the statuses the posts list can be narrowed to. One added
+		 * here is given its meaning through `fhint_post_list_args`.
+		 *
+		 * @param string[] $statuses Statuses.
+		 */
+		return (array) apply_filters( 'fhint_post_statuses', array( '', 'live', 'draft', 'failed' ) );
+	}
+
+	/**
+	 * Why a post may not be changed right now, if it may not.
+	 *
+	 * @param array  $post   The post as stored.
+	 * @param string $action update | publish | delete.
+	 * @return WP_Error|null
+	 */
+	private static function refused( array $post, $action ) {
+		/**
+		 * Filters whether something stops a post from being changed. Runs
+		 * last thing before a post is sent or deleted.
+		 *
+		 * @param WP_Error|null $error  Null to allow it.
+		 * @param array         $post   The post as stored.
+		 * @param string        $action update | publish | delete.
+		 */
+		$error = apply_filters( 'fhint_post_refused', null, $post, $action );
+
+		return is_wp_error( $error ) ? $error : null;
 	}
 
 	/**

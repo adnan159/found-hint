@@ -3336,3 +3336,12 @@ added to `AUTO-REPLY.md`, `POSTS-SCHEDULE-PLAN.md`, `SCHEMA-PLAN.md`,
 **Known gap:** Premium's schema code still refers to the free plugin's
 `Tables::SCHEMA_*` constants and `CreateSchemaEntitiesTable`, gone since
 1.2.5, so Premium needs its own tables before the Schema Manager returns.
+
+## Step 104 — Schema is Premium, backend included (2026-12-12, unreleased)
+
+The free plugin no longer builds or prints structured data: `App/Schema/`,
+`Frontend/`, `GET /schema`, `schema_mode` and the audit's schema category
+are gone, and the locked Schema screen shows sample content with no
+request. Premium has its own `Markup`, `Ownership` and `Frontend\Schema`;
+`Installer::adopt_schema()` copies the old `schema.mode` once. Details:
+[`REMOVED-FEATURES.md`](REMOVED-FEATURES.md).

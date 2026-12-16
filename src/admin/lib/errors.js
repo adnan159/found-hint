@@ -1,4 +1,5 @@
 import { __, sprintf } from "@wordpress/i18n";
+import { PREMIUM_FIELDS, PREMIUM_REQUESTS } from "./premiumErrors";
 
 /**
  * Domain error codes -> human sentences.
@@ -313,37 +314,6 @@ const MESSAGES = {
     ),
   "service.status.invalid": () =>
     __("Choose a status from the list.", "foundhint-local-seo"),
-
-  // Schema. Not validation errors: these describe why the markup is not
-  // being published, or what would make it better.
-  "schema.business.missing": () =>
-    __(
-      "Add your business details before publishing markup.",
-      "foundhint-local-seo",
-    ),
-  "schema.location.missing": () =>
-    __("Add a location before publishing markup.", "foundhint-local-seo"),
-  "schema.name.missing": () =>
-    __("A business name is required.", "foundhint-local-seo"),
-  "schema.address.incomplete": () =>
-    __(
-      "The address needs a street, a city and a country at least.",
-      "foundhint-local-seo",
-    ),
-  "schema.location.permanently_closed": () =>
-    __(
-      "This location is marked permanently closed, so nothing is published for it.",
-      "foundhint-local-seo",
-    ),
-  "schema.phone.missing": () => __("No phone number.", "foundhint-local-seo"),
-  "schema.website.missing": () =>
-    __("No website address.", "foundhint-local-seo"),
-  "schema.logo.missing": () => __("No logo.", "foundhint-local-seo"),
-  "schema.description.missing": () =>
-    __("No description.", "foundhint-local-seo"),
-  "schema.geo.missing": () => __("No map coordinates.", "foundhint-local-seo"),
-  "schema.hours.missing": () =>
-    __("No opening hours set.", "foundhint-local-seo"),
 };
 
 /**
@@ -357,7 +327,13 @@ const MESSAGES = {
  * @return {string} Human-readable message.
  */
 export function messageForCode(code) {
-  const entry = MESSAGES[code];
+  // A branch field shares the business field's wording.
+  const entry =
+    MESSAGES[code] ??
+    PREMIUM_FIELDS[code] ??
+    PREMIUM_FIELDS[
+      String(code).replace("schema.location.", "schema.business.")
+    ];
 
   return entry ? entry() : code;
 }
@@ -407,6 +383,7 @@ export function errorMessage(error) {
   const code = error?.data?.code;
 
   const known = {
+    ...PREMIUM_REQUESTS,
     fhint_not_logged_in: () =>
       __(
         "Your session has expired. Reload the page and sign in.",

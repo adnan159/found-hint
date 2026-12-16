@@ -221,7 +221,7 @@ convention or an all-day entry becomes "closes at 00:00".
 Two groups, two destinations. **The Google group travels as attributes**, on
 the attributes endpoint rather than the location patch — the same place the
 import already reads them from. **The directories group never leaves the
-site**; it exists to feed `sameAs` in the schema markup.
+site**; it exists to feed `sameAs` in the schema markup (printed by Premium).
 
 `state` is computed per link — `empty`, `ok`, `bad` — and the screen's footnote
 is the rule: *empty and broken links are left out of the markup.*
