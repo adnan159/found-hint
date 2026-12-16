@@ -4,6 +4,7 @@ import { ChevronDownIcon } from "lucide-react";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import { cn } from "cn";
 import logoUrl from "@/assets/foundhint-icon.png";
+import { licensePageUrl } from "@/lib/pro";
 
 /**
  * Primary navigation.
@@ -111,12 +112,22 @@ const NAV_ITEMS = [
       },
     ],
   },
+  // With Premium installed, Freemius's licence page in a new tab (`href`);
+  // without it, the app's screen about Premium.
+  {
+    to: "/licence",
+    href: licensePageUrl,
+    label: () => __("Licence", "foundhint-local-seo"),
+  },
 ];
 
 // Size, weight and padding are the same for every row, active or not: a row
 // that grows when it is chosen pushes the ones below it and the list jumps.
 const ROW_BASE =
   "fhint:block fhint:w-full fhint:border-b fhint:border-b-sidebar-border fhint:border-l-3 fhint:py-[11px] fhint:pr-3.5 fhint:pl-3.5 fhint:text-left fhint:text-[12.5px] fhint:font-extrabold fhint:tracking-[0.02em] fhint:uppercase fhint:no-underline";
+
+const SUB_ROW =
+  "fhint:block fhint:w-full fhint:cursor-pointer fhint:border-l-3 fhint:border-l-transparent fhint:py-[9px] fhint:pr-3.5 fhint:pl-[17px] fhint:text-left fhint:text-sm fhint:font-medium fhint:text-sidebar-sub-foreground fhint:no-underline fhint:hover:bg-muted";
 
 const rowClasses = (isActive) =>
   cn(
@@ -293,7 +304,7 @@ function NavGroup({ item }) {
             <button
               type="button"
               onClick={() => goToSection(child.id)}
-              className="fhint:block fhint:w-full fhint:cursor-pointer fhint:border-l-3 fhint:border-l-transparent fhint:py-[9px] fhint:pr-3.5 fhint:pl-[17px] fhint:text-left fhint:text-sm fhint:font-medium fhint:text-sidebar-sub-foreground fhint:hover:bg-muted"
+              className={SUB_ROW}
             >
               {child.label()}
             </button>
@@ -340,13 +351,27 @@ export function Sidebar({ counts }) {
             <NavGroup key={item.to} item={item} />
           ) : (
             <li key={item.to} className="fhint:m-0">
-              <NavLink
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) => rowClasses(isActive)}
-              >
-                {item.label()}
-              </NavLink>
+              {item.href?.() ? (
+                <a
+                  href={item.href()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={rowClasses(false)}
+                >
+                  {item.label()}
+                  <span className="fhint:sr-only">
+                    {__("(opens in a new tab)", "foundhint-local-seo")}
+                  </span>
+                </a>
+              ) : (
+                <NavLink
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) => rowClasses(isActive)}
+                >
+                  {item.label()}
+                </NavLink>
+              )}
             </li>
           ),
         )}

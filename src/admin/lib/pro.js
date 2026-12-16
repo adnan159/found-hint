@@ -44,6 +44,15 @@ export function activateUrl() {
   return pro?.license?.activate_url || "";
 }
 
+/**
+ * The licence page the sidebar's Licence opens in a new tab with Premium
+ * installed: the add-on's own PHP page (Freemius) — where a key is entered, or, once one
+ * is, the licence and plan. "" without Premium.
+ */
+export function licensePageUrl() {
+  return pro?.license?.page_url || pro?.license?.activate_url || "";
+}
+
 /** The add-on's REST base (`…/fhint-premium/v1`), or "" without Pro. */
 export function proRestUrl() {
   return pro?.rest_url ?? "";

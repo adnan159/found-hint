@@ -12,6 +12,7 @@ import Profile from "./pages/profile";
 import Setup from "./pages/setup";
 import SetupGoogle from "./pages/setup/google";
 import Settings from "./pages/settings";
+import Licence from "./pages/licence";
 
 /**
  * Client-side hash routing under one WordPress admin page (see
@@ -61,6 +62,7 @@ export const router = createHashRouter([
         element: <Navigate to="/business?tab=services" replace />,
       },
       { path: "settings", element: <Settings /> },
+      { path: "licence", element: <Licence /> },
       { path: "setup", element: <Setup /> },
       // Where a first Google sign-in lands: the guided import.
       { path: "setup/google", element: <SetupGoogle /> },
