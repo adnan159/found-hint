@@ -32,9 +32,9 @@ listing must be linked to a FoundHint location to be set up.
 - **Set up**: opens the setup dialog.
 - **ON/OFF switch**: saves at once and confirms with a toast ("Auto-reply is
   on. New reviews are checked every 10 minutes." / "Auto-reply is paused…").
-- Without Premium: a *Premium* pill and **Unlock with Premium**
-  (foundhint.com/pricing/), or **Activate licence** when Premium is
-  installed but its licence is not active. No switch, no count.
+- Without Premium, or with its licence not active (Premium then lists no
+  features): a *Premium* pill and **Unlock with Premium**
+  (foundhint.com/pricing/). No switch, no count.
 
 **"Set up auto-reply"** (`AutoReplyDialog.jsx`, nothing changes until Save):
 

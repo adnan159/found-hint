@@ -4,7 +4,7 @@ Tags: local seo, google business profile, local seo audit, multi location, googl
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -220,6 +220,14 @@ No. Google is never contacted on visitor-facing pages, and no scripts or stylesh
 
 == Changelog ==
 
+= 1.2.9 =
+* Changed: Schema markup (JSON-LD) is now part of FoundHint Premium. FoundHint no longer prints schema on your site. With FoundHint Premium 1.0.3 or newer it prints it, and your existing schema settings and edits are copied into it once, so nothing has to be set up again.
+* Changed: The SEO audit no longer has schema checks. Your score is worked out from the other checks.
+* New: Licence in the sidebar, under Settings. Without FoundHint Premium it shows what Premium adds and where to get it; with Premium active it opens your licence page in a new tab.
+* New: The Schema screen, reply templates, auto-reply, post scheduling and blog sharing describe what FoundHint Premium adds, with a link. They work when FoundHint Premium is active.
+* Developers: New filters for posts: fhint_post_statuses, fhint_post_list_args, fhint_post_presented, fhint_post_needs_ready and fhint_post_refused.
+* Compatibility: Tested with WordPress 7.2, the latest version, no issue found.
+
 = 1.2.8 =
 * New: Customer activity on the dashboard: profile views, calls, direction requests and website clicks from your Google Business Profile, for 7 days up to 18 months or your own dates, compared with the period before.
 * New: Activity trend chart, with the figures as a table and a CSV export.
@@ -319,6 +327,9 @@ No. Google is never contacted on visitor-facing pages, and no scripts or stylesh
 * Google reviews for each location, with replies.
 
 == Upgrade Notice ==
+
+= 1.2.9 =
+Schema markup moves to FoundHint Premium: FoundHint no longer prints it. Install FoundHint Premium 1.0.3 or newer to keep it; your settings are copied over. Tested with WordPress 7.2.
 
 = 1.2.8 =
 A new dashboard: customer activity, top search terms, profile completeness, reviews and a to-do list. Tested with WordPress 7.2.

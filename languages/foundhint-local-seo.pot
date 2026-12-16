@@ -53,11 +53,11 @@ msgstr ""
 msgid "None of those services belong to this business."
 msgstr ""
 
-#: includes/Admin/Menu.php:55 includes/Admin/Menu.php:56 src/admin/components/PageHeader.jsx:48 src/admin/layouts/root/components/Sidebar.jsx:310 src/admin/layouts/root/components/Sidebar.jsx:329 src/admin/pages/setup/components/WizardShell.jsx:44
+#: includes/Admin/Menu.php:55 includes/Admin/Menu.php:56 src/admin/components/PageHeader.jsx:48 src/admin/layouts/root/components/Sidebar.jsx:321 src/admin/layouts/root/components/Sidebar.jsx:340 src/admin/pages/setup/components/WizardShell.jsx:44
 msgid "FoundHint"
 msgstr ""
 
-#: includes/Admin.php:42 src/admin/layouts/root/components/Sidebar.jsx:98 src/admin/pages/schema/lib/tabs.js:57 src/admin/pages/settings/index.jsx:87 src/admin/pages/settings/index.jsx:96
+#: includes/Admin.php:42 src/admin/layouts/root/components/Sidebar.jsx:99 src/admin/pages/schema/lib/tabs.js:57 src/admin/pages/settings/index.jsx:87 src/admin/pages/settings/index.jsx:96
 msgid "Settings"
 msgstr ""
 
@@ -789,7 +789,7 @@ msgstr ""
 msgid "FoundHint / %s"
 msgstr ""
 
-#: src/admin/components/SoonTag.jsx:26 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:61 src/admin/pages/schema/lib/tabSummaries.js:18
+#: src/admin/components/SoonTag.jsx:26 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:60 src/admin/pages/schema/lib/tabSummaries.js:18
 msgid "Premium"
 msgstr ""
 
@@ -913,91 +913,99 @@ msgstr ""
 msgid "On Google, not set up here yet. Opening it brings its details across."
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:32 src/admin/pages/dashboard/components/DashboardSkeleton.jsx:12 src/admin/pages/dashboard/index.jsx:52
+#: src/admin/layouts/root/components/Sidebar.jsx:33 src/admin/pages/dashboard/components/DashboardSkeleton.jsx:12 src/admin/pages/dashboard/index.jsx:52
 msgid "Dashboard"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:37 src/admin/pages/setup/components/WizardShell.jsx:47 src/admin/pages/setup/google.jsx:218
+#: src/admin/layouts/root/components/Sidebar.jsx:38 src/admin/pages/setup/components/WizardShell.jsx:47 src/admin/pages/setup/google.jsx:218
 msgid "Setup"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:42 src/admin/pages/audit/index.jsx:40 src/admin/pages/business/index.jsx:133 src/admin/pages/setup/index.jsx:73
+#: src/admin/layouts/root/components/Sidebar.jsx:43 src/admin/pages/audit/index.jsx:40 src/admin/pages/business/index.jsx:133 src/admin/pages/setup/index.jsx:73
 msgid "Business"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:49 src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:33 src/admin/pages/reviews/components/ReviewsHeader.jsx:14 src/admin/pages/reviews/components/ReviewsNotice.jsx:18
+#: src/admin/layouts/root/components/Sidebar.jsx:50 src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:33 src/admin/pages/reviews/components/ReviewsHeader.jsx:14 src/admin/pages/reviews/components/ReviewsNotice.jsx:18
 msgid "Reviews"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:53 src/admin/pages/posts/components/PostsHeader.jsx:38 src/admin/pages/posts/components/PostsNotice.jsx:16
+#: src/admin/layouts/root/components/Sidebar.jsx:54 src/admin/pages/posts/components/PostsHeader.jsx:38 src/admin/pages/posts/components/PostsNotice.jsx:16
 msgid "Posts"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:57 src/admin/pages/audit/index.jsx:43 src/admin/pages/schema/components/page/SchemaHeader.jsx:44 src/admin/pages/schema/components/page/SchemaHeader.jsx:47 src/admin/pages/schema/index.jsx:18
+#: src/admin/layouts/root/components/Sidebar.jsx:58 src/admin/pages/audit/index.jsx:43 src/admin/pages/schema/components/page/SchemaHeader.jsx:44 src/admin/pages/schema/components/page/SchemaHeader.jsx:47 src/admin/pages/schema/index.jsx:18
 msgid "Schema"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:61 src/admin/pages/audit/index.jsx:167 src/admin/pages/audit/index.jsx:236 src/admin/pages/audit/index.jsx:256 src/admin/pages/dashboard/components/AuditComingSoon.jsx:16
+#: src/admin/layouts/root/components/Sidebar.jsx:62 src/admin/pages/audit/index.jsx:167 src/admin/pages/audit/index.jsx:236 src/admin/pages/audit/index.jsx:256 src/admin/pages/dashboard/components/AuditComingSoon.jsx:16
 msgid "SEO audit"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:63 src/admin/pages/audit/index.jsx:278
+#: src/admin/layouts/root/components/Sidebar.jsx:64 src/admin/pages/audit/index.jsx:278
 msgid "Score"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:66 src/admin/pages/audit/index.jsx:324
+#: src/admin/layouts/root/components/Sidebar.jsx:67 src/admin/pages/audit/index.jsx:324
 msgid "What to fix"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:72
+#: src/admin/layouts/root/components/Sidebar.jsx:73
 msgid "Google"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:76 src/admin/pages/google/index.jsx:429
+#: src/admin/layouts/root/components/Sidebar.jsx:77 src/admin/pages/google/index.jsx:429
 msgid "Google client"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:80 src/admin/pages/google/index.jsx:546
+#: src/admin/layouts/root/components/Sidebar.jsx:81 src/admin/pages/google/index.jsx:546
 msgid "Connection"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:84 src/admin/pages/google/components/BusinessProfiles.jsx:104
+#: src/admin/layouts/root/components/Sidebar.jsx:85 src/admin/pages/google/components/BusinessProfiles.jsx:104
 msgid "Business profiles"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:88 src/admin/pages/google/components/LocationMapping.jsx:173
+#: src/admin/layouts/root/components/Sidebar.jsx:89 src/admin/pages/google/components/LocationMapping.jsx:173
 msgid "Location mapping"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:92 src/admin/pages/google/components/ImportFromGoogle.jsx:181 src/admin/pages/setup/google.jsx:477
+#: src/admin/layouts/root/components/Sidebar.jsx:93 src/admin/pages/google/components/ImportFromGoogle.jsx:181 src/admin/pages/setup/google.jsx:477
 msgid "Import from Google"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:102 src/admin/pages/settings/index.jsx:111
+#: src/admin/layouts/root/components/Sidebar.jsx:103 src/admin/pages/settings/index.jsx:111
 msgid "Your data"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:106 src/admin/pages/settings/index.jsx:148
+#: src/admin/layouts/root/components/Sidebar.jsx:107 src/admin/pages/settings/index.jsx:148
 msgid "Activity log"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:110 src/admin/pages/settings/index.jsx:231
+#: src/admin/layouts/root/components/Sidebar.jsx:111 src/admin/pages/settings/index.jsx:231
 msgid "System"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:271
+#: src/admin/layouts/root/components/Sidebar.jsx:120 src/admin/pages/licence/index.jsx:18
+msgid "Licence"
+msgstr ""
+
+#: src/admin/layouts/root/components/Sidebar.jsx:282
 msgid "Collapse section list"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:272
+#: src/admin/layouts/root/components/Sidebar.jsx:283
 msgid "Expand section list"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:332
+#: src/admin/layouts/root/components/Sidebar.jsx:343
 msgid "Local SEO"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:358
+#: src/admin/layouts/root/components/Sidebar.jsx:363 src/admin/pages/licence/components/BuyPremium.jsx:85 src/admin/pages/licence/index.jsx:28 src/admin/pages/posts/components/PostRow.jsx:108 src/admin/pages/posts/components/composer/ScheduleNote.jsx:28 src/admin/pages/schema/components/SchemaIntro.jsx:56
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: src/admin/layouts/root/components/Sidebar.jsx:383
 msgid "This site"
 msgstr ""
 
@@ -3285,6 +3293,66 @@ msgstr ""
 msgid "Add your Google client ID and secret above first — this button will take you to them."
 msgstr ""
 
+#: src/admin/pages/licence/components/BuyPremium.jsx:9 src/admin/pages/schema/components/SchemaIntro.jsx:33
+msgid "Schema Manager"
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:11
+msgid "Tells search engines what your business is, where each branch is and when it is open."
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:17
+msgid "Post scheduling"
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:19
+msgid "Write a Google post now and have it go out at the date and time you choose."
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:25 src/admin/pages/reviews/components/TemplatesCard.jsx:50
+msgid "Reply templates"
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:27
+msgid "Save the replies you write often and use them on any review."
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:33 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:28 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:41 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:105 src/admin/pages/reviews/components/autoreply/AutoReplyDialog.jsx:89 src/admin/pages/reviews/components/autoreply/AutoReplyDialog.jsx:106
+msgid "Auto-reply"
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:35
+msgid "Answer new reviews for you, by star rating, with your own templates."
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:41
+msgid "Blog sharing"
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:43
+msgid "Share a blog post to your Business Profile from the editor when you publish it."
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:57
+msgid "FoundHint Premium"
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:58
+msgid "FoundHint works fully on its own. FoundHint Premium is a separate plugin that adds more."
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:83
+msgid "Buy Premium"
+msgstr ""
+
+#: src/admin/pages/licence/components/BuyPremium.jsx:89
+msgid "Already bought it? Install and activate FoundHint Premium, then enter your licence key here, under Licence."
+msgstr ""
+
+#: src/admin/pages/licence/index.jsx:26
+msgid "Open the licence page"
+msgstr ""
+
 #: src/admin/pages/not-found/index.jsx:7
 msgid "Page not found"
 msgstr ""
@@ -3531,10 +3599,6 @@ msgstr ""
 msgid "Needs FoundHint Premium to send"
 msgstr ""
 
-#: src/admin/pages/posts/components/PostRow.jsx:108 src/admin/pages/posts/components/composer/ScheduleNote.jsx:39 src/admin/pages/schema/components/SchemaIntro.jsx:72 src/admin/pages/schema/components/locations/BranchSections.jsx:417 src/admin/pages/schema/components/locations/LocationList.jsx:354 src/admin/pages/schema/components/shared/JsonPreview.jsx:216
-msgid "(opens in a new tab)"
-msgstr ""
-
 #: src/admin/pages/posts/components/PostRowActions.jsx:41 src/admin/pages/setup/index.jsx:77
 msgid "Finish"
 msgstr ""
@@ -3751,19 +3815,11 @@ msgstr ""
 msgid "Time zone: %s (from Settings → General)."
 msgstr ""
 
-#: src/admin/pages/posts/components/composer/ScheduleNote.jsx:17
-msgid "Activate your FoundHint Premium licence to schedule posts."
-msgstr ""
-
-#: src/admin/pages/posts/components/composer/ScheduleNote.jsx:21
+#: src/admin/pages/posts/components/composer/ScheduleNote.jsx:13
 msgid "Want it to go out at a date and time you choose? FoundHint Premium, a separate plugin, schedules posts."
 msgstr ""
 
-#: src/admin/pages/posts/components/composer/ScheduleNote.jsx:35 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:118 src/admin/pages/reviews/components/templates/TemplatesUpsell.jsx:31 src/admin/pages/schema/components/SchemaIntro.jsx:53
-msgid "Activate licence"
-msgstr ""
-
-#: src/admin/pages/posts/components/composer/ScheduleNote.jsx:36 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:119 src/admin/pages/reviews/components/templates/TemplatesUpsell.jsx:32 src/admin/pages/schema/components/SchemaIntro.jsx:70
+#: src/admin/pages/posts/components/composer/ScheduleNote.jsx:26 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:116 src/admin/pages/reviews/components/templates/TemplatesUpsell.jsx:27 src/admin/pages/schema/components/SchemaIntro.jsx:54
 msgid "Unlock with Premium"
 msgstr ""
 
@@ -5279,10 +5335,6 @@ msgstr ""
 msgid "Saving your own templates comes with FoundHint Premium."
 msgstr ""
 
-#: src/admin/pages/reviews/components/TemplatesCard.jsx:50
-msgid "Reply templates"
-msgstr ""
-
 #: src/admin/pages/reviews/components/TemplatesCard.jsx:51
 msgid "Ready-made replies for each star rating."
 msgstr ""
@@ -5303,39 +5355,35 @@ msgstr ""
 msgid "Sent by auto-reply"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:29 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:42 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:106 src/admin/pages/reviews/components/autoreply/AutoReplyDialog.jsx:89 src/admin/pages/reviews/components/autoreply/AutoReplyDialog.jsx:106
-msgid "Auto-reply"
-msgstr ""
-
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:54 src/admin/pages/schema/components/services/list/ServiceRow.jsx:153
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:53 src/admin/pages/schema/components/services/list/ServiceRow.jsx:153
 msgid "Active"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:55 src/admin/pages/schema/lib/locations.js:14
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:54 src/admin/pages/schema/lib/locations.js:14
 msgid "Paused"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:67
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:66
 msgid "FoundHint is replying to new reviews using your choices for each star rating."
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:71
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:70
 msgid "Choose a template for each star rating, then switch it on."
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:83
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:82
 msgid "Auto-replies sent"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:96
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:95
 msgid "Set up"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:100
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:99
 msgid "ON"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:101
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:100
 msgid "OFF"
 msgstr ""
 
@@ -5547,7 +5595,7 @@ msgid_plural "For %d-star reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/pages/reviews/components/templates/TemplatesUpsell.jsx:19
+#: src/admin/pages/reviews/components/templates/TemplatesUpsell.jsx:16
 msgid "Save your own replies for each star rating and location, and use them in one click when you reply. Auto-reply sends them for you."
 msgstr ""
 
@@ -5657,23 +5705,15 @@ msgstr ""
 msgid "A preview of the markup, and a check that your site prints it."
 msgstr ""
 
-#: src/admin/pages/schema/components/SchemaIntro.jsx:35
-msgid "Schema Manager"
-msgstr ""
-
-#: src/admin/pages/schema/components/SchemaIntro.jsx:39
-msgid "FoundHint Premium is installed; activate its licence to use the Schema Manager. Everything you saved comes back as it was."
-msgstr ""
-
-#: src/admin/pages/schema/components/SchemaIntro.jsx:43
+#: src/admin/pages/schema/components/SchemaIntro.jsx:36
 msgid "Schema is code on your website that tells search engines what your business is, where it is and when it is open. FoundHint Premium, a separate plugin, adds it to your site."
 msgstr ""
 
-#: src/admin/pages/schema/components/SchemaIntro.jsx:81
+#: src/admin/pages/schema/components/SchemaIntro.jsx:63
 msgid "Screenshot: the Schema Manager in FoundHint Premium."
 msgstr ""
 
-#: src/admin/pages/schema/components/SchemaIntro.jsx:88
+#: src/admin/pages/schema/components/SchemaIntro.jsx:70
 msgid "Business details on the left and the markup they produce on the right."
 msgstr ""
 

@@ -445,6 +445,12 @@ there may be locked, badged PRO or quota-limited.
   composer, which then offers Now and Draft), the control disabled, or — on
   Reviews — a card saying what it does (`AutoReplyBand`, `TemplatesUpsell`),
   with `SoonTag kind="pro"` or "Premium" in words.
+- **Licence** (sidebar, under Settings; `pages/licence`): with the add-on
+  installed, licence active or not, its own licence page
+  (`licensePageUrl()`, Freemius's PHP page) in a new tab — after a licence is
+  activated there, Freemius goes on to FoundHint's dashboard (the add-on's
+  `after_connect_url`); without the add-on, `BuyPremium` — what Premium adds
+  and a link to buy it.
 - **Never take a working free feature away to do it.** The
   reply dialog keeps its built-in reply (`QuickReply`) without the add-on.
   The one exception is schema — the screen and the markup — which the
