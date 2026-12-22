@@ -125,7 +125,7 @@ export function PhotoSlot({
             className={quietButton}
           >
             <UploadIcon aria-hidden="true" className="fhint:size-3.5" />
-            {__("Upload another", "foundhint-local-seo")}
+            {__("Upload Another", "foundhint-local-seo")}
           </Picker>
         </span>
       ) : null}

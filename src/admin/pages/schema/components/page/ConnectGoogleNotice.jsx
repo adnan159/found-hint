@@ -29,7 +29,7 @@ export function ConnectGoogleNotice() {
           "fhint:text-primary-foreground! fhint:no-underline",
         )}
       >
-        <Link2Icon aria-hidden="true" className="fhint:size-4" />
+        <Link2Icon aria-hidden="true" className="fhint:size-3.5" />
         {__("Connect Google", "foundhint-local-seo")}
       </a>
     </section>

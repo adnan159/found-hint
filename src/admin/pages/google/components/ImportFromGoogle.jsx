@@ -224,13 +224,13 @@ export function ImportFromGoogle({ isConnected }) {
           disabled={isReading || (needsChoice && !profile)}
         >
           {isReading ? (
-            <Spinner data-icon="inline-start" />
+            <Spinner className="fhint:size-3.5" />
           ) : (
-            <DownloadIcon data-icon="inline-start" />
+            <DownloadIcon className="fhint:size-3.5" />
           )}
           {previewData
-            ? __("Read Google again", "foundhint-local-seo")
-            : __("Read my Google profile", "foundhint-local-seo")}
+            ? __("Read Google Again", "foundhint-local-seo")
+            : __("Read My Google Profile", "foundhint-local-seo")}
         </Button>
         {!previewData ? (
           <span className="fhint:text-sm fhint:text-muted-strong">
@@ -345,14 +345,14 @@ export function ImportFromGoogle({ isConnected }) {
               onClick={onImport}
               disabled={isImporting || selected.length === 0}
             >
-              {isImporting ? <Spinner data-icon="inline-start" /> : null}
+              {isImporting ? <Spinner className="fhint:size-3.5" /> : null}
               {selected.length === 0
-                ? __("Choose what to import", "foundhint-local-seo")
+                ? __("Choose What to Import", "foundhint-local-seo")
                 : sprintf(
                     /* translators: %d: how many fields are ticked. */
                     _n(
-                      "Import %d field",
-                      "Import %d fields",
+                      "Import %d Field",
+                      "Import %d Fields",
                       selected.length,
                       "foundhint-local-seo",
                     ),

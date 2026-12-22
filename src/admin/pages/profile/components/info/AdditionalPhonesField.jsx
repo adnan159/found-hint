@@ -125,12 +125,12 @@ export function AdditionalPhonesField({ value, onChange, errors, country }) {
           type="button"
           onClick={add}
           className={cn(
-            "fhint:inline-flex fhint:w-fit fhint:cursor-pointer fhint:items-center fhint:gap-1.5 fhint:border-0 fhint:bg-notice fhint:px-3 fhint:py-2 fhint:text-sm fhint:font-extrabold fhint:text-notice-foreground",
+            "fhint:inline-flex fhint:w-fit fhint:cursor-pointer fhint:items-center fhint:gap-1.5 fhint:border-0 fhint:bg-notice fhint:px-3 fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold fhint:text-notice-foreground",
             focus,
           )}
         >
           <PlusIcon aria-hidden="true" className="fhint:size-3.5" />
-          {__("Add a phone number", "foundhint-local-seo")}
+          {__("Add a Phone Number", "foundhint-local-seo")}
         </button>
       ) : null}
     </div>

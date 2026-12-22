@@ -22,7 +22,7 @@ export function LatestReview({ review, onReply }) {
   const shown = long && !open ? `${text.slice(0, SHORT_REVIEW - 3)}…` : text;
 
   return (
-    <li className="fhint:flex fhint:gap-2.5 fhint:border-b fhint:border-b-border fhint:py-2.75">
+    <li className="fhint:m-0 fhint:flex fhint:gap-2.5 fhint:border-b fhint:border-b-border fhint:py-3.5 fhint:first:pt-0 fhint:last:border-b-0 fhint:last:pb-0">
       <span
         aria-hidden="true"
         className="fhint:grid fhint:size-8 fhint:flex-none fhint:place-items-center fhint:rounded-full fhint:bg-foreground fhint:text-[12px] fhint:font-bold fhint:text-background"
@@ -63,16 +63,15 @@ export function LatestReview({ review, onReply }) {
               className="fhint:cursor-pointer fhint:border-0 fhint:bg-transparent fhint:p-0 fhint:text-[12px] fhint:font-bold fhint:text-muted-strong fhint:underline"
             >
               {open
-                ? __("Show less", "foundhint-local-seo")
-                : __("Read more", "foundhint-local-seo")}
+                ? __("Show Less", "foundhint-local-seo")
+                : __("Read More", "foundhint-local-seo")}
             </button>
           ) : null}
           {review.needs_reply ? (
             <Button
               type="button"
-              size="xs"
               onClick={() => onReply(review)}
-              className="fhint:rounded-full"
+              className="fhint:rounded-full fhint:px-3.5"
             >
               {__("Reply", "foundhint-local-seo")}
             </Button>

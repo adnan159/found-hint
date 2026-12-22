@@ -141,7 +141,7 @@ No scripts, styles or fonts are loaded from remote hosts; the only remote conten
 == Installation ==
 
 1. Install and activate the plugin, from **Plugins → Add New** or by uploading the zip.
-2. Open **FoundHint** in the admin menu and press **Get started**.
+2. Open **FoundHint** in the admin menu and press **Get Started**.
 3. Press **Continue with Google** and approve access with the Google account that manages your Business Profile.
 4. Choose your listing and import your details. Review them on the **Business** screen.
 5. Run your first **SEO audit** to see what needs fixing.

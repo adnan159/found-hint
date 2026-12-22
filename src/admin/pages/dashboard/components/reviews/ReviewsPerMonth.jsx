@@ -15,10 +15,10 @@ export function ReviewsPerMonth({ months }) {
   const max = Math.max(1, ...months.map((item) => item.count));
 
   return (
-    <div className="fhint:border fhint:border-border fhint:px-3.5 fhint:py-3">
+    <div className="fhint:border fhint:border-border fhint:p-4">
       <div className="fhint:mb-2 fhint:flex fhint:text-[12.5px]">
         <strong className="fhint:flex-1">
-          {__("Reviews per month", "foundhint-local-seo")}
+          {__("Reviews Per Month", "foundhint-local-seo")}
         </strong>
         <span className="fhint:text-muted-strong">
           {sprintf(
@@ -42,7 +42,7 @@ export function ReviewsPerMonth({ months }) {
           return (
             <li
               key={item.month}
-              className="fhint:flex fhint:h-full fhint:flex-1 fhint:flex-col fhint:items-center fhint:justify-end fhint:gap-1"
+              className="fhint:m-0 fhint:flex fhint:h-full fhint:flex-1 fhint:flex-col fhint:items-center fhint:justify-end fhint:gap-1"
             >
               <span
                 aria-hidden="true"

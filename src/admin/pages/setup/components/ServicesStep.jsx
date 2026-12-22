@@ -67,7 +67,7 @@ export function ServicesStep({ onDone, onBack, onSkip }) {
           />
         </Field>
         <Button type="submit" disabled={isLoading || !canAdd || !name.trim()}>
-          <PlusIcon data-icon="inline-start" />
+          <PlusIcon className="fhint:size-3.5" />
           {__("Add", "foundhint-local-seo")}
         </Button>
       </form>

@@ -5,7 +5,7 @@ import { builtInReply } from "../../lib/replies";
 
 // A rounded pill that fills the reply when pressed.
 const pill = cn(
-  "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:rounded-full fhint:border fhint:border-input fhint:bg-card fhint:px-3.5 fhint:py-1.5 fhint:text-sm fhint:font-bold fhint:text-foreground fhint:hover:bg-muted",
+  "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:rounded-full fhint:border fhint:border-input fhint:bg-card fhint:px-3.5 fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-bold fhint:text-foreground fhint:hover:bg-muted",
   focus,
 );
 

@@ -46,7 +46,7 @@ export function chooseImages({ title, button, multiple = false, types }) {
 
     const frame = window.wp.media({
       title,
-      button: { text: button ?? __("Use this image", "foundhint-local-seo") },
+      button: { text: button ?? __("Use This Image", "foundhint-local-seo") },
       library: { type: types?.length ? types : "image" },
       multiple: multiple ? "add" : false,
     });

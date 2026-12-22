@@ -20,7 +20,7 @@ export function Checklist({ items }) {
         return (
           <li
             key={item.id}
-            className="fhint:flex fhint:items-center fhint:gap-2 fhint:border-b fhint:border-b-border fhint:py-1.5 fhint:text-[13px]"
+            className="fhint:m-0 fhint:flex fhint:items-center fhint:gap-2 fhint:border-b fhint:border-b-border fhint:py-1.5 fhint:text-[13px]"
           >
             <span
               aria-hidden="true"

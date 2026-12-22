@@ -119,11 +119,11 @@ function Findings({ issues, onFix, onIgnore, busyId }) {
                 disabled={busyId === issue.id}
               >
                 {busyId === issue.id ? (
-                  <Spinner data-icon="inline-start" />
+                  <Spinner className="fhint:size-3.5" />
                 ) : (
-                  <WrenchIcon data-icon="inline-start" />
+                  <WrenchIcon className="fhint:size-3.5" />
                 )}
-                {__("Fix this", "foundhint-local-seo")}
+                {__("Fix This", "foundhint-local-seo")}
               </Button>
             ) : null}
             <Button
@@ -221,11 +221,11 @@ export default function AuditPage() {
   const runButton = (
     <Button type="button" onClick={onRun} disabled={isRunning}>
       {isRunning ? (
-        <Spinner data-icon="inline-start" />
+        <Spinner className="fhint:size-3.5" />
       ) : (
-        <RefreshCwIcon data-icon="inline-start" />
+        <RefreshCwIcon className="fhint:size-3.5" />
       )}
-      {__("Run audit", "foundhint-local-seo")}
+      {__("Run Audit", "foundhint-local-seo")}
     </Button>
   );
 

@@ -72,7 +72,7 @@ export function DoneStep({ steps, onFinish, onBack }) {
 
       <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2.5 fhint:border-t fhint:border-t-border fhint:pt-5">
         <Button size="lg" onClick={onFinish}>
-          {__("Go to the dashboard", "foundhint-local-seo")}
+          {__("Go to the Dashboard", "foundhint-local-seo")}
         </Button>
         <Button size="lg" variant="outline" onClick={onBack}>
           {__("Back", "foundhint-local-seo")}

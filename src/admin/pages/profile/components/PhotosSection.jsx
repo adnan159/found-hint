@@ -89,12 +89,12 @@ export function PhotosSection({ media, google, locationId, onChanged }) {
             )}
           </span>
           {/* Looks like a button; the whole card is what opens the picker. */}
-          <span className="fhint:mt-1 fhint:inline-flex fhint:items-center fhint:rounded-full fhint:bg-primary fhint:px-[18px] fhint:py-2.5 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground">
+          <span className="fhint:mt-1 fhint:inline-flex fhint:items-center fhint:rounded-full fhint:bg-primary fhint:px-[18px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground">
             {busy && !sending
               ? __("Working…", "foundhint-local-seo")
               : gallery.length
-                ? __("Add more photos", "foundhint-local-seo")
-                : __("Choose photos", "foundhint-local-seo")}
+                ? __("Add More Photos", "foundhint-local-seo")
+                : __("Choose Photos", "foundhint-local-seo")}
           </span>
         </Picker>
       </div>

@@ -111,7 +111,7 @@ export function RuleCell({
               focus,
             )}
           >
-            {__("Add one", "foundhint-local-seo")}
+            {__("Add One", "foundhint-local-seo")}
           </button>
         </span>
       ) : null}

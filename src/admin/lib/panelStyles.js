@@ -29,13 +29,7 @@ export const panelTitle =
 export const panelChip = cn(headerChip, tagTones.accent);
 
 /** The bordered secondary button: Stay, Discard, Keep it. The profile's. */
-export const dialogButton = cn(
-  quietButton,
-  "fhint:px-4 fhint:py-[9px] fhint:text-sm",
-);
+export const dialogButton = cn(quietButton, "fhint:px-4 fhint:text-sm");
 
 /** The filled main action: Save, Add a service. The profile's. */
-export const primaryAction = cn(
-  primaryButton,
-  "fhint:px-4 fhint:py-[9px] fhint:text-sm",
-);
+export const primaryAction = cn(primaryButton, "fhint:px-4 fhint:text-sm");

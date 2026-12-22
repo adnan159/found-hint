@@ -1,5 +1,8 @@
 import { __ } from "@wordpress/i18n";
+import { ActivityIcon } from "lucide-react";
 import { cn } from "cn";
+import Panel from "@/components/Panel";
+import { Skeleton } from "@/components/ui/skeleton";
 import useActivity from "../../hooks/useActivity";
 import { SERIES } from "../../lib/activity";
 import ActivityNotice from "./ActivityNotice";
@@ -11,67 +14,57 @@ import RangePicker from "./RangePicker";
  * Customer activity: profile views, calls, direction requests and website
  * clicks for a range, each with the change against the period before. From
  * Google's Business Profile Performance API (server: `ActivityReport`).
- * Every window ends on the newest day Google has reported.
+ * Every window ends on the newest day Google has reported. Drawn by `Panel`,
+ * the section look of Reviews and Posts.
  */
 export function CustomerActivity() {
   const activity = useActivity("30D");
-  const { report } = activity;
+  const { report, isError } = activity;
   const ready = report?.state === "ready";
+  const loading = activity.isLoading || (!report && !isError);
 
   return (
-    <section
-      aria-labelledby="fhint-activity-heading"
-      aria-busy={activity.isFetching || undefined}
-      className="fhint:grid fhint:gap-2.5"
+    <Panel
+      icon={ActivityIcon}
+      title={__("Customer Activity", "foundhint-local-seo")}
+      actions={
+        ready ? (
+          <RangePicker
+            label={__("Customer activity date range", "foundhint-local-seo")}
+            value={activity.range}
+            onChange={activity.setRange}
+            custom
+          />
+        ) : null
+      }
     >
-      <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3">
-        <h2
-          id="fhint-activity-heading"
-          className="fhint:m-0 fhint:text-[12px] fhint:font-bold fhint:tracking-widest fhint:text-muted-strong fhint:uppercase"
-        >
-          {__("Customer activity", "foundhint-local-seo")}
-        </h2>
-        {ready ? (
-          <div className="fhint:ml-auto">
-            <RangePicker
-              label={__("Customer activity date range", "foundhint-local-seo")}
-              value={activity.range}
-              onChange={activity.setRange}
-              custom
-            />
-          </div>
-        ) : null}
-      </div>
-
       {ready && activity.range === "custom" ? (
         <CustomDates dates={activity.dates} />
       ) : null}
 
-      {activity.isError ? (
+      {loading ? (
+        <Skeleton className="fhint:h-27.5 fhint:w-full" />
+      ) : isError || !ready ? (
         <ActivityNotice
-          report={{ state: "error" }}
+          report={isError ? { state: "error" } : report}
           onRetry={activity.refetch}
         />
-      ) : !activity.isLoading && report && !ready ? (
-        <ActivityNotice report={report} onRetry={activity.refetch} />
       ) : (
-        <div
-          className={cn(
-            "fhint:grid fhint:gap-3 fhint:[grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))]",
-            activity.isFetching && "fhint:opacity-60",
-          )}
-        >
-          {SERIES.map((series) => (
-            <KpiCard
-              key={series.key}
-              series={series}
-              report={ready ? report : null}
-              isLoading={activity.isLoading}
-            />
-          ))}
+        <div className="fhint:@container">
+          <dl
+            aria-busy={activity.isFetching || undefined}
+            className={cn(
+              "fhint:m-0 fhint:grid fhint:gap-5 fhint:@md:grid-cols-2 fhint:@4xl:grid-cols-4",
+              activity.isFetching && "fhint:opacity-60",
+            )}
+          >
+            {SERIES.map((series) => (
+              <KpiCard key={series.key} series={series} report={report} />
+            ))}
+          </dl>
         </div>
       )}
-    </section>
+    </Panel>
   );
 }
 

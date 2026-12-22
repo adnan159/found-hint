@@ -40,8 +40,8 @@ export function SameAsPreview({ sameAs, saved }) {
             className={linkButton}
           >
             {showJson
-              ? __("Hide the markup", "foundhint-local-seo")
-              : __("Show the markup", "foundhint-local-seo")}
+              ? __("Hide the Markup", "foundhint-local-seo")
+              : __("Show the Markup", "foundhint-local-seo")}
           </button>
         ) : null}
       </div>

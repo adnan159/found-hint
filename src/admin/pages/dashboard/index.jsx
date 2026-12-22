@@ -1,9 +1,7 @@
-import { __ } from "@wordpress/i18n";
-import PageHeader from "@/components/PageHeader";
 import AuditComingSoon from "./components/AuditComingSoon";
+import DashboardHeader from "./components/DashboardHeader";
 import DashboardSkeleton from "./components/DashboardSkeleton";
 import GetStarted from "./components/GetStarted";
-import HeaderRow from "./components/HeaderRow";
 import ActivityTrend from "./components/activity/ActivityTrend";
 import CustomerActivity from "./components/activity/CustomerActivity";
 import CompletenessCard from "./components/completeness/CompletenessCard";
@@ -14,7 +12,7 @@ import useDashboardData from "./hooks/useDashboardData";
 
 /**
  * The dashboard, rebuilt to the "FoundHint Dashboard" design in phases — see
- * docs/DASHBOARD-PLAN.md: the header row, Customer activity and Activity
+ * docs/DASHBOARD-PLAN.md: the title bar, Customer activity and Activity
  * trend (Google's performance data), profile completeness, the reviews card,
  * top search terms, the to-do list and the audit's "coming soon" card.
  *
@@ -29,7 +27,7 @@ export default function DashboardPage() {
     showGetStarted,
     isLoading,
     isError,
-    isFetching,
+    isRefreshing,
     refetch,
     refresh,
     updatedAt,
@@ -49,32 +47,31 @@ export default function DashboardPage() {
 
   return (
     <>
-      <PageHeader title={__("Dashboard", "foundhint-local-seo")} />
-
-      <HeaderRow
+      <DashboardHeader
         google={google}
         updatedAt={updatedAt}
-        isFetching={isFetching}
+        isRefreshing={isRefreshing}
         onRefresh={refresh}
       />
 
       <CustomerActivity />
       <ActivityTrend />
 
-      <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:xl:grid-cols-2">
-        <CompletenessCard
-          completeness={dashboard?.completeness}
-          {...cardState}
-        />
-        <ReviewsCard reviews={dashboard?.reviews} {...cardState} />
-      </div>
-      <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:xl:grid-cols-2">
-        <SearchTermsCard />
-        <TasksCard reply={dashboard?.reviews?.reply} />
-      </div>
-
-      <div className="fhint:grid fhint:items-start fhint:gap-4 fhint:xl:grid-cols-3">
-        <AuditComingSoon />
+      {/* Two columns that stack on their own, so a short card leaves no gap
+          beside a tall one. */}
+      <div className="fhint:grid fhint:items-start fhint:gap-6 fhint:xl:grid-cols-2">
+        <div className="fhint:grid fhint:min-w-0 fhint:gap-6">
+          <CompletenessCard
+            completeness={dashboard?.completeness}
+            {...cardState}
+          />
+          <SearchTermsCard />
+        </div>
+        <div className="fhint:grid fhint:min-w-0 fhint:gap-6">
+          <ReviewsCard reviews={dashboard?.reviews} {...cardState} />
+          <TasksCard reply={dashboard?.reviews?.reply} />
+          <AuditComingSoon />
+        </div>
       </div>
     </>
   );

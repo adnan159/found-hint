@@ -1,3 +1,4 @@
+import { useState } from "react";
 import useSelectedLocation from "@/hooks/useSelectedLocation";
 import {
   useGetDashboardQuery,
@@ -14,7 +15,7 @@ import { useGetStartedState } from "./useGetStartedState";
  * (`GET /dashboard`), which never contacts Google.
  *
  * @return {Object} `{ dashboard, google, showGetStarted, isLoading, isError,
- *                   isFetching, refetch, refresh, updatedAt }`.
+ *                   isRefreshing, refetch, refresh, updatedAt }`.
  */
 export function useDashboardData() {
   const { locationId, ready } = useSelectedLocation();
@@ -34,16 +35,23 @@ export function useDashboardData() {
   const { data: google } = useGetGoogleQuery();
   const { show: showGetStarted, isLoading: loadingGetStarted } =
     useGetStartedState();
-  const [refreshActivity, { isLoading: refreshingActivity }] =
-    useRefreshActivityMutation();
+  const [refreshActivity] = useRefreshActivityMutation();
+  // Only a pressed Refresh is announced. The re-read on opening the page
+  // stays quiet, or every visit would say "Updating…".
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   // Re-read the stored figures, and ask the server to read Google's
   // activity again — it does so at most once an hour per listing.
-  const refresh = () => {
-    refetch();
+  const refresh = async () => {
+    setIsRefreshing(true);
 
-    if (google?.status === "connected") {
-      refreshActivity({ locationId }).catch(() => {});
+    try {
+      await Promise.all([
+        refetch(),
+        google?.status === "connected" ? refreshActivity({ locationId }) : null,
+      ]);
+    } finally {
+      setIsRefreshing(false);
     }
   };
 
@@ -56,7 +64,7 @@ export function useDashboardData() {
     isLoading:
       !ready || loadingGetStarted || (isFetching && !dashboard && !isError),
     isError: isError && !dashboard,
-    isFetching: isFetching || refreshingActivity,
+    isRefreshing,
     refetch,
     refresh,
     updatedAt: fulfilledTimeStamp ?? null,

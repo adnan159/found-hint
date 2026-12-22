@@ -2,7 +2,8 @@ import { __, sprintf } from "@wordpress/i18n";
 import { cn } from "cn";
 
 /**
- * Average rating, total reviews and how many still need a reply.
+ * Average rating, total reviews and how many still need a reply, in the
+ * same boxes as Customer Activity's figures.
  *
  * @param {Object} props
  * @param {Object} props.reviews `{ average, count, unanswered }`.
@@ -35,19 +36,23 @@ export function ReviewStats({ reviews }) {
   ];
 
   return (
-    <dl className="fhint:m-0 fhint:grid fhint:grid-cols-3 fhint:gap-2">
-      {stats.map((stat) => (
-        <div
-          key={stat.label}
-          className={cn("fhint:border fhint:p-3", stat.tone)}
-        >
-          <dt className="fhint:text-[11.5px] fhint:font-bold">{stat.label}</dt>
-          <dd className="fhint:m-0 fhint:text-[22px] fhint:font-bold">
-            {stat.value}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div className="fhint:@container">
+      <dl className="fhint:m-0 fhint:grid fhint:grid-cols-3 fhint:gap-2 fhint:@md:gap-5">
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className={cn("fhint:border fhint:p-3 fhint:@md:p-4", stat.tone)}
+          >
+            <dt className="fhint:text-[13px] fhint:leading-4 fhint:font-medium fhint:capitalize">
+              {stat.label}
+            </dt>
+            <dd className="fhint:m-0 fhint:mt-1.5 fhint:text-[22px] fhint:leading-8 fhint:font-bold fhint:tracking-[-0.02em] fhint:tabular-nums fhint:@md:text-[30px]">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 

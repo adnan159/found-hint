@@ -67,8 +67,8 @@ export function ListHeader({
             disabled={!canAdd}
             className={cn(primaryAction)}
           >
-            <PlusIcon aria-hidden="true" className="fhint:size-4" />
-            {__("Add a service", "foundhint-local-seo")}
+            <PlusIcon aria-hidden="true" className="fhint:size-3.5" />
+            {__("Add a Service", "foundhint-local-seo")}
           </button>
         </span>
       )}

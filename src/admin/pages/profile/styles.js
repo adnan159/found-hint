@@ -28,9 +28,9 @@ export const input = textInput();
 export const smallInput = textInput({ size: "sm" });
 
 // The bordered white button used for secondary actions inside a section.
-export const quietButton = `fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-1.5 fhint:border fhint:border-input fhint:bg-card fhint:px-[11px] fhint:py-[7px] fhint:text-sm fhint:font-extrabold fhint:text-foreground fhint:no-underline fhint:disabled:cursor-not-allowed fhint:disabled:text-muted-foreground ${FOCUS}`;
+export const quietButton = `fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-1.5 fhint:border fhint:border-input fhint:bg-card fhint:px-[11px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold fhint:text-foreground fhint:no-underline fhint:disabled:cursor-not-allowed fhint:disabled:text-muted-foreground ${FOCUS}`;
 
-export const primaryButton = `fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-1.5 fhint:border-0 fhint:bg-primary fhint:px-[13px] fhint:py-2 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground fhint:disabled:cursor-not-allowed fhint:disabled:bg-border fhint:disabled:text-muted-foreground ${FOCUS}`;
+export const primaryButton = `fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-1.5 fhint:border-0 fhint:bg-primary fhint:px-[13px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground fhint:disabled:cursor-not-allowed fhint:disabled:bg-border fhint:disabled:text-muted-foreground ${FOCUS}`;
 
 export const linkButton = `fhint:cursor-pointer fhint:border-0 fhint:bg-transparent fhint:p-0 fhint:text-sm fhint:font-extrabold fhint:text-foreground fhint:underline ${FOCUS}`;
 

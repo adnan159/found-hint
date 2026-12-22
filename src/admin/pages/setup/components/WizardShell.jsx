@@ -60,7 +60,7 @@ export function WizardShell({
           onClick={onDismiss}
           className="fhint:cursor-pointer fhint:bg-transparent fhint:text-sm fhint:font-bold fhint:underline"
         >
-          {__("I'll do this later", "foundhint-local-seo")}
+          {__("I'll Do This Later", "foundhint-local-seo")}
         </button>
       </div>
 

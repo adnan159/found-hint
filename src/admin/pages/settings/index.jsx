@@ -198,7 +198,7 @@ export default function SettingsPage() {
                 disabled={isPurging}
                 onClick={() => onPurge("expired")}
               >
-                {__("Remove expired entries", "foundhint-local-seo")}
+                {__("Remove Expired Entries", "foundhint-local-seo")}
               </Button>
               <Button
                 type="button"
@@ -207,7 +207,7 @@ export default function SettingsPage() {
                 disabled={isPurging}
                 onClick={() => onPurge("all")}
               >
-                {__("Clear the log", "foundhint-local-seo")}
+                {__("Clear the Log", "foundhint-local-seo")}
               </Button>
             </div>
           </FieldGroup>
@@ -215,8 +215,8 @@ export default function SettingsPage() {
 
         <div className="fhint:flex fhint:items-center fhint:gap-3">
           <Button type="submit" disabled={isSaving}>
-            {isSaving ? <Spinner data-icon="inline-start" /> : null}
-            {__("Save settings", "foundhint-local-seo")}
+            {isSaving ? <Spinner className="fhint:size-3.5" /> : null}
+            {__("Save Settings", "foundhint-local-seo")}
           </Button>
           {dirty ? (
             <span className="fhint:text-sm fhint:text-muted-foreground">

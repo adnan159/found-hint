@@ -67,8 +67,8 @@ export function primaryLabel({ saving, onGoogle, when }) {
 
   return (
     {
-      draft: __("Save draft", "foundhint-local-seo"),
-      schedule: __("Schedule post", "foundhint-local-seo"),
+      draft: __("Save Draft", "foundhint-local-seo"),
+      schedule: __("Schedule Post", "foundhint-local-seo"),
     }[when] ?? __("Publish to Google", "foundhint-local-seo")
   );
 }

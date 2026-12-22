@@ -51,7 +51,7 @@ export function PostsHeader({
             <SyncButton
               onClick={onSync}
               syncing={syncing}
-              label={__("Sync posts", "foundhint-local-seo")}
+              label={__("Sync Posts", "foundhint-local-seo")}
               busyLabel={__("Syncing…", "foundhint-local-seo")}
               title={__(
                 "Reads the latest posts from Google. Nothing on Google is changed.",
@@ -60,7 +60,7 @@ export function PostsHeader({
             />
             <button type="button" onClick={onNewPost} className={primaryPill}>
               <PlusIcon aria-hidden="true" className="fhint:size-3.5" />
-              {__("New post", "foundhint-local-seo")}
+              {__("New Post", "foundhint-local-seo")}
             </button>
           </>
         ) : null

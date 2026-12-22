@@ -300,6 +300,10 @@ route in `routes.jsx` and an entry in the sidebar; do not add
   (`foundhint-local-seo/`), not on this repo folder (`found-hint/`), or it
   reports a false `TextDomainMismatch` on every string. Never change the
   domain to `found-hint`.
+- **Button labels are capitalized**: "Quick Post", "Edit Profile", "Go to
+  Google Settings" — every button, and every link drawn as one. Write the
+  capitals in the string itself, not with CSS, so translations keep their
+  own rules.
 - **Accessibility is a requirement.** Labels on every control, visible focus
   states, `aria-live` for save/error notices, focus moved to the heading on
   route change, never status by colour alone.

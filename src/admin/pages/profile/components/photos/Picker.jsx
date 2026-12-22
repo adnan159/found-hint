@@ -46,8 +46,8 @@ export function Picker({
     const images = await chooseImages({
       title: libraryTitle ?? label,
       button: multiple
-        ? __("Add to gallery", "foundhint-local-seo")
-        : __("Use this photo", "foundhint-local-seo"),
+        ? __("Add to Gallery", "foundhint-local-seo")
+        : __("Use This Photo", "foundhint-local-seo"),
       multiple,
       types: TYPES,
     });

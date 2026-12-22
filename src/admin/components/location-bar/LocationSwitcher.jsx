@@ -71,7 +71,7 @@ export function LocationSwitcher({ entries, location, onSwitch, busy }) {
         )}
         {busy
           ? __("Opening…", "foundhint-local-seo")
-          : __("Switch location", "foundhint-local-seo")}
+          : __("Switch Location", "foundhint-local-seo")}
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"

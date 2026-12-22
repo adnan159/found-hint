@@ -34,8 +34,8 @@ export function DialogFooter({
           className={cn(dialogButton, "fhint:mr-auto fhint:text-destructive")}
         >
           {confirming
-            ? __("Yes, delete it", "foundhint-local-seo")
-            : __("Delete template", "foundhint-local-seo")}
+            ? __("Yes, Delete It", "foundhint-local-seo")
+            : __("Delete Template", "foundhint-local-seo")}
         </button>
       ) : null}
       <button type="button" onClick={onClose} className={dialogButton}>
@@ -57,7 +57,7 @@ export function DialogFooter({
       >
         {saving
           ? __("Saving…", "foundhint-local-seo")
-          : __("Save template", "foundhint-local-seo")}
+          : __("Save Template", "foundhint-local-seo")}
       </button>
     </>
   );

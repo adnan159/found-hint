@@ -3,7 +3,8 @@ import { Settings2Icon, ZapIcon } from "lucide-react";
 import { cn } from "cn";
 import { Switch } from "@/components/ui/switch";
 import { upgradeUrl } from "@/lib/pro";
-import { focus, help } from "@/pages/profile/styles";
+import { pillButton } from "@/components/location-bar/styles";
+import { help } from "@/pages/profile/styles";
 import { primaryAction } from "../../styles";
 
 const pill =
@@ -86,13 +87,10 @@ export function AutoReplyBand({ autoReply, onSetUp }) {
             type="button"
             onClick={onSetUp}
             disabled={!state}
-            className={cn(
-              "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-2 fhint:border fhint:border-input fhint:bg-card fhint:px-3.5 fhint:py-2 fhint:text-[13px] fhint:font-bold fhint:hover:bg-muted fhint:disabled:opacity-60",
-              focus,
-            )}
+            className={pillButton}
           >
             <Settings2Icon aria-hidden="true" className="fhint:size-3.5" />
-            {__("Set up", "foundhint-local-seo")}
+            {__("Set Up", "foundhint-local-seo")}
           </button>
           <span className="fhint:flex fhint:items-center fhint:gap-2 fhint:text-[12px] fhint:font-bold fhint:text-muted-strong">
             {on
@@ -111,7 +109,7 @@ export function AutoReplyBand({ autoReply, onSetUp }) {
           href={upgradeUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          className={primaryAction}
+          className={`${primaryAction} fhint:text-primary-foreground! fhint:no-underline`}
         >
           {__("Unlock with Premium", "foundhint-local-seo")}
         </a>

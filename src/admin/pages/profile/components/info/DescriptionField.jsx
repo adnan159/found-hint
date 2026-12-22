@@ -67,10 +67,7 @@ export function DescriptionField({
               type="button"
               onClick={() => setHistoryOpen((value) => !value)}
               aria-expanded={historyOpen}
-              className={cn(
-                quietButton,
-                "fhint:px-2.5 fhint:py-1.5 fhint:font-bold",
-              )}
+              className={cn(quietButton, "fhint:px-2.5 fhint:font-bold")}
             >
               <HistoryIcon aria-hidden="true" className="fhint:size-[13px]" />
               {__("History", "foundhint-local-seo")}
@@ -154,7 +151,7 @@ export function DescriptionField({
                 onClick={() => onChange(version.description)}
                 className={linkButton}
               >
-                {__("Use this", "foundhint-local-seo")}
+                {__("Use This", "foundhint-local-seo")}
               </button>
             </li>
           ))}

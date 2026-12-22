@@ -311,6 +311,33 @@
 }
 
 /*
+ * Every text button is 34px tall, as the pills and square buttons in
+ * `components/location-bar/styles.js` and `pages/profile/styles.js` are.
+ * This covers the generated Button's sm, default and lg; icon squares and
+ * a height a screen sets itself are left alone.
+ */
+[data-slot="button"]:is(.fhint\:h-8, .fhint\:h-9, .fhint\:h-10) {
+  height: 34px;
+}
+
+/*
+ * The switch: shadcn's track is 18.4px tall, which leaves its 16px circle a
+ * fraction of a pixel off centre. Whole pixels here, with the same 2px (1px
+ * border, 1px padding) around the circle on every side.
+ */
+[data-slot="switch"][data-size="default"][role="switch"] {
+  box-sizing: border-box;
+  width: 36px;
+  height: 20px;
+  padding: 1px;
+}
+
+[data-slot="switch"][data-size="default"][role="switch"]
+  > [data-slot="switch-thumb"][data-checked] {
+  translate: 16px 0;
+}
+
+/*
  * WordPress turns every admin link blue on hover, press and focus, and draws
  * a blue glow round a focused one — with selectors (`a:focus`) a utility
  * class cannot outrank. A sidebar row keeps its own colours instead, and

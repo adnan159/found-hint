@@ -12,7 +12,7 @@ export function LogoPicker({ id, value, readOnly, onChange, describedBy }) {
   const pick = async () => {
     const [image] = await chooseImages({
       title: __("Choose your logo", "foundhint-local-seo"),
-      button: __("Use as logo", "foundhint-local-seo"),
+      button: __("Use as Logo", "foundhint-local-seo"),
     });
 
     if (image?.url) {
@@ -57,7 +57,7 @@ export function LogoPicker({ id, value, readOnly, onChange, describedBy }) {
             className={cn(chip(false), "fhint:disabled:opacity-50")}
           >
             {value
-              ? __("Replace logo", "foundhint-local-seo")
+              ? __("Replace Logo", "foundhint-local-seo")
               : __("Choose from Media Library", "foundhint-local-seo")}
           </button>
           {value ? (

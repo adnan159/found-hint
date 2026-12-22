@@ -2,8 +2,8 @@ import { cn } from "cn";
 import { RANGES, rangeLabel } from "../../lib/activity";
 
 /**
- * The range buttons, as the design draws them: rounded pills, the chosen
- * one filled. The From / To dates for Custom are `CustomDates`.
+ * The range buttons as one segmented control, like the search terms card's
+ * `PeriodTabs`: a grey track, the chosen range raised on a white pill. The From / To dates for Custom are `CustomDates`.
  *
  * @param {Object}   props
  * @param {string}   props.label    What the group is, for screen readers.
@@ -18,7 +18,7 @@ export function RangePicker({ label, value, onChange, custom = false }) {
     <div
       role="group"
       aria-label={label}
-      className="fhint:flex fhint:flex-wrap fhint:gap-1"
+      className="fhint:inline-flex fhint:max-w-full fhint:flex-wrap fhint:gap-0.5 fhint:rounded-full fhint:bg-muted fhint:p-0.75 fhint:sm:gap-1"
     >
       {ranges.map((range) => (
         <button
@@ -27,11 +27,11 @@ export function RangePicker({ label, value, onChange, custom = false }) {
           aria-pressed={value === range}
           onClick={() => onChange(range)}
           className={cn(
-            "fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:px-2.75 fhint:py-1.25 fhint:text-[12.5px] fhint:font-bold",
+            "fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:h-7 fhint:px-1.75 fhint:py-0 fhint:text-[12.5px] fhint:leading-none fhint:font-bold fhint:whitespace-nowrap fhint:transition-colors fhint:sm:px-3",
             "fhint:focus-visible:outline-2 fhint:focus-visible:outline-offset-2 fhint:focus-visible:outline-ring",
             value === range
-              ? "fhint:bg-foreground fhint:text-background"
-              : "fhint:bg-transparent fhint:text-foreground-soft fhint:hover:bg-muted",
+              ? "fhint:bg-card fhint:text-foreground fhint:shadow-sm"
+              : "fhint:bg-transparent fhint:text-muted-strong fhint:hover:text-foreground",
           )}
         >
           {rangeLabel(range)}

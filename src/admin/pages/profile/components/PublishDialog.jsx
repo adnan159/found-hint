@@ -129,7 +129,7 @@ export function PublishDialog({ locationId = 0, onClose, onSent }) {
               onClick={checkAgain}
               className={primaryButton}
             >
-              {__("Check again", "foundhint-local-seo")}
+              {__("Check Again", "foundhint-local-seo")}
             </button>
           ) : null}
           {steps.length && !finished && !stale ? (
@@ -142,7 +142,7 @@ export function PublishDialog({ locationId = 0, onClose, onSent }) {
               {running
                 ? __("Sending…", "foundhint-local-seo")
                 : failure
-                  ? __("Try again", "foundhint-local-seo")
+                  ? __("Try Again", "foundhint-local-seo")
                   : __("Send to Google", "foundhint-local-seo")}
             </button>
           ) : null}

@@ -5,7 +5,7 @@ import { describeTask } from "../../lib/tasks";
 import TaskMenu from "./TaskMenu";
 
 const action =
-  "fhint:flex-none fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:bg-notice fhint:px-3 fhint:py-1.25 fhint:text-[12px] fhint:font-bold fhint:text-link-accent! fhint:no-underline fhint:hover:underline fhint:focus-visible:outline-2 fhint:focus-visible:outline-ring";
+  "fhint:inline-flex fhint:items-center fhint:justify-center fhint:flex-none fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:bg-notice fhint:px-3 fhint:min-h-8.5 fhint:py-1.25 fhint:text-[12px] fhint:font-bold fhint:text-link-accent! fhint:no-underline fhint:hover:underline fhint:focus-visible:outline-2 fhint:focus-visible:outline-ring";
 
 /**
  * One task: a priority dot (with its word for screen readers), what to do
@@ -28,7 +28,7 @@ export function TaskRow({ task, onReply, onChoose, focusAfter }) {
   );
 
   return (
-    <li className="fhint:flex fhint:items-start fhint:gap-2.5 fhint:border-b fhint:border-b-border fhint:py-2.75">
+    <li className="fhint:m-0 fhint:flex fhint:items-start fhint:gap-2.5 fhint:border-b fhint:border-b-border fhint:py-3.5 fhint:first:pt-0 fhint:last:border-b-0 fhint:last:pb-0">
       <span
         aria-hidden="true"
         className={cn(

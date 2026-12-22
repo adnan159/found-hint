@@ -67,7 +67,7 @@ export function EditorNotice({ step, onClose }) {
                 href={upgradeUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={primaryAction}
+                className={`${primaryAction} fhint:text-primary-foreground! fhint:no-underline`}
               >
                 {__("Get Premium", "foundhint-local-seo")}
               </a>

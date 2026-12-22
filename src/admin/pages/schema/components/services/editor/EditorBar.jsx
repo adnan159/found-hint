@@ -28,12 +28,9 @@ export function EditorBar({ title, canRemove, onRemove }) {
           <button
             type="button"
             onClick={onRemove}
-            className={cn(
-              quietButton,
-              "fhint:px-3 fhint:py-1.5 fhint:text-destructive",
-            )}
+            className={cn(quietButton, "fhint:px-3 fhint:text-destructive")}
           >
-            {__("Remove service", "foundhint-local-seo")}
+            {__("Remove Service", "foundhint-local-seo")}
           </button>
         ) : null}
       </div>

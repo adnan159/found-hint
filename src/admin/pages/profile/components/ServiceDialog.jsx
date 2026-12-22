@@ -206,8 +206,8 @@ export function ServiceDialog({
                 "fhint:border-0 fhint:bg-primary fhint:text-primary-foreground fhint:hover:bg-primary/90",
               )}
             >
-              <CheckIcon aria-hidden="true" className="fhint:size-4" />
-              {__("Save service", "foundhint-local-seo")}
+              <CheckIcon aria-hidden="true" className="fhint:size-3.5" />
+              {__("Save Service", "foundhint-local-seo")}
             </button>
           </div>
         </form>

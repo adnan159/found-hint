@@ -98,7 +98,7 @@ export function ServicesSection({ model, onChange, errors, services }) {
           onClick={() => setEditing({ index: null, draft: blank(currency) })}
           className={primaryButton}
         >
-          {__("+ Add service", "foundhint-local-seo")}
+          {__("+ Add Service", "foundhint-local-seo")}
         </button>
       </div>
 

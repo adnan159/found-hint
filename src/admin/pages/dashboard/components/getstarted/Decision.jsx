@@ -76,17 +76,17 @@ export function Decision({ onConnect, isConnecting, headingRef }) {
           action={
             <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3">
               <Button
-                className="fhint:h-auto fhint:px-4.5 fhint:py-3 fhint:text-sm fhint:font-extrabold"
+                className="fhint:px-4 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground!"
                 render={<Link to="/setup" />}
               >
-                {__("Enter details by hand", "foundhint-local-seo")}
+                {__("Enter Details by Hand", "foundhint-local-seo")}
               </Button>
               {/* Google's own page, in a new tab: this leaves FoundHint, and
                   losing the admin screen mid-setup would be worse than a
                   second tab. */}
               <Button
                 variant="outline"
-                className="fhint:h-auto fhint:border-foreground fhint:px-4.5 fhint:py-3 fhint:text-sm fhint:font-extrabold fhint:text-foreground!"
+                className="fhint:border-foreground fhint:px-4 fhint:text-sm fhint:font-extrabold fhint:text-foreground!"
                 render={
                   <a
                     href={GOOGLE_CREATE_URL}
@@ -95,7 +95,7 @@ export function Decision({ onConnect, isConnecting, headingRef }) {
                   />
                 }
               >
-                {__("Create one on Google", "foundhint-local-seo")}
+                {__("Create One on Google", "foundhint-local-seo")}
               </Button>
             </div>
           }

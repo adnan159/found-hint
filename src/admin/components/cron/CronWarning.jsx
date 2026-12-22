@@ -64,11 +64,11 @@ export function CronWarning({ job }) {
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "fhint:cursor-pointer fhint:border fhint:border-[#E8A317] fhint:bg-card fhint:px-3 fhint:py-1.5 fhint:text-sm fhint:font-bold fhint:text-[#6b4700] fhint:hover:bg-[#fff1cc]",
+          "fhint:inline-flex fhint:items-center fhint:justify-center fhint:cursor-pointer fhint:border fhint:border-[#E8A317] fhint:bg-card fhint:px-3 fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-bold fhint:text-[#6b4700] fhint:hover:bg-[#fff1cc]",
           focus,
         )}
       >
-        {__("How to fix", "foundhint-local-seo")}
+        {__("How to Fix", "foundhint-local-seo")}
       </button>
       {open ? <CronGuide state={state} onClose={() => setOpen(false)} /> : null}
     </div>

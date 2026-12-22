@@ -22,7 +22,7 @@ export function ReviewsHeader({ ready, onSync, syncing }) {
           <SyncButton
             onClick={onSync}
             syncing={syncing}
-            label={__("Sync reviews", "foundhint-local-seo")}
+            label={__("Sync Reviews", "foundhint-local-seo")}
             busyLabel={__("Syncing…", "foundhint-local-seo")}
             title={__(
               "Reads the latest reviews from Google. Nothing on Google is changed.",

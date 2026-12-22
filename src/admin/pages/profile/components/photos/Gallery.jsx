@@ -51,7 +51,7 @@ export function Gallery({ gallery }) {
             onClick={() => setShown((count) => count + PAGE)}
             className={quietButton}
           >
-            {__("Show more", "foundhint-local-seo")}
+            {__("Show More", "foundhint-local-seo")}
           </button>
         </span>
       ) : null}
