@@ -785,11 +785,11 @@ msgstr ""
 msgid "That did not save"
 msgstr ""
 
-#: src/admin/components/ScreenTitleBar.jsx:47
+#: src/admin/components/ScreenTitleBar.jsx:48
 msgid "FoundHint / %s"
 msgstr ""
 
-#: src/admin/components/SoonTag.jsx:26 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:60 src/admin/pages/schema/lib/tabSummaries.js:18
+#: src/admin/components/SoonTag.jsx:26 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:61 src/admin/pages/schema/lib/tabSummaries.js:18
 msgid "Premium"
 msgstr ""
 
@@ -822,7 +822,7 @@ msgid "Close"
 msgstr ""
 
 #: src/admin/components/cron/CronGuide.jsx:52
-msgid "Copy cron line"
+msgid "Copy Cron Line"
 msgstr ""
 
 #: src/admin/components/cron/CronGuide.jsx:59
@@ -874,7 +874,7 @@ msgid "WordPress runs scheduled tasks only when someone visits your site, and so
 msgstr ""
 
 #: src/admin/components/cron/CronWarning.jsx:71
-msgid "How to fix"
+msgid "How to Fix"
 msgstr ""
 
 #: src/admin/components/location-bar/BusinessBar.jsx:70 src/admin/pages/schema/components/locations/LocationList.jsx:302
@@ -898,7 +898,7 @@ msgid "Opening…"
 msgstr ""
 
 #: src/admin/components/location-bar/LocationSwitcher.jsx:74
-msgid "Switch location"
+msgid "Switch Location"
 msgstr ""
 
 #: src/admin/components/location-bar/LocationSwitcher.jsx:82
@@ -913,7 +913,7 @@ msgstr ""
 msgid "On Google, not set up here yet. Opening it brings its details across."
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:33 src/admin/pages/dashboard/components/DashboardSkeleton.jsx:12 src/admin/pages/dashboard/index.jsx:52
+#: src/admin/layouts/root/components/Sidebar.jsx:33 src/admin/pages/dashboard/components/DashboardHeader.jsx:35
 msgid "Dashboard"
 msgstr ""
 
@@ -925,7 +925,7 @@ msgstr ""
 msgid "Business"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:50 src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:33 src/admin/pages/reviews/components/ReviewsHeader.jsx:14 src/admin/pages/reviews/components/ReviewsNotice.jsx:18
+#: src/admin/layouts/root/components/Sidebar.jsx:50 src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:38 src/admin/pages/reviews/components/ReviewsHeader.jsx:14 src/admin/pages/reviews/components/ReviewsNotice.jsx:18
 msgid "Reviews"
 msgstr ""
 
@@ -937,7 +937,7 @@ msgstr ""
 msgid "Schema"
 msgstr ""
 
-#: src/admin/layouts/root/components/Sidebar.jsx:62 src/admin/pages/audit/index.jsx:167 src/admin/pages/audit/index.jsx:236 src/admin/pages/audit/index.jsx:256 src/admin/pages/dashboard/components/AuditComingSoon.jsx:16
+#: src/admin/layouts/root/components/Sidebar.jsx:62 src/admin/pages/audit/index.jsx:167 src/admin/pages/audit/index.jsx:236 src/admin/pages/audit/index.jsx:256
 msgid "SEO audit"
 msgstr ""
 
@@ -1430,7 +1430,7 @@ msgid "Something went wrong. Try again."
 msgstr ""
 
 #: src/admin/lib/media.js:49
-msgid "Use this image"
+msgid "Use This Image"
 msgstr ""
 
 #: src/admin/lib/premiumErrors.js:12
@@ -1918,7 +1918,7 @@ msgid "Here: %1$s · Google: %2$s"
 msgstr ""
 
 #: src/admin/pages/audit/index.jsx:126
-msgid "Fix this"
+msgid "Fix This"
 msgstr ""
 
 #: src/admin/pages/audit/index.jsx:135
@@ -1950,7 +1950,7 @@ msgid "Could not update that."
 msgstr ""
 
 #: src/admin/pages/audit/index.jsx:228
-msgid "Run audit"
+msgid "Run Audit"
 msgstr ""
 
 #: src/admin/pages/audit/index.jsx:241
@@ -2092,27 +2092,51 @@ msgid "Published as the profiles that belong to this business."
 msgstr ""
 
 #: src/admin/pages/business/index.jsx:455
-msgid "Save changes"
+msgid "Save Changes"
 msgstr ""
 
 #: src/admin/pages/business/index.jsx:459 src/admin/pages/schema/components/shared/SaveBar.jsx:13 src/admin/pages/settings/index.jsx:223
 msgid "You have unsaved changes."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/AuditComingSoon.jsx:17
-msgid "Open audit"
+#: src/admin/pages/dashboard/components/AuditComingSoon.jsx:20
+msgid "SEO Audit"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/AuditComingSoon.jsx:20
+#: src/admin/pages/dashboard/components/AuditComingSoon.jsx:23
+msgid "Open Audit"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/AuditComingSoon.jsx:29
 msgid "A new SEO audit summary is coming to the dashboard. Your current audit is on the SEO audit screen."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/DashboardCard.jsx:97
+#: src/admin/pages/dashboard/components/CardError.jsx:19
 msgid "This could not be loaded"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/DashboardCard.jsx:111 src/admin/pages/dashboard/components/activity/ActivityNotice.jsx:44 src/admin/pages/profile/components/PublishDialog.jsx:145 src/admin/pages/setup/google.jsx:323 src/admin/pages/setup/google.jsx:476
-msgid "Try again"
+#: src/admin/pages/dashboard/components/CardError.jsx:33 src/admin/pages/dashboard/components/activity/ActivityNotice.jsx:44 src/admin/pages/profile/components/PublishDialog.jsx:145 src/admin/pages/setup/google.jsx:323 src/admin/pages/setup/google.jsx:476
+msgid "Try Again"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/DashboardHeader.jsx:36
+msgid "A snapshot of how this location is doing across FoundHint."
+msgstr ""
+
+#: src/admin/pages/dashboard/components/DashboardHeader.jsx:56
+msgid "Reads your latest views, calls, direction requests and website clicks from Google, at most once an hour. Nothing on Google is changed."
+msgstr ""
+
+#: src/admin/pages/dashboard/components/DashboardHeader.jsx:60
+msgid "Reloads the figures saved on your site."
+msgstr ""
+
+#: src/admin/pages/dashboard/components/DashboardHeader.jsx:74
+msgid "Refresh"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/DashboardHeader.jsx:84
+msgid "Quick Post"
 msgstr ""
 
 #: src/admin/pages/dashboard/components/GetStarted.jsx:36
@@ -2123,36 +2147,28 @@ msgstr ""
 msgid "Could not start the Google sign-in"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/HeaderRow.jsx:30
-msgid "A snapshot of how this location is doing across FoundHint."
+#: src/admin/pages/dashboard/components/GoogleStatus.jsx:7 src/admin/pages/profile/components/header/TitleBar.jsx:110
+msgid "Google Connected"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/HeaderRow.jsx:43
+#: src/admin/pages/dashboard/components/GoogleStatus.jsx:11
+msgid "Google Needs Reconnecting"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/GoogleStatus.jsx:15 src/admin/pages/profile/components/header/TitleBar.jsx:113
+msgid "Google Not Connected"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/LastUpdated.jsx:28
 msgid "Updating…"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/HeaderRow.jsx:47
+#: src/admin/pages/dashboard/components/LastUpdated.jsx:36
+msgid "Updated just now"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/LastUpdated.jsx:41
 msgid "Updated %s"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/HeaderRow.jsx:66
-msgid "Refresh"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/HeaderRow.jsx:75
-msgid "Quick post"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/HeaderRow.jsx:99 src/admin/pages/profile/components/header/TitleBar.jsx:113
-msgid "Google not connected"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/HeaderRow.jsx:121 src/admin/pages/profile/components/header/TitleBar.jsx:110
-msgid "Google connected"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/HeaderRow.jsx:122
-msgid "Google needs reconnecting"
 msgstr ""
 
 #: src/admin/pages/dashboard/components/activity/ActivityNotice.jsx:28
@@ -2175,23 +2191,23 @@ msgstr ""
 msgid "This comes from this location's Google Business Profile. Connect Google and link this location to its listing on the Google screen to see it here."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/activity/ActivityNotice.jsx:80 src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:99
-msgid "Go to Google settings"
+#: src/admin/pages/dashboard/components/activity/ActivityNotice.jsx:80 src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:109
+msgid "Go to Google Settings"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/activity/ActivityTrend.jsx:30
-msgid "Activity trend"
+#: src/admin/pages/dashboard/components/activity/ActivityTrend.jsx:34
+msgid "Activity Trend"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/activity/ActivityTrend.jsx:53
+#: src/admin/pages/dashboard/components/activity/ActivityTrend.jsx:39
 msgid "Activity trend date range"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/activity/ActivityTrend.jsx:65
-msgid "Raw data"
+#: src/admin/pages/dashboard/components/activity/ActivityTrend.jsx:49
+msgid "View Raw Data"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/activity/ActivityTrend.jsx:78
+#: src/admin/pages/dashboard/components/activity/ActivityTrend.jsx:80
 msgid "Turn on at least one line above to see the chart."
 msgstr ""
 
@@ -2203,11 +2219,11 @@ msgstr ""
 msgid "To"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/activity/CustomerActivity.jsx:32
-msgid "Customer activity"
+#: src/admin/pages/dashboard/components/activity/CustomerActivity.jsx:29
+msgid "Customer Activity"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/activity/CustomerActivity.jsx:37
+#: src/admin/pages/dashboard/components/activity/CustomerActivity.jsx:33
 msgid "Customer activity date range"
 msgstr ""
 
@@ -2231,7 +2247,7 @@ msgstr ""
 msgid "Export CSV"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/activity/SeriesToggles.jsx:18
+#: src/admin/pages/dashboard/components/activity/SeriesToggles.jsx:20
 msgid "Lines shown"
 msgstr ""
 
@@ -2251,27 +2267,27 @@ msgstr ""
 msgid " — missing"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:33
-msgid "Profile completeness"
+#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:39
+msgid "Profile Completeness"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:36
-msgid "Edit profile"
+#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:43
+msgid "Edit Profile"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:40
+#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:51
 msgid "We couldn't load your profile checklist"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:44 src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:42
+#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:55 src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:53
 msgid "Nothing was changed. Try again in a moment."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:67
+#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:79
 msgid "Everything on the checklist is filled in."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:59
+#: src/admin/pages/dashboard/components/completeness/CompletenessCard.jsx:71
 msgid "%d item missing. Fill it in to help more customers find you."
 msgid_plural "%d items missing. Fill them in to help more customers find you."
 msgstr[0] ""
@@ -2350,11 +2366,11 @@ msgid "Connect Google whenever you like"
 msgstr ""
 
 #: src/admin/pages/dashboard/components/getstarted/Decision.jsx:82
-msgid "Enter details by hand"
+msgid "Enter Details by Hand"
 msgstr ""
 
 #: src/admin/pages/dashboard/components/getstarted/Decision.jsx:98
-msgid "Create one on Google"
+msgid "Create One on Google"
 msgstr ""
 
 #: src/admin/pages/dashboard/components/getstarted/Welcome.jsx:30
@@ -2370,7 +2386,7 @@ msgid "Set up your business details, connect your Google Business Profile, fix w
 msgstr ""
 
 #: src/admin/pages/dashboard/components/getstarted/Welcome.jsx:51 src/admin/pages/setup/components/WelcomeStep.jsx:51
-msgid "Get started"
+msgid "Get Started"
 msgstr ""
 
 #: src/admin/pages/dashboard/components/getstarted/Welcome.jsx:76
@@ -2382,55 +2398,55 @@ msgid "Left a star rating without a comment."
 msgstr ""
 
 #: src/admin/pages/dashboard/components/reviews/LatestReview.jsx:66
-msgid "Show less"
+msgid "Show Less"
 msgstr ""
 
 #: src/admin/pages/dashboard/components/reviews/LatestReview.jsx:67
-msgid "Read more"
+msgid "Read More"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/reviews/LatestReview.jsx:77 src/admin/pages/dashboard/lib/tasks.js:47 src/admin/pages/dashboard/lib/tasks.js:67 src/admin/pages/reviews/components/ReviewCard.jsx:249 src/admin/pages/reviews/components/templates/TemplateFields.jsx:115
+#: src/admin/pages/dashboard/components/reviews/LatestReview.jsx:76 src/admin/pages/dashboard/lib/tasks.js:47 src/admin/pages/dashboard/lib/tasks.js:67 src/admin/pages/reviews/components/ReviewCard.jsx:249 src/admin/pages/reviews/components/templates/TemplateFields.jsx:115
 msgid "Reply"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/reviews/LatestReview.jsx:82 src/admin/pages/reviews/components/ReviewCard.jsx:127 src/admin/pages/reviews/components/ReviewFilters.jsx:74
+#: src/admin/pages/dashboard/components/reviews/LatestReview.jsx:81 src/admin/pages/reviews/components/ReviewCard.jsx:127 src/admin/pages/reviews/components/ReviewFilters.jsx:74
 msgid "Replied"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/reviews/ReviewStats.jsx:13
+#: src/admin/pages/dashboard/components/reviews/ReviewStats.jsx:14
 msgid "Average rating"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/reviews/ReviewStats.jsx:17
+#: src/admin/pages/dashboard/components/reviews/ReviewStats.jsx:18
 msgid "★ %s"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/reviews/ReviewStats.jsx:24
+#: src/admin/pages/dashboard/components/reviews/ReviewStats.jsx:25
 msgid "Total reviews"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/reviews/ReviewStats.jsx:29
+#: src/admin/pages/dashboard/components/reviews/ReviewStats.jsx:30
 msgid "Need a reply"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:36 src/admin/pages/reviews/components/ReviewFilters.jsx:72 src/admin/pages/reviews/components/ReviewToolbar.jsx:46 src/admin/pages/reviews/components/ReviewToolbar.jsx:50
-msgid "All reviews"
+#: src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:42
+msgid "All Reviews"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:41
+#: src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:52
 msgid "We couldn't load your reviews"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:65
+#: src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:75
 msgid "No reviews on this listing yet."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:88
+#: src/admin/pages/dashboard/components/reviews/ReviewsCard.jsx:98
 msgid "Reviews come from this location's Google Business Profile. Connect Google and link this location to see its reviews here and reply to them."
 msgstr ""
 
 #: src/admin/pages/dashboard/components/reviews/ReviewsPerMonth.jsx:21
-msgid "Reviews per month"
+msgid "Reviews Per Month"
 msgstr ""
 
 #: src/admin/pages/dashboard/components/reviews/ReviewsPerMonth.jsx:71
@@ -2451,35 +2467,35 @@ msgstr[1] ""
 msgid "Search terms period"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:27
-msgid "Top search terms"
+#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:31
+msgid "Top Search Terms"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:33
+#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:35
 msgid "The words people typed on Google before they found your profile."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:47
+#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:51
 msgid "Not ready yet"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:48
+#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:52
 msgid "No searches to show"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:54
+#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:58
 msgid "Google releases each month's search terms early the next month. %s's terms will be here soon."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:60
+#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:64
 msgid "Google has no search terms for this listing in this period."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:70
+#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:74
 msgid "We couldn't load your search terms"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:74
+#: src/admin/pages/dashboard/components/searchterms/SearchTermsCard.jsx:78
 msgid "Connect Google to see the words people search before they find you."
 msgstr ""
 
@@ -2493,6 +2509,18 @@ msgstr ""
 
 #: src/admin/pages/dashboard/components/searchterms/TermsTable.jsx:35 src/admin/pages/posts/components/PostRowActions.jsx:39 src/admin/pages/schema/components/locations/BranchSections.jsx:521
 msgid "Change"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/tasks/TaskList.jsx:29
+msgid "You're all caught up. New tasks appear here when something needs you."
+msgstr ""
+
+#: src/admin/pages/dashboard/components/tasks/TaskList.jsx:59
+msgid "Show Fewer"
+msgstr ""
+
+#: src/admin/pages/dashboard/components/tasks/TaskList.jsx:62
+msgid "Show All %d Tasks"
 msgstr ""
 
 #: src/admin/pages/dashboard/components/tasks/TaskMenu.jsx:34
@@ -2523,19 +2551,19 @@ msgstr ""
 msgid "Medium priority:"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:42
+#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:41
 msgid "Task dismissed."
 msgstr ""
 
-#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:58
-msgid "To-do"
+#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:56
+msgid "To-Do"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:61
+#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:65
 msgid "We couldn't load your tasks"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:62
+#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:66
 msgid "Try again in a moment."
 msgstr ""
 
@@ -2543,81 +2571,73 @@ msgstr ""
 msgid "Tasks"
 msgstr ""
 
-#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:98
-msgid "Show fewer"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:101
-msgid "Show all %d tasks"
-msgstr ""
-
-#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:114
-msgid "You're all caught up. New tasks appear here when something needs you."
-msgstr ""
-
-#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:45
+#: src/admin/pages/dashboard/components/tasks/TasksCard.jsx:44
 msgid "Task snoozed for %d day."
 msgid_plural "Task snoozed for %d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/pages/dashboard/lib/activity.js:13
+#: src/admin/pages/dashboard/lib/activity.js:11
 msgid "Profile views"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:14
+#: src/admin/pages/dashboard/lib/activity.js:12
 msgid "Views"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:21 src/admin/pages/dashboard/lib/activity.js:22
+#: src/admin/pages/dashboard/lib/activity.js:17 src/admin/pages/dashboard/lib/activity.js:18
 msgid "Calls"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:29
+#: src/admin/pages/dashboard/lib/activity.js:23
 msgid "Direction requests"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:30
+#: src/admin/pages/dashboard/lib/activity.js:24
 msgid "Directions"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:37 src/admin/pages/dashboard/lib/activity.js:38
+#: src/admin/pages/dashboard/lib/activity.js:29 src/admin/pages/dashboard/lib/activity.js:30
 msgid "Website clicks"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:54
+#: src/admin/pages/dashboard/lib/activity.js:46
 msgid "Custom"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:105
+#: src/admin/pages/dashboard/lib/activity.js:99
 msgid "No earlier period to compare"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:114
+#: src/admin/pages/dashboard/lib/activity.js:109
 msgid "None in the period before"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:115
+#: src/admin/pages/dashboard/lib/activity.js:110
 msgid "None in either period"
 msgstr ""
 
+#: src/admin/pages/dashboard/lib/activity.js:119
+msgid "↑ %s%%"
+msgstr ""
+
+#: src/admin/pages/dashboard/lib/activity.js:121
+msgid "↓ %s%%"
+msgstr ""
+
 #: src/admin/pages/dashboard/lib/activity.js:126
-msgid "↑ %1$s%% vs previous %2$d days"
+msgid "vs previous %d days"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:128
-msgid "↓ %1$s%% vs previous %2$d days"
-msgstr ""
-
-#: src/admin/pages/dashboard/lib/activity.js:148
+#: src/admin/pages/dashboard/lib/activity.js:145
 msgid "Week starting"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:149 src/admin/pages/profile/components/hours/SpecialDayRow.jsx:24 src/admin/pages/reviews/lib/csv.js:29
+#: src/admin/pages/dashboard/lib/activity.js:146 src/admin/pages/profile/components/hours/SpecialDayRow.jsx:24 src/admin/pages/reviews/lib/csv.js:29
 msgid "Date"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/activity.js:150
+#: src/admin/pages/dashboard/lib/activity.js:147
 msgid "Week ending"
 msgstr ""
 
@@ -2653,7 +2673,7 @@ msgstr ""
 msgid "Mention your main category or your city in the description"
 msgstr ""
 
-#: src/admin/pages/dashboard/lib/completeness.js:34 src/admin/pages/profile/components/info/AdditionalPhonesField.jsx:133
+#: src/admin/pages/dashboard/lib/completeness.js:34
 msgid "Add a phone number"
 msgstr ""
 
@@ -3010,11 +3030,11 @@ msgid "Choose a Google profile"
 msgstr ""
 
 #: src/admin/pages/google/components/ImportFromGoogle.jsx:232
-msgid "Read Google again"
+msgid "Read Google Again"
 msgstr ""
 
 #: src/admin/pages/google/components/ImportFromGoogle.jsx:233
-msgid "Read my Google profile"
+msgid "Read My Google Profile"
 msgstr ""
 
 #: src/admin/pages/google/components/ImportFromGoogle.jsx:237
@@ -3058,7 +3078,7 @@ msgid "Google has nothing here"
 msgstr ""
 
 #: src/admin/pages/google/components/ImportFromGoogle.jsx:350
-msgid "Choose what to import"
+msgid "Choose What to Import"
 msgstr ""
 
 #: src/admin/pages/google/components/ImportFromGoogle.jsx:363
@@ -3072,8 +3092,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/admin/pages/google/components/ImportFromGoogle.jsx:353
-msgid "Import %d field"
-msgid_plural "Import %d fields"
+msgid "Import %d Field"
+msgid_plural "Import %d Fields"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -3230,11 +3250,11 @@ msgid "Stored on your site and never shown again once saved."
 msgstr ""
 
 #: src/admin/pages/google/index.jsx:407 src/admin/pages/google/index.jsx:524
-msgid "Save client"
+msgid "Save Client"
 msgstr ""
 
 #: src/admin/pages/google/index.jsx:421 src/admin/pages/google/index.jsx:538
-msgid "Open Google Cloud credentials"
+msgid "Open Google Cloud Credentials"
 msgstr ""
 
 #: src/admin/pages/google/index.jsx:430
@@ -3286,7 +3306,7 @@ msgid "FoundHint will stop reading your Google Business Profile. Nothing on your
 msgstr ""
 
 #: src/admin/pages/google/index.jsx:627
-msgid "Keep connected"
+msgid "Keep Connected"
 msgstr ""
 
 #: src/admin/pages/google/index.jsx:643
@@ -3317,7 +3337,7 @@ msgstr ""
 msgid "Save the replies you write often and use them on any review."
 msgstr ""
 
-#: src/admin/pages/licence/components/BuyPremium.jsx:33 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:28 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:41 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:105 src/admin/pages/reviews/components/autoreply/AutoReplyDialog.jsx:89 src/admin/pages/reviews/components/autoreply/AutoReplyDialog.jsx:106
+#: src/admin/pages/licence/components/BuyPremium.jsx:33 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:29 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:42 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:103 src/admin/pages/reviews/components/autoreply/AutoReplyDialog.jsx:89 src/admin/pages/reviews/components/autoreply/AutoReplyDialog.jsx:106
 msgid "Auto-reply"
 msgstr ""
 
@@ -3350,7 +3370,7 @@ msgid "Already bought it? Install and activate FoundHint Premium, then enter you
 msgstr ""
 
 #: src/admin/pages/licence/index.jsx:26
-msgid "Open the licence page"
+msgid "Open the Licence Page"
 msgstr ""
 
 #: src/admin/pages/not-found/index.jsx:7
@@ -3416,7 +3436,7 @@ msgid "The chosen photo"
 msgstr ""
 
 #: src/admin/pages/posts/components/PhotoField.jsx:65
-msgid "Remove photo"
+msgid "Remove Photo"
 msgstr ""
 
 #: src/admin/pages/posts/components/PostFailedNote.jsx:24 src/admin/pages/posts/components/ScheduledActions.jsx:42 src/admin/pages/posts/lib/composer.js:112
@@ -3544,11 +3564,11 @@ msgid "Try a wider date range, or clear the filters to see everything."
 msgstr ""
 
 #: src/admin/pages/posts/components/PostList.jsx:52
-msgid "Write your first post, or press Sync posts at the top to read the ones already on Google."
+msgid "Write your first post, or press Sync Posts at the top to read the ones already on Google."
 msgstr ""
 
 #: src/admin/pages/posts/components/PostList.jsx:59
-msgid "Clear filters"
+msgid "Clear Filters"
 msgstr ""
 
 #: src/admin/pages/posts/components/PostPreview.jsx:19
@@ -3648,23 +3668,23 @@ msgid "It was never on Google, so this only deletes it here."
 msgstr ""
 
 #: src/admin/pages/posts/components/PostRowActions.jsx:124
-msgid "Keep post"
+msgid "Keep Post"
 msgstr ""
 
 #: src/admin/pages/posts/components/PostRowActions.jsx:127
-msgid "Delete post"
+msgid "Delete Post"
 msgstr ""
 
 #: src/admin/pages/posts/components/PostsHeader.jsx:39
 msgid "The posts on this location's Google listing, and new ones to publish. Only syncing, publishing, editing a live post and deleting one contact Google."
 msgstr ""
 
-#: src/admin/pages/posts/components/PostsHeader.jsx:49 src/admin/pages/profile/components/info/DescriptionField.jsx:76
+#: src/admin/pages/posts/components/PostsHeader.jsx:49 src/admin/pages/profile/components/info/DescriptionField.jsx:73
 msgid "History"
 msgstr ""
 
 #: src/admin/pages/posts/components/PostsHeader.jsx:54
-msgid "Sync posts"
+msgid "Sync Posts"
 msgstr ""
 
 #: src/admin/pages/posts/components/PostsHeader.jsx:55 src/admin/pages/reviews/components/ReviewsHeader.jsx:26
@@ -3675,8 +3695,8 @@ msgstr ""
 msgid "Reads the latest posts from Google. Nothing on Google is changed."
 msgstr ""
 
-#: src/admin/pages/posts/components/PostsHeader.jsx:63 src/admin/pages/posts/components/composer/ComposerHeader.jsx:18
-msgid "New post"
+#: src/admin/pages/posts/components/PostsHeader.jsx:63
+msgid "New Post"
 msgstr ""
 
 #: src/admin/pages/posts/components/PostsNotice.jsx:20 src/admin/pages/reviews/index.jsx:55
@@ -3741,6 +3761,10 @@ msgstr ""
 
 #: src/admin/pages/posts/components/composer/ComposerFooter.jsx:22 src/admin/pages/posts/components/photo/GooglePhotoPicker.jsx:30 src/admin/pages/profile/components/PublishDialog.jsx:124 src/admin/pages/profile/components/ServiceDialog.jsx:200 src/admin/pages/reviews/components/ReplyDialog.jsx:100 src/admin/pages/reviews/components/autoreply/AutoReplyDialog.jsx:71
 msgid "Cancel"
+msgstr ""
+
+#: src/admin/pages/posts/components/composer/ComposerHeader.jsx:18
+msgid "New post"
 msgstr ""
 
 #: src/admin/pages/posts/components/composer/ComposerHeader.jsx:20
@@ -3819,7 +3843,7 @@ msgstr ""
 msgid "Want it to go out at a date and time you choose? FoundHint Premium, a separate plugin, schedules posts."
 msgstr ""
 
-#: src/admin/pages/posts/components/composer/ScheduleNote.jsx:26 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:116 src/admin/pages/reviews/components/templates/TemplatesUpsell.jsx:27 src/admin/pages/schema/components/SchemaIntro.jsx:54
+#: src/admin/pages/posts/components/composer/ScheduleNote.jsx:26 src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:114 src/admin/pages/reviews/components/templates/TemplatesUpsell.jsx:27 src/admin/pages/schema/components/SchemaIntro.jsx:54
 msgid "Unlock with Premium"
 msgstr ""
 
@@ -3936,7 +3960,7 @@ msgid "Adding…"
 msgstr ""
 
 #: src/admin/pages/posts/components/photo/PhotoChooser.jsx:69
-msgid "Choose photo"
+msgid "Choose Photo"
 msgstr ""
 
 #: src/admin/pages/posts/components/photo/PhotoChooser.jsx:74
@@ -3990,11 +4014,11 @@ msgid "Update on Google"
 msgstr ""
 
 #: src/admin/pages/posts/lib/composer.js:70
-msgid "Save draft"
+msgid "Save Draft"
 msgstr ""
 
 #: src/admin/pages/posts/lib/composer.js:71
-msgid "Schedule post"
+msgid "Schedule Post"
 msgstr ""
 
 #: src/admin/pages/posts/lib/composer.js:72
@@ -4240,7 +4264,7 @@ msgid "Holidays and one-off days, so customers do not turn up to a closed door."
 msgstr ""
 
 #: src/admin/pages/profile/components/HoursSection.jsx:116
-msgid "Add special hours"
+msgid "Add Special Hours"
 msgstr ""
 
 #: src/admin/pages/profile/components/InfoSection.jsx:42
@@ -4296,11 +4320,11 @@ msgid "Working…"
 msgstr ""
 
 #: src/admin/pages/profile/components/PhotosSection.jsx:96
-msgid "Add more photos"
+msgid "Add More Photos"
 msgstr ""
 
 #: src/admin/pages/profile/components/PhotosSection.jsx:97
-msgid "Choose photos"
+msgid "Choose Photos"
 msgstr ""
 
 #: src/admin/pages/profile/components/PhotosSection.jsx:132
@@ -4356,7 +4380,7 @@ msgid "Sent to Google. It can take a few minutes to show on your listing."
 msgstr ""
 
 #: src/admin/pages/profile/components/PublishDialog.jsx:132
-msgid "Check again"
+msgid "Check Again"
 msgstr ""
 
 #: src/admin/pages/profile/components/Section.jsx:19
@@ -4371,7 +4395,7 @@ msgstr ""
 msgid "Not saved. Check the highlighted fields."
 msgstr ""
 
-#: src/admin/pages/profile/components/Section.jsx:98 src/admin/pages/schema/components/page/UnsavedDialog.jsx:36
+#: src/admin/pages/profile/components/Section.jsx:95 src/admin/pages/schema/components/page/UnsavedDialog.jsx:36
 msgid "Discard"
 msgstr ""
 
@@ -4388,7 +4412,7 @@ msgid "This service is shown on your Google profile."
 msgstr ""
 
 #: src/admin/pages/profile/components/ServiceDialog.jsx:210
-msgid "Save service"
+msgid "Save Service"
 msgstr ""
 
 #: src/admin/pages/profile/components/ServicesSection.jsx:93
@@ -4396,7 +4420,7 @@ msgid "Services shown on your Google profile."
 msgstr ""
 
 #: src/admin/pages/profile/components/ServicesSection.jsx:101
-msgid "+ Add service"
+msgid "+ Add Service"
 msgstr ""
 
 #: src/admin/pages/profile/components/ServicesSection.jsx:132
@@ -4508,19 +4532,19 @@ msgid "Refresh from Google"
 msgstr ""
 
 #: src/admin/pages/profile/components/header/TitleBar.jsx:112
-msgid "No Google listing chosen"
+msgid "No Google Listing Chosen"
 msgstr ""
 
 #: src/admin/pages/profile/components/header/TitleBar.jsx:133
-msgid "Choose a listing"
+msgid "Choose a Listing"
 msgstr ""
 
-#: src/admin/pages/profile/components/hours/DayTimes.jsx:36 src/admin/pages/schema/components/field/HoursGrid.jsx:34 src/admin/pages/setup/components/OpeningHoursEditor.jsx:147 src/admin/pages/setup/components/OpeningHoursEditor.jsx:212
-msgid "Open 24 hours"
+#: src/admin/pages/profile/components/hours/DayTimes.jsx:36
+msgid "Open 24 Hours"
 msgstr ""
 
 #: src/admin/pages/profile/components/hours/DayTimes.jsx:44
-msgid "Set custom hours"
+msgid "Set Custom Hours"
 msgstr ""
 
 #: src/admin/pages/profile/components/hours/DayTimes.jsx:67
@@ -4540,7 +4564,7 @@ msgid "Remove these hours from %s"
 msgstr ""
 
 #: src/admin/pages/profile/components/hours/DayTimes.jsx:124
-msgid "+ Add a break"
+msgid "+ Add a Break"
 msgstr ""
 
 #: src/admin/pages/profile/components/hours/SpecialDayRow.jsx:16
@@ -4568,15 +4592,15 @@ msgid "Not set yet"
 msgstr ""
 
 #: src/admin/pages/profile/components/hours/WeekDayRow.jsx:50
-msgid "Mark as closed"
+msgid "Mark as Closed"
 msgstr ""
 
 #: src/admin/pages/profile/components/hours/WeekDayRow.jsx:59
-msgid "Copied to all"
+msgid "Copied to All"
 msgstr ""
 
 #: src/admin/pages/profile/components/hours/WeekDayRow.jsx:60
-msgid "Copy to all"
+msgid "Copy to All"
 msgstr ""
 
 #: src/admin/pages/profile/components/hours/WeekDayRow.jsx:84 src/admin/pages/schema/components/business/ExtraField.jsx:35 src/admin/pages/schema/components/business/ExtraField.jsx:47 src/admin/pages/schema/components/field/FieldControl.jsx:81 src/admin/pages/schema/components/field/HoursGrid.jsx:30 src/admin/pages/setup/components/OpeningHoursEditor.jsx:142
@@ -4591,6 +4615,10 @@ msgstr ""
 msgid "Remove additional phone number %d"
 msgstr ""
 
+#: src/admin/pages/profile/components/info/AdditionalPhonesField.jsx:133
+msgid "Add a Phone Number"
+msgstr ""
+
 #: src/admin/pages/profile/components/info/DescriptionField.jsx:54 src/admin/pages/profile/components/info/DescriptionField.jsx:57
 msgid "Business description"
 msgstr ""
@@ -4599,19 +4627,19 @@ msgstr ""
 msgid "Say what you do and where, in plain words. Please do not add web links, because Google rejects descriptions that have them."
 msgstr ""
 
-#: src/admin/pages/profile/components/info/DescriptionField.jsx:89
+#: src/admin/pages/profile/components/info/DescriptionField.jsx:86
 msgid "%1$d / %2$d characters"
 msgstr ""
 
-#: src/admin/pages/profile/components/info/DescriptionField.jsx:127
+#: src/admin/pages/profile/components/info/DescriptionField.jsx:124
 msgid "Your description has a web link in it. Google does not allow links here and will reject the update, so please remove it."
 msgstr ""
 
-#: src/admin/pages/profile/components/info/DescriptionField.jsx:157
-msgid "Use this"
+#: src/admin/pages/profile/components/info/DescriptionField.jsx:154
+msgid "Use This"
 msgstr ""
 
-#: src/admin/pages/profile/components/info/DescriptionField.jsx:97
+#: src/admin/pages/profile/components/info/DescriptionField.jsx:94
 msgid "%d word"
 msgid_plural "%d words"
 msgstr[0] ""
@@ -4678,7 +4706,7 @@ msgid "Photo on your Google listing"
 msgstr ""
 
 #: src/admin/pages/profile/components/photos/Gallery.jsx:54
-msgid "Show more"
+msgid "Show More"
 msgstr ""
 
 #: src/admin/pages/profile/components/photos/Gallery.jsx:24 src/admin/pages/profile/tabs.jsx:230
@@ -4696,7 +4724,7 @@ msgid "Not on Google yet. Connect Google to send them."
 msgstr ""
 
 #: src/admin/pages/profile/components/photos/PendingPhotos.jsx:71
-msgid "Remove all"
+msgid "Remove All"
 msgstr ""
 
 #: src/admin/pages/profile/components/photos/PendingPhotos.jsx:81 src/admin/pages/profile/components/photos/lib.js:31
@@ -4742,15 +4770,15 @@ msgid "Choose another %s"
 msgstr ""
 
 #: src/admin/pages/profile/components/photos/PhotoSlot.jsx:128
-msgid "Upload another"
+msgid "Upload Another"
 msgstr ""
 
 #: src/admin/pages/profile/components/photos/Picker.jsx:49
-msgid "Add to gallery"
+msgid "Add to Gallery"
 msgstr ""
 
 #: src/admin/pages/profile/components/photos/Picker.jsx:50
-msgid "Use this photo"
+msgid "Use This Photo"
 msgstr ""
 
 #: src/admin/pages/profile/components/photos/lib.js:27
@@ -4934,11 +4962,11 @@ msgid "Empty and broken links are left out."
 msgstr ""
 
 #: src/admin/pages/profile/components/social/SameAsPreview.jsx:43
-msgid "Hide the markup"
+msgid "Hide the Markup"
 msgstr ""
 
 #: src/admin/pages/profile/components/social/SameAsPreview.jsx:44
-msgid "Show the markup"
+msgid "Show the Markup"
 msgstr ""
 
 #: src/admin/pages/profile/components/social/SameAsPreview.jsx:55
@@ -5110,7 +5138,7 @@ msgid "Reply to this review"
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReplyDialog.jsx:82
-msgid "Write a reply. It is posted on your Google profile when you press Publish reply."
+msgid "Write a reply. It is posted on your Google profile when you press Publish Reply."
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReplyDialog.jsx:88
@@ -5122,11 +5150,11 @@ msgid "Publishing…"
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReplyDialog.jsx:111
-msgid "Update reply"
+msgid "Update Reply"
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReplyDialog.jsx:112
-msgid "Publish reply"
+msgid "Publish Reply"
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReviewCard.jsx:80
@@ -5170,11 +5198,11 @@ msgid "It is removed from Google, so nobody will see it under this review any mo
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReviewCard.jsx:218
-msgid "Keep reply"
+msgid "Keep Reply"
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReviewCard.jsx:221
-msgid "Delete reply"
+msgid "Delete Reply"
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReviewCard.jsx:237
@@ -5217,6 +5245,10 @@ msgstr ""
 msgid "Reply status"
 msgstr ""
 
+#: src/admin/pages/reviews/components/ReviewFilters.jsx:72 src/admin/pages/reviews/components/ReviewToolbar.jsx:46 src/admin/pages/reviews/components/ReviewToolbar.jsx:50
+msgid "All reviews"
+msgstr ""
+
 #: src/admin/pages/reviews/components/ReviewFilters.jsx:83 src/admin/pages/reviews/lib/csv.js:31
 msgid "Review status"
 msgstr ""
@@ -5246,7 +5278,7 @@ msgid "Try a different rating, status or search."
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReviewList.jsx:51
-msgid "Press Sync reviews at the top to read the reviews on your Google profile."
+msgid "Press Sync Reviews at the top to read the reviews on your Google profile."
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReviewPhotos.jsx:33
@@ -5286,7 +5318,7 @@ msgid "What customers say about this location on Google. Read, filter and reply 
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReviewsHeader.jsx:25
-msgid "Sync reviews"
+msgid "Sync Reviews"
 msgstr ""
 
 #: src/admin/pages/reviews/components/ReviewsHeader.jsx:27
@@ -5355,35 +5387,35 @@ msgstr ""
 msgid "Sent by auto-reply"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:53 src/admin/pages/schema/components/services/list/ServiceRow.jsx:153
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:54 src/admin/pages/schema/components/services/list/ServiceRow.jsx:153
 msgid "Active"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:54 src/admin/pages/schema/lib/locations.js:14
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:55 src/admin/pages/schema/lib/locations.js:14
 msgid "Paused"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:66
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:67
 msgid "FoundHint is replying to new reviews using your choices for each star rating."
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:70
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:71
 msgid "Choose a template for each star rating, then switch it on."
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:82
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:83
 msgid "Auto-replies sent"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:95
-msgid "Set up"
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:93
+msgid "Set Up"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:99
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:97
 msgid "ON"
 msgstr ""
 
-#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:100
+#: src/admin/pages/reviews/components/autoreply/AutoReplyBand.jsx:98
 msgid "OFF"
 msgstr ""
 
@@ -5448,7 +5480,7 @@ msgid "Choose a template"
 msgstr ""
 
 #: src/admin/pages/reviews/components/autoreply/RuleCell.jsx:114
-msgid "Add one"
+msgid "Add One"
 msgstr ""
 
 #: src/admin/pages/reviews/components/autoreply/RulesGrid.jsx:32
@@ -5514,15 +5546,15 @@ msgid "Write a short, personal reply. Use their first name and mention something
 msgstr ""
 
 #: src/admin/pages/reviews/components/templates/CardActions.jsx:28
-msgid "Add a template"
+msgid "Add a Template"
 msgstr ""
 
 #: src/admin/pages/reviews/components/templates/DialogFooter.jsx:37
-msgid "Yes, delete it"
+msgid "Yes, Delete It"
 msgstr ""
 
 #: src/admin/pages/reviews/components/templates/DialogFooter.jsx:38
-msgid "Delete template"
+msgid "Delete Template"
 msgstr ""
 
 #: src/admin/pages/reviews/components/templates/DialogFooter.jsx:51
@@ -5530,7 +5562,7 @@ msgid "Saving templates is part of FoundHint Premium."
 msgstr ""
 
 #: src/admin/pages/reviews/components/templates/DialogFooter.jsx:60
-msgid "Save template"
+msgid "Save Template"
 msgstr ""
 
 #: src/admin/pages/reviews/components/templates/InsertDetail.jsx:34
@@ -5958,7 +5990,7 @@ msgid "Edited here"
 msgstr ""
 
 #: src/admin/pages/schema/components/field/FieldHeader.jsx:60
-msgid "Use Google's value"
+msgid "Use Google's Value"
 msgstr ""
 
 #: src/admin/pages/schema/components/field/FieldNotes.jsx:28
@@ -6009,12 +6041,16 @@ msgstr ""
 msgid "No opening hours yet."
 msgstr ""
 
+#: src/admin/pages/schema/components/field/HoursGrid.jsx:34 src/admin/pages/setup/components/OpeningHoursEditor.jsx:147 src/admin/pages/setup/components/OpeningHoursEditor.jsx:212
+msgid "Open 24 hours"
+msgstr ""
+
 #: src/admin/pages/schema/components/field/ImagePicker.jsx:36
 msgid "Choose photos of your business"
 msgstr ""
 
 #: src/admin/pages/schema/components/field/ImagePicker.jsx:37
-msgid "Add photos"
+msgid "Add Photos"
 msgstr ""
 
 #: src/admin/pages/schema/components/field/ImagePicker.jsx:57
@@ -6066,7 +6102,7 @@ msgid "Choose your logo"
 msgstr ""
 
 #: src/admin/pages/schema/components/field/LogoPicker.jsx:15
-msgid "Use as logo"
+msgid "Use as Logo"
 msgstr ""
 
 #: src/admin/pages/schema/components/field/LogoPicker.jsx:34
@@ -6078,7 +6114,7 @@ msgid "No logo yet."
 msgstr ""
 
 #: src/admin/pages/schema/components/field/LogoPicker.jsx:60
-msgid "Replace logo"
+msgid "Replace Logo"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/BranchButtons.jsx:20
@@ -6130,7 +6166,7 @@ msgid "Page removed from this branch."
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/BranchSections.jsx:175 src/admin/pages/schema/components/locations/SeparatePanel.jsx:81
-msgid "All locations"
+msgid "All Locations"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/BranchSections.jsx:196
@@ -6190,7 +6226,7 @@ msgid "Creating…"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/BranchSections.jsx:371
-msgid "Create and publish page"
+msgid "Create and Publish Page"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/BranchSections.jsx:378
@@ -6326,7 +6362,7 @@ msgid "%s is a branch now. Give it a page to publish."
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:178
-msgid "Run location setup"
+msgid "Run Location Setup"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:188 src/admin/pages/schema/components/locations/LocationList.jsx:364 src/admin/pages/schema/components/page/SchemaHeader.jsx:109
@@ -6346,11 +6382,11 @@ msgid "Hidden. They'll show again when another profile is found."
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:248
-msgid "Not now"
+msgid "Not Now"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:276
-msgid "Generate branch schema"
+msgid "Generate Branch Schema"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:290
@@ -6362,15 +6398,15 @@ msgid "%s is described in 02 LocalBusiness schema. When you add another location
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:317
-msgid "Hide steps"
+msgid "Hide Steps"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:318
-msgid "Add another location"
+msgid "Add Another Location"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:321
-msgid "Open 02 LocalBusiness schema"
+msgid "Open 02 LocalBusiness Schema"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:328
@@ -6426,15 +6462,15 @@ msgid "No page"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:522
-msgid "Change page"
+msgid "Change Page"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:523
-msgid "Assign page"
+msgid "Assign Page"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:533
-msgid "Open tab 02"
+msgid "Open Tab 02"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationList.jsx:550
@@ -6560,7 +6596,7 @@ msgid "Every Google profile becomes a branch or a separate business, linked to t
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationSetup.jsx:328
-msgid "Choose a Google profile instead"
+msgid "Choose a Google Profile Instead"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationSetup.jsx:353
@@ -6620,7 +6656,7 @@ msgid "Back"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationSetup.jsx:532
-msgid "Generate schema"
+msgid "Generate Schema"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/LocationSetup.jsx:93
@@ -6730,11 +6766,11 @@ msgid "Publish it on its own website"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/SeparatePanel.jsx:183 src/admin/pages/schema/components/shared/JsonPreview.jsx:205
-msgid "Copy schema"
+msgid "Copy Schema"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/SeparatePanel.jsx:197
-msgid "Treat as a branch anyway"
+msgid "Treat as a Branch Anyway"
 msgstr ""
 
 #: src/admin/pages/schema/components/locations/SeparatePanel.jsx:212
@@ -6758,7 +6794,7 @@ msgid "Turn it on to describe your brand: its name, logo, contact details and pr
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:23
-msgid "Turn on organization schema"
+msgid "Turn On Organization Schema"
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:26
@@ -6770,7 +6806,7 @@ msgid "Turn it on to choose your main business and publish its address, opening 
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:32 src/admin/pages/schema/components/page/OffPanel.jsx:76
-msgid "Turn on localbusiness schema"
+msgid "Turn On LocalBusiness Schema"
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:35
@@ -6782,7 +6818,7 @@ msgid "Turn it on to publish each branch: its own address, phone, hours and page
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:41
-msgid "Turn on location schema"
+msgid "Turn On Location Schema"
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:44
@@ -6794,7 +6830,7 @@ msgid "Turn it on to publish what you offer, who provides it, where, and at what
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:50
-msgid "Turn on service schema"
+msgid "Turn On Service Schema"
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:53
@@ -6806,7 +6842,7 @@ msgid "Turn it on to publish your website's name and how its pages fit together.
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:59
-msgid "Turn on website structure"
+msgid "Turn On Website Structure"
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:70
@@ -6830,7 +6866,7 @@ msgid "Open 01 Organization"
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:165
-msgid "Change in location setup"
+msgid "Change in Location Setup"
 msgstr ""
 
 #: src/admin/pages/schema/components/page/OffPanel.jsx:185
@@ -6985,8 +7021,8 @@ msgstr ""
 msgid "Editing"
 msgstr ""
 
-#: src/admin/pages/schema/components/services/editor/EditorBar.jsx:36 src/admin/pages/schema/components/services/editor/RemoveDialog.jsx:50
-msgid "Remove service"
+#: src/admin/pages/schema/components/services/editor/EditorBar.jsx:33 src/admin/pages/schema/components/services/editor/RemoveDialog.jsx:50
+msgid "Remove Service"
 msgstr ""
 
 #: src/admin/pages/schema/components/services/editor/OptionalDetails.jsx:42
@@ -7130,7 +7166,7 @@ msgid "The service is removed from FoundHint, including your profile's service l
 msgstr ""
 
 #: src/admin/pages/schema/components/services/editor/RemoveDialog.jsx:39
-msgid "Keep it"
+msgid "Keep It"
 msgstr ""
 
 #: src/admin/pages/schema/components/services/editor/ServiceEditor.jsx:116
@@ -7202,7 +7238,7 @@ msgid "%1$d of %2$d on your plan"
 msgstr ""
 
 #: src/admin/pages/schema/components/services/list/ListHeader.jsx:71
-msgid "Add a service"
+msgid "Add a Service"
 msgstr ""
 
 #: src/admin/pages/schema/components/services/list/ServiceList.jsx:66
@@ -7344,7 +7380,7 @@ msgid "Checking…"
 msgstr ""
 
 #: src/admin/pages/schema/components/settings/OutputSettings.jsx:279
-msgid "Check my site"
+msgid "Check My Site"
 msgstr ""
 
 #: src/admin/pages/schema/components/settings/OutputSettings.jsx:286
@@ -7412,7 +7448,7 @@ msgid "In WordPress, open Yoast SEO → Settings → Site representation and swi
 msgstr ""
 
 #: src/admin/pages/schema/components/settings/OutputSettings.jsx:461
-msgid "I've switched it off, check again"
+msgid "I've Switched It Off, Check Again"
 msgstr ""
 
 #: src/admin/pages/schema/components/settings/OutputSettings.jsx:381
@@ -7530,7 +7566,7 @@ msgid "Saved. Your site keeps its current markup until FoundHint Premium's full 
 msgstr ""
 
 #: src/admin/pages/schema/components/shared/SaveBar.jsx:53
-msgid "Save and publish"
+msgid "Save and Publish"
 msgstr ""
 
 #: src/admin/pages/schema/components/website/WebsiteTab.jsx:19
@@ -8152,15 +8188,15 @@ msgid "%d entries stored."
 msgstr ""
 
 #: src/admin/pages/settings/index.jsx:201
-msgid "Remove expired entries"
+msgid "Remove Expired Entries"
 msgstr ""
 
 #: src/admin/pages/settings/index.jsx:210
-msgid "Clear the log"
+msgid "Clear the Log"
 msgstr ""
 
 #: src/admin/pages/settings/index.jsx:219
-msgid "Save settings"
+msgid "Save Settings"
 msgstr ""
 
 #: src/admin/pages/settings/index.jsx:232
@@ -8220,7 +8256,7 @@ msgid "You can finish the remaining %d from the dashboard whenever you like; not
 msgstr ""
 
 #: src/admin/pages/setup/components/DoneStep.jsx:75
-msgid "Go to the dashboard"
+msgid "Go to the Dashboard"
 msgstr ""
 
 #: src/admin/pages/setup/components/HoursStep.jsx:58
@@ -8260,7 +8296,7 @@ msgid "Remove this period"
 msgstr ""
 
 #: src/admin/pages/setup/components/OpeningHoursEditor.jsx:317
-msgid "Split shift"
+msgid "Split Shift"
 msgstr ""
 
 #: src/admin/pages/setup/components/ServicesStep.jsx:65
@@ -8276,11 +8312,11 @@ msgid "That is all %d services this site allows."
 msgstr ""
 
 #: src/admin/pages/setup/components/StepActions.jsx:17
-msgid "Save and continue"
+msgid "Save and Continue"
 msgstr ""
 
 #: src/admin/pages/setup/components/StepActions.jsx:32
-msgid "Skip this step"
+msgid "Skip This Step"
 msgstr ""
 
 #: src/admin/pages/setup/components/WelcomeStep.jsx:13
@@ -8324,7 +8360,7 @@ msgid "Step %1$d of %2$d"
 msgstr ""
 
 #: src/admin/pages/setup/components/WizardShell.jsx:63 src/admin/pages/setup/google.jsx:229
-msgid "I'll do this later"
+msgid "I'll Do This Later"
 msgstr ""
 
 #: src/admin/pages/setup/google.jsx:33
@@ -8400,7 +8436,7 @@ msgid "Google returned no Business Profiles for this account. Check you signed i
 msgstr ""
 
 #: src/admin/pages/setup/google.jsx:330
-msgid "Enter my details myself"
+msgid "Enter My Details Myself"
 msgstr ""
 
 #: src/admin/pages/setup/google.jsx:344
@@ -8416,7 +8452,7 @@ msgid "%1$d of %2$d steps done"
 msgstr ""
 
 #: src/admin/pages/setup/google.jsx:464
-msgid "Review imported details"
+msgid "Review Imported Details"
 msgstr ""
 
 #: src/admin/pages/setup/index.jsx:30
