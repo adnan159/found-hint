@@ -451,8 +451,8 @@ export default function BusinessPage() {
 
           <div className="fhint:flex fhint:items-center fhint:gap-3">
             <Button type="submit" disabled={isSaving}>
-              {isSaving ? <Spinner data-icon="inline-start" /> : null}
-              {__("Save changes", "foundhint-local-seo")}
+              {isSaving ? <Spinner className="fhint:size-3.5" /> : null}
+              {__("Save Changes", "foundhint-local-seo")}
             </Button>
             {dirty ? (
               <span className="fhint:text-sm fhint:text-muted-foreground">

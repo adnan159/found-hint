@@ -1,15 +1,20 @@
 import { __, _n, sprintf } from "@wordpress/i18n";
-import DashboardCard from "../DashboardCard";
+import { ClipboardCheckIcon, PencilIcon } from "lucide-react";
+import { Link } from "react-router";
+import Panel from "@/components/Panel";
+import { Skeleton } from "@/components/ui/skeleton";
+import CardError from "../CardError";
 import { completenessBand } from "../../lib/completeness";
 import Checklist from "./Checklist";
 import CompletenessRing from "./CompletenessRing";
 import MissingList from "./MissingList";
+import PillButton from "../PillButton";
 
 /**
  * How much of this location's profile is filled in
  * (`App\Dashboard\Completeness`): a ring, what is missing with **Fix**, and
  * the full checklist. Works without Google; "Recent posts" is only counted
- * when a Google listing is linked.
+ * when a Google listing is linked. Drawn by `Panel`, as Customer Activity.
  *
  * @param {Object}   props
  * @param {Object}   props.completeness `{ total, passed, percent, items }`.
@@ -29,52 +34,61 @@ export function CompletenessCard({
   const band = completenessBand(percent);
 
   return (
-    <DashboardCard
-      title={__("Profile completeness", "foundhint-local-seo")}
-      link={{
-        to: "/business",
-        label: __("Edit profile", "foundhint-local-seo"),
-      }}
-      isLoading={isLoading}
-      isError={isError}
-      errorTitle={__(
-        "We couldn't load your profile checklist",
-        "foundhint-local-seo",
-      )}
-      errorText={__(
-        "Nothing was changed. Try again in a moment.",
-        "foundhint-local-seo",
-      )}
-      onRetry={onRetry}
-      skeletonClassName="fhint:h-72"
+    <Panel
+      icon={ClipboardCheckIcon}
+      title={__("Profile Completeness", "foundhint-local-seo")}
+      actions={
+        <PillButton render={<Link to="/business" />}>
+          <PencilIcon data-icon="inline-start" aria-hidden="true" />
+          {__("Edit Profile", "foundhint-local-seo")}
+        </PillButton>
+      }
     >
-      <div className="fhint:flex fhint:items-center fhint:gap-4">
-        <CompletenessRing percent={percent} tone={band.tone} />
-        <div className="fhint:grid fhint:gap-0.5">
-          <strong className="fhint:text-[15px]">{band.label}</strong>
-          <span className="fhint:text-[13px] fhint:text-muted-strong">
-            {missing.length
-              ? sprintf(
-                  /* translators: %d: number of profile fields still empty. */
-                  _n(
-                    "%d item missing. Fill it in to help more customers find you.",
-                    "%d items missing. Fill them in to help more customers find you.",
-                    missing.length,
-                    "foundhint-local-seo",
-                  ),
-                  missing.length,
-                )
-              : __(
-                  "Everything on the checklist is filled in.",
-                  "foundhint-local-seo",
-                )}
-          </span>
-        </div>
-      </div>
+      {isLoading ? (
+        <Skeleton className="fhint:h-72 fhint:w-full" />
+      ) : isError ? (
+        <CardError
+          title={__(
+            "We couldn't load your profile checklist",
+            "foundhint-local-seo",
+          )}
+          text={__(
+            "Nothing was changed. Try again in a moment.",
+            "foundhint-local-seo",
+          )}
+          onRetry={onRetry}
+        />
+      ) : (
+        <>
+          <div className="fhint:flex fhint:items-center fhint:gap-4">
+            <CompletenessRing percent={percent} tone={band.tone} />
+            <div className="fhint:grid fhint:gap-0.5">
+              <strong className="fhint:text-[15px]">{band.label}</strong>
+              <span className="fhint:text-[13px] fhint:text-muted-strong">
+                {missing.length
+                  ? sprintf(
+                      /* translators: %d: number of profile fields still empty. */
+                      _n(
+                        "%d item missing. Fill it in to help more customers find you.",
+                        "%d items missing. Fill them in to help more customers find you.",
+                        missing.length,
+                        "foundhint-local-seo",
+                      ),
+                      missing.length,
+                    )
+                  : __(
+                      "Everything on the checklist is filled in.",
+                      "foundhint-local-seo",
+                    )}
+              </span>
+            </div>
+          </div>
 
-      <MissingList items={missing} />
-      <Checklist items={items} />
-    </DashboardCard>
+          <MissingList items={missing} />
+          <Checklist items={items} />
+        </>
+      )}
+    </Panel>
   );
 }
 

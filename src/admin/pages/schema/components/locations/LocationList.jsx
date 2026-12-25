@@ -45,15 +45,15 @@ const TEXT_LINK = cn(
   focus,
 );
 const BOX_BUTTON = cn(
-  "fhint:cursor-pointer fhint:border fhint:border-[#d7d3d3] fhint:bg-white fhint:px-[11px] fhint:py-1.5 fhint:text-[12.5px] fhint:font-bold fhint:whitespace-nowrap fhint:text-[#201e1d] fhint:hover:bg-[#f8f4f4]",
+  "fhint:inline-flex fhint:items-center fhint:justify-center fhint:cursor-pointer fhint:border fhint:border-[#d7d3d3] fhint:bg-white fhint:px-[11px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-[12.5px] fhint:font-bold fhint:whitespace-nowrap fhint:text-[#201e1d] fhint:hover:bg-[#f8f4f4]",
   focus,
 );
 const PILL_BUTTON = cn(
-  "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:rounded-full fhint:border fhint:border-[#d7d3d3] fhint:bg-white fhint:px-[15px] fhint:py-2 fhint:text-[13px] fhint:font-bold fhint:text-[#201e1d] fhint:hover:bg-[#f8f4f4] fhint:disabled:opacity-60",
+  "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:rounded-full fhint:border fhint:border-[#d7d3d3] fhint:bg-white fhint:px-[15px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-[13px] fhint:font-bold fhint:text-[#201e1d] fhint:hover:bg-[#f8f4f4] fhint:disabled:opacity-60",
   focus,
 );
 const ORANGE = cn(
-  "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:border-0 fhint:bg-[#FF6B35] fhint:px-[15px] fhint:py-[9px] fhint:text-[13px] fhint:font-bold fhint:text-white fhint:hover:bg-[#E85A25] fhint:disabled:opacity-60",
+  "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:border-0 fhint:bg-[#FF6B35] fhint:px-[15px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-[13px] fhint:font-bold fhint:text-white fhint:hover:bg-[#E85A25] fhint:disabled:opacity-60",
   focus,
 );
 
@@ -175,7 +175,7 @@ export function LocationList({ roster, syncedAt, onEdit, onOpenMain }) {
             onClick={() => setSetupOpen(true)}
             className={cn(TEXT_LINK, "fhint:px-0")}
           >
-            {__("Run location setup", "foundhint-local-seo")}
+            {__("Run Location Setup", "foundhint-local-seo")}
           </button>
         )}
         <button
@@ -245,7 +245,7 @@ export function LocationList({ roster, syncedAt, onEdit, onOpenMain }) {
               "fhint:px-1.5 fhint:py-2 fhint:text-[#625e5e]",
             )}
           >
-            {__("Not now", "foundhint-local-seo")}
+            {__("Not Now", "foundhint-local-seo")}
           </button>
           <button
             type="button"
@@ -273,7 +273,7 @@ export function LocationList({ roster, syncedAt, onEdit, onOpenMain }) {
             className={ORANGE}
           >
             <PlusIcon aria-hidden="true" className="fhint:size-4" />
-            {__("Generate branch schema", "foundhint-local-seo")}
+            {__("Generate Branch Schema", "foundhint-local-seo")}
           </button>
         </div>
       ) : null}
@@ -308,17 +308,17 @@ export function LocationList({ roster, syncedAt, onEdit, onOpenMain }) {
               aria-expanded={helpOpen}
               onClick={() => setHelpOpen((open) => !open)}
               className={cn(
-                "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:border fhint:border-[#201e1d] fhint:bg-white fhint:px-[15px] fhint:py-2 fhint:text-[13px] fhint:font-bold fhint:text-[#201e1d] fhint:hover:bg-[#f8f4f4]",
+                "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:border fhint:border-[#201e1d] fhint:bg-white fhint:px-[15px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-[13px] fhint:font-bold fhint:text-[#201e1d] fhint:hover:bg-[#f8f4f4]",
                 focus,
               )}
             >
               <PlusIcon aria-hidden="true" className="fhint:size-4" />
               {helpOpen
-                ? __("Hide steps", "foundhint-local-seo")
-                : __("Add another location", "foundhint-local-seo")}
+                ? __("Hide Steps", "foundhint-local-seo")
+                : __("Add Another Location", "foundhint-local-seo")}
             </button>
             <button type="button" onClick={onOpenMain} className={TEXT_LINK}>
-              {__("Open 02 LocalBusiness schema", "foundhint-local-seo")}
+              {__("Open 02 LocalBusiness Schema", "foundhint-local-seo")}
             </button>
           </div>
           {helpOpen ? (
@@ -341,7 +341,7 @@ export function LocationList({ roster, syncedAt, onEdit, onOpenMain }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "fhint:inline-flex fhint:items-center fhint:gap-[7px] fhint:bg-[#201e1d] fhint:px-3.5 fhint:py-2 fhint:text-[13px] fhint:font-bold fhint:text-white fhint:no-underline",
+                    "fhint:inline-flex fhint:items-center fhint:gap-[7px] fhint:bg-[#201e1d] fhint:px-3.5 fhint:min-h-8.5 fhint:py-1.25 fhint:text-[13px] fhint:font-bold fhint:text-white fhint:no-underline",
                     focus,
                   )}
                 >
@@ -519,8 +519,8 @@ export function LocationList({ roster, syncedAt, onEdit, onOpenMain }) {
                         className={BOX_BUTTON}
                       >
                         {row.page
-                          ? __("Change page", "foundhint-local-seo")
-                          : __("Assign page", "foundhint-local-seo")}
+                          ? __("Change Page", "foundhint-local-seo")
+                          : __("Assign Page", "foundhint-local-seo")}
                       </button>
                     </>
                   ) : null}
@@ -530,7 +530,7 @@ export function LocationList({ roster, syncedAt, onEdit, onOpenMain }) {
                       onClick={onOpenMain}
                       className={BOX_BUTTON}
                     >
-                      {__("Open tab 02", "foundhint-local-seo")}
+                      {__("Open Tab 02", "foundhint-local-seo")}
                     </button>
                   ) : null}
                   {isSeparate ? (

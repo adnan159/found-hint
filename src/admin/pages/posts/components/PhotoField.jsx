@@ -62,7 +62,7 @@ export function PhotoField({
             >
               <XIcon aria-hidden="true" className="fhint:size-3.5" />
               <span className="fhint:sr-only">
-                {__("Remove photo", "foundhint-local-seo")}
+                {__("Remove Photo", "foundhint-local-seo")}
               </span>
             </button>
           </div>

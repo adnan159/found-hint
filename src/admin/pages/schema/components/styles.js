@@ -123,16 +123,10 @@ export const chip = (on) =>
   );
 
 /** The bordered secondary button: Stay, Discard, Keep it. The profile's. */
-export const dialogButton = cn(
-  quietButton,
-  "fhint:px-4 fhint:py-[9px] fhint:text-sm",
-);
+export const dialogButton = cn(quietButton, "fhint:px-4 fhint:text-sm");
 
 /** The filled main action: Save, Add a service. The profile's. */
-export const primaryAction = cn(
-  primaryButton,
-  "fhint:px-4 fhint:py-[9px] fhint:text-sm",
-);
+export const primaryAction = cn(primaryButton, "fhint:px-4 fhint:text-sm");
 
 /** A text-only action beside a field: Edit, Use Google's value. */
 export const linkAction = cn(

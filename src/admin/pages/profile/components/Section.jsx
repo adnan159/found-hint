@@ -90,10 +90,7 @@ export function Section({
               type="button"
               onClick={onDiscard}
               disabled={disabled}
-              className={cn(
-                quietButton,
-                "fhint:px-4 fhint:py-[9px] fhint:text-sm",
-              )}
+              className={cn(quietButton, "fhint:px-4 fhint:text-sm")}
             >
               {__("Discard", "foundhint-local-seo")}
             </button>
@@ -102,10 +99,7 @@ export function Section({
             type="button"
             onClick={onSave}
             disabled={disabled || isSaving || !hasUnsavedChanges}
-            className={cn(
-              primaryButton,
-              "fhint:px-4 fhint:py-[9px] fhint:text-sm",
-            )}
+            className={cn(primaryButton, "fhint:px-4 fhint:text-sm")}
           >
             {saveLabel}
           </button>

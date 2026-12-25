@@ -46,9 +46,9 @@ export function Welcome({ onStart, headingRef }) {
             <Button
               type="button"
               onClick={onStart}
-              className="fhint:h-auto fhint:px-5.5 fhint:py-3.25 fhint:text-[15px] fhint:font-extrabold"
+              className="fhint:px-4 fhint:text-sm fhint:font-extrabold"
             >
-              {__("Get started", "foundhint-local-seo")}
+              {__("Get Started", "foundhint-local-seo")}
             </Button>
           </div>
         </div>

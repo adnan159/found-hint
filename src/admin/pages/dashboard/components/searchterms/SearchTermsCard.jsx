@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { __, sprintf } from "@wordpress/i18n";
+import { SearchIcon } from "lucide-react";
 import { cn } from "cn";
+import Panel from "@/components/Panel";
+import { Skeleton } from "@/components/ui/skeleton";
 import useSelectedLocation from "@/hooks/useSelectedLocation";
 import { useGetSearchTermsQuery } from "@/store/api/dashboardApi";
-import DashboardCard from "../DashboardCard";
 import ActivityNotice from "../activity/ActivityNotice";
 import { monthName } from "../../lib/searchTerms";
 import PeriodTabs from "./PeriodTabs";
@@ -13,7 +15,8 @@ import TermsTable from "./TermsTable";
  * Top search terms: the words people typed on Google before they found the
  * profile, from the Business Profile Performance API (server:
  * `SearchTermsReport`). Google publishes a month's terms early the next
- * month, and gives small counts only as "fewer than 15".
+ * month, and gives small counts only as "fewer than 15". Drawn by `Panel`,
+ * as Customer Activity.
  */
 export function SearchTermsCard() {
   const { locationId, ready } = useSelectedLocation();
@@ -23,11 +26,10 @@ export function SearchTermsCard() {
   const state = isError ? "error" : data?.state;
 
   return (
-    <DashboardCard
-      title={__("Top search terms", "foundhint-local-seo")}
+    <Panel
+      icon={SearchIcon}
+      title={__("Top Search Terms", "foundhint-local-seo")}
       actions={<PeriodTabs value={period} onChange={setPeriod} />}
-      isLoading={!ready || isLoading}
-      skeletonClassName="fhint:h-56"
     >
       <p className="fhint:m-0 fhint:text-[13px] fhint:text-muted-strong">
         {__(
@@ -36,7 +38,9 @@ export function SearchTermsCard() {
         )}
       </p>
 
-      {state === "ready" ? (
+      {!ready || isLoading ? (
+        <Skeleton className="fhint:h-56 fhint:w-full" />
+      ) : state === "ready" ? (
         <div className={cn(isFetching && "fhint:opacity-60")}>
           <TermsTable rows={data.rows ?? []} />
         </div>
@@ -77,7 +81,7 @@ export function SearchTermsCard() {
           )}
         />
       ) : null}
-    </DashboardCard>
+    </Panel>
   );
 }
 

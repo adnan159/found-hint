@@ -1,5 +1,8 @@
 import { __ } from "@wordpress/i18n";
-import DashboardCard from "./DashboardCard";
+import { ArrowRightIcon, GaugeIcon } from "lucide-react";
+import { Link } from "react-router";
+import Panel from "@/components/Panel";
+import PillButton from "./PillButton";
 
 /**
  * The SEO audit's place on the dashboard while the new audit is built
@@ -12,9 +15,15 @@ import DashboardCard from "./DashboardCard";
  */
 export function AuditComingSoon() {
   return (
-    <DashboardCard
-      title={__("SEO audit", "foundhint-local-seo")}
-      link={{ to: "/audit", label: __("Open audit", "foundhint-local-seo") }}
+    <Panel
+      icon={GaugeIcon}
+      title={__("SEO Audit", "foundhint-local-seo")}
+      actions={
+        <PillButton render={<Link to="/audit" />}>
+          {__("Open Audit", "foundhint-local-seo")}
+          <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
+        </PillButton>
+      }
     >
       <p className="fhint:m-0 fhint:text-[13.5px] fhint:leading-normal fhint:text-muted-strong">
         {__(
@@ -22,7 +31,7 @@ export function AuditComingSoon() {
           "foundhint-local-seo",
         )}
       </p>
-    </DashboardCard>
+    </Panel>
   );
 }
 

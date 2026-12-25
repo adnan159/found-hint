@@ -4,7 +4,7 @@ import { focus, linkButton, smallInput } from "../../styles";
 
 const choice = (on) =>
   cn(
-    "fhint:cursor-pointer fhint:border fhint:px-[11px] fhint:py-1.5 fhint:text-sm",
+    "fhint:inline-flex fhint:min-h-8.5 fhint:cursor-pointer fhint:items-center fhint:border fhint:px-[11px] fhint:py-1.25 fhint:text-sm",
     on
       ? "fhint:border-primary fhint:bg-notice fhint:font-extrabold fhint:text-notice-foreground"
       : "fhint:border-border fhint:bg-card fhint:font-semibold fhint:text-foreground-soft",
@@ -33,7 +33,7 @@ export function DayTimes({ day, onChange, errors, name }) {
         onClick={() => onChange({ ...day, all: true })}
         className={choice(day.all)}
       >
-        {__("Open 24 hours", "foundhint-local-seo")}
+        {__("Open 24 Hours", "foundhint-local-seo")}
       </button>
       <button
         type="button"
@@ -41,7 +41,7 @@ export function DayTimes({ day, onChange, errors, name }) {
         onClick={() => onChange({ ...day, all: false })}
         className={choice(!day.all)}
       >
-        {__("Set custom hours", "foundhint-local-seo")}
+        {__("Set Custom Hours", "foundhint-local-seo")}
       </button>
       {!day.all ? (
         <span className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-x-3 fhint:gap-y-1.5">
@@ -121,7 +121,7 @@ export function DayTimes({ day, onChange, errors, name }) {
             }
             className={linkButton}
           >
-            {__("+ Add a break", "foundhint-local-seo")}
+            {__("+ Add a Break", "foundhint-local-seo")}
           </button>
         </span>
       ) : null}

@@ -50,7 +50,7 @@ export function SaveBar({ dirty, saving, status, live, onSave }) {
         disabled={!dirty || saving}
         className={primaryAction}
       >
-        {__("Save and publish", "foundhint-local-seo")}
+        {__("Save and Publish", "foundhint-local-seo")}
       </button>
     </div>
   );

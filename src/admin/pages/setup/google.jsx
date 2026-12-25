@@ -52,7 +52,7 @@ const STATUS = {
 };
 
 const pill =
-  "fhint:inline-flex fhint:h-12 fhint:cursor-pointer fhint:items-center fhint:gap-2 fhint:rounded-full fhint:border-0 fhint:bg-primary fhint:px-6 fhint:text-[15px] fhint:font-extrabold fhint:text-primary-foreground fhint:hover:bg-primary/90 fhint:focus-visible:ring-2 fhint:focus-visible:ring-ring fhint:focus-visible:ring-offset-2 fhint:focus-visible:outline-none fhint:disabled:cursor-not-allowed fhint:disabled:bg-border fhint:disabled:text-muted-foreground";
+  "fhint:inline-flex fhint:min-h-8.5 fhint:cursor-pointer fhint:items-center fhint:gap-2 fhint:rounded-full fhint:border-0 fhint:bg-primary fhint:px-4 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground fhint:hover:bg-primary/90 fhint:focus-visible:ring-2 fhint:focus-visible:ring-ring fhint:focus-visible:ring-offset-2 fhint:focus-visible:outline-none fhint:disabled:cursor-not-allowed fhint:disabled:bg-border fhint:disabled:text-muted-foreground";
 
 /**
  * The box at the start of a row. A tick, a dash, a cross or nothing — the
@@ -226,7 +226,7 @@ export default function SetupGooglePage() {
           disabled={phase === "running"}
           className="fhint:cursor-pointer fhint:border-0 fhint:bg-transparent fhint:p-0 fhint:text-sm fhint:font-bold fhint:underline fhint:disabled:cursor-not-allowed fhint:disabled:text-muted-foreground"
         >
-          {__("I'll do this later", "foundhint-local-seo")}
+          {__("I'll Do This Later", "foundhint-local-seo")}
         </button>
       </div>
 
@@ -320,14 +320,14 @@ export default function SetupGooglePage() {
         </p>
         <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-4">
           <button type="button" onClick={() => syncProfiles()} className={pill}>
-            {__("Try again", "foundhint-local-seo")}
+            {__("Try Again", "foundhint-local-seo")}
           </button>
           <button
             type="button"
             onClick={() => leave("dismiss", "/business")}
             className="fhint:cursor-pointer fhint:border-0 fhint:bg-transparent fhint:p-0 fhint:text-sm fhint:font-bold fhint:underline"
           >
-            {__("Enter my details myself", "foundhint-local-seo")}
+            {__("Enter My Details Myself", "foundhint-local-seo")}
           </button>
         </div>
       </>,
@@ -461,7 +461,7 @@ export default function SetupGooglePage() {
           }
           className={pill}
         >
-          {__("Review imported details", "foundhint-local-seo")}
+          {__("Review Imported Details", "foundhint-local-seo")}
         </button>
       ) : (
         <button
@@ -473,7 +473,7 @@ export default function SetupGooglePage() {
           {phase === "running"
             ? __("Importing…", "foundhint-local-seo")
             : phase === "stopped"
-              ? __("Try again", "foundhint-local-seo")
+              ? __("Try Again", "foundhint-local-seo")
               : __("Import from Google", "foundhint-local-seo")}
         </button>
       )}

@@ -313,8 +313,8 @@ export function OpeningHoursEditor({ value, onChange, errors = {} }) {
                       })
                     }
                   >
-                    <PlusIcon data-icon="inline-start" />
-                    {__("Split shift", "foundhint-local-seo")}
+                    <PlusIcon className="fhint:size-3.5" />
+                    {__("Split Shift", "foundhint-local-seo")}
                   </Button>
                 </div>
               ) : null}

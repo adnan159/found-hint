@@ -108,7 +108,7 @@ export function BusinessBar({
           // The listing's rating on Google: a statement, not a control, so
           // it is drawn as a badge — no pointer, no hover. Reviews has its
           // own entry in the sidebar.
-          <span className="fhint:inline-flex fhint:h-9 fhint:items-center fhint:gap-2 fhint:rounded-full fhint:border fhint:border-warning-border fhint:bg-warning fhint:px-4 fhint:text-sm fhint:leading-none fhint:whitespace-nowrap fhint:text-warning-foreground">
+          <span className="fhint:inline-flex fhint:h-8.5 fhint:items-center fhint:gap-2 fhint:rounded-full fhint:border fhint:border-warning-border fhint:bg-warning fhint:px-4 fhint:text-sm fhint:leading-none fhint:whitespace-nowrap fhint:text-warning-foreground">
             <StarIcon
               aria-hidden="true"
               className="fhint:size-3.5 fhint:flex-none fhint:fill-current"

@@ -68,7 +68,7 @@ export function PendingPhotos({
           disabled={busy}
           className={linkButton}
         >
-          {__("Remove all", "foundhint-local-seo")}
+          {__("Remove All", "foundhint-local-seo")}
         </button>
         {mapped ? (
           <button

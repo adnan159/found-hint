@@ -276,7 +276,7 @@ export function OutputSettings() {
                 >
                   {checkState.isLoading
                     ? __("Checking…", "foundhint-local-seo")
-                    : __("Check my site", "foundhint-local-seo")}
+                    : __("Check My Site", "foundhint-local-seo")}
                 </button>
               </div>
               {result?.reachable && result.missing?.length ? (
@@ -459,7 +459,7 @@ export function OutputSettings() {
               {checkState.isLoading
                 ? __("Checking…", "foundhint-local-seo")
                 : __(
-                    "I've switched it off, check again",
+                    "I've Switched It Off, Check Again",
                     "foundhint-local-seo",
                   )}
             </button>

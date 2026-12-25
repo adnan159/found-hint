@@ -13,8 +13,8 @@ export function StepActions({ isSaving, onBack, onSkip, submitLabel }) {
   return (
     <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2.5 fhint:border-t fhint:border-t-border fhint:pt-5">
       <Button type="submit" size="lg" disabled={isSaving}>
-        {isSaving ? <Spinner data-icon="inline-start" /> : null}
-        {submitLabel || __("Save and continue", "foundhint-local-seo")}
+        {isSaving ? <Spinner className="fhint:size-3.5" /> : null}
+        {submitLabel || __("Save and Continue", "foundhint-local-seo")}
       </Button>
 
       {onBack ? (
@@ -29,7 +29,7 @@ export function StepActions({ isSaving, onBack, onSkip, submitLabel }) {
         className="fhint:ml-auto"
         onClick={onSkip}
       >
-        {__("Skip this step", "foundhint-local-seo")}
+        {__("Skip This Step", "foundhint-local-seo")}
       </Button>
     </div>
   );

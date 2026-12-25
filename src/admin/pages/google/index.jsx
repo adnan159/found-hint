@@ -70,7 +70,7 @@ function StatusLine({ state }) {
           }
         >
           {connected ? (
-            <CheckIcon aria-hidden="true" data-icon="inline-start" />
+            <CheckIcon aria-hidden="true" className="fhint:size-3.5" />
           ) : null}
           {connected
             ? __("Connected", "foundhint-local-seo")
@@ -123,9 +123,9 @@ function RedirectUri({ value }) {
       </code>
       <Button type="button" variant="outline" onClick={copy}>
         {copied ? (
-          <CheckIcon data-icon="inline-start" />
+          <CheckIcon className="fhint:size-3.5" />
         ) : (
-          <CopyIcon data-icon="inline-start" />
+          <CopyIcon className="fhint:size-3.5" />
         )}
         {copied
           ? __("Copied", "foundhint-local-seo")
@@ -402,9 +402,9 @@ export default function GooglePage() {
                 disabled={isSavingCredentials}
               >
                 {isSavingCredentials ? (
-                  <Spinner data-icon="inline-start" />
+                  <Spinner className="fhint:size-3.5" />
                 ) : null}
-                {__("Save client", "foundhint-local-seo")}
+                {__("Save Client", "foundhint-local-seo")}
               </Button>
               <Button
                 variant="outline"
@@ -417,8 +417,8 @@ export default function GooglePage() {
                   />
                 }
               >
-                <ExternalLinkIcon data-icon="inline-start" />
-                {__("Open Google Cloud credentials", "foundhint-local-seo")}
+                <ExternalLinkIcon className="fhint:size-3.5" />
+                {__("Open Google Cloud Credentials", "foundhint-local-seo")}
               </Button>
             </div>
           </div>
@@ -519,9 +519,9 @@ export default function GooglePage() {
               disabled={isSavingCredentials}
             >
               {isSavingCredentials ? (
-                <Spinner data-icon="inline-start" />
+                <Spinner className="fhint:size-3.5" />
               ) : null}
-              {__("Save client", "foundhint-local-seo")}
+              {__("Save Client", "foundhint-local-seo")}
             </Button>
             <Button
               variant="outline"
@@ -534,8 +534,8 @@ export default function GooglePage() {
                 />
               }
             >
-              <ExternalLinkIcon data-icon="inline-start" />
-              {__("Open Google Cloud credentials", "foundhint-local-seo")}
+              <ExternalLinkIcon className="fhint:size-3.5" />
+              {__("Open Google Cloud Credentials", "foundhint-local-seo")}
             </Button>
           </div>
         </SectionCard>
@@ -624,7 +624,7 @@ export default function GooglePage() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>
-                    {__("Keep connected", "foundhint-local-seo")}
+                    {__("Keep Connected", "foundhint-local-seo")}
                   </AlertDialogCancel>
                   <AlertDialogAction onClick={onDisconnect}>
                     {__("Disconnect", "foundhint-local-seo")}

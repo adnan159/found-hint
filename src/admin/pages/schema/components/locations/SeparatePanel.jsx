@@ -78,7 +78,7 @@ export function SeparatePanel({ row, onBack, onTreatAsBranch }) {
             )}
           >
             <ChevronLeftIcon aria-hidden="true" className="fhint:size-4" />
-            {__("All locations", "foundhint-local-seo")}
+            {__("All Locations", "foundhint-local-seo")}
           </button>
           <span aria-hidden="true" className="fhint:text-[#bab6b6]">
             /
@@ -175,18 +175,18 @@ export function SeparatePanel({ row, onBack, onTreatAsBranch }) {
               onClick={copy}
               disabled={!document}
               className={cn(
-                "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:border-0 fhint:bg-[#FF6B35] fhint:px-[15px] fhint:py-[9px] fhint:text-[13px] fhint:font-bold fhint:text-white fhint:hover:bg-[#E85A25] fhint:disabled:opacity-50",
+                "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:border-0 fhint:bg-[#FF6B35] fhint:px-[15px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-[13px] fhint:font-bold fhint:text-white fhint:hover:bg-[#E85A25] fhint:disabled:opacity-50",
                 focus,
               )}
             >
               <CopyIcon aria-hidden="true" className="fhint:size-3.5" />
-              {__("Copy schema", "foundhint-local-seo")}
+              {__("Copy Schema", "foundhint-local-seo")}
             </button>
             <button
               type="button"
               onClick={onTreatAsBranch}
               className={cn(
-                "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:border fhint:border-[#d7d3d3] fhint:bg-white fhint:px-[15px] fhint:py-[9px] fhint:text-[13px] fhint:font-bold fhint:text-[#201e1d] fhint:hover:bg-[#f8f4f4]",
+                "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:border fhint:border-[#d7d3d3] fhint:bg-white fhint:px-[15px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-[13px] fhint:font-bold fhint:text-[#201e1d] fhint:hover:bg-[#f8f4f4]",
                 focus,
               )}
             >
@@ -194,7 +194,7 @@ export function SeparatePanel({ row, onBack, onTreatAsBranch }) {
                 aria-hidden="true"
                 className="fhint:size-3.5 fhint:text-[#C27A00]"
               />
-              {__("Treat as a branch anyway", "foundhint-local-seo")}
+              {__("Treat as a Branch Anyway", "foundhint-local-seo")}
             </button>
           </div>
         </div>

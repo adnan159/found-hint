@@ -50,13 +50,13 @@ export function PostList({
                 "foundhint-local-seo",
               )
             : __(
-                "Write your first post, or press Sync posts at the top to read the ones already on Google.",
+                "Write your first post, or press Sync Posts at the top to read the ones already on Google.",
                 "foundhint-local-seo",
               )}
         </EmptyDescription>
         {filtered ? (
           <button type="button" onClick={onClear} className={linkButton}>
-            {__("Clear filters", "foundhint-local-seo")}
+            {__("Clear Filters", "foundhint-local-seo")}
           </button>
         ) : null}
       </Empty>

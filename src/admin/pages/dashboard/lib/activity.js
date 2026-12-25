@@ -2,38 +2,30 @@ import { __, sprintf } from "@wordpress/i18n";
 
 /**
  * The four figures, in the design's order and colours: `color` for the
- * chart line, `tint` / `ink` for the card's icon. `views` is the sum of
- * Google's four impression metrics (server: `App\Performance\Metrics`).
+ * chart line. `views` is the sum of Google's four impression metrics
+ * (server: `App\Performance\Metrics`).
  */
 export const SERIES = [
   {
     key: "views",
-    tint: "#FFF1EB",
-    ink: "#D8521F",
     label: () => __("Profile views", "foundhint-local-seo"),
     short: () => __("Views", "foundhint-local-seo"),
     color: "#FF6B35",
   },
   {
     key: "calls",
-    tint: "#E8F3ED",
-    ink: "#157F4B",
     label: () => __("Calls", "foundhint-local-seo"),
     short: () => __("Calls", "foundhint-local-seo"),
     color: "#157F4B",
   },
   {
     key: "directions",
-    tint: "#FBF0DE",
-    ink: "#B26A00",
     label: () => __("Direction requests", "foundhint-local-seo"),
     short: () => __("Directions", "foundhint-local-seo"),
     color: "#B26A00",
   },
   {
     key: "clicks",
-    tint: "#E7EFF6",
-    ink: "#2A5D8F",
     label: () => __("Website clicks", "foundhint-local-seo"),
     short: () => __("Website clicks", "foundhint-local-seo"),
     color: "#2A5D8F",
@@ -91,43 +83,48 @@ export function compactNumber(value) {
 }
 
 /**
- * What a figure's chip says: the change against the period before, or why
- * there is none. The arrow is spelled out for screen readers.
+ * A figure's change against the period before: a short chip ("↑ 12.5%") and
+ * the note beside it. Without a percentage there is no chip and the note
+ * says why.
  *
  * @param {?number} change   Percent, one decimal, or null.
  * @param {Object}  report   The activity report.
  * @param {string}  key      Series key.
- * @return {{text: string, tone: string}} Chip text and tone.
+ * @return {{chip: ?string, note: string, tone: ?string}} Chip, note and tone.
  */
-export function changeChip(change, report, key) {
+export function changeSummary(change, report, key) {
   if (!report.previous) {
     return {
-      text: __("No earlier period to compare", "foundhint-local-seo"),
-      tone: "neutral",
+      chip: null,
+      note: __("No earlier period to compare", "foundhint-local-seo"),
+      tone: null,
     };
   }
 
   if (change === null || change === undefined) {
     return {
-      text:
+      chip: null,
+      note:
         (report.totals?.[key] ?? 0) > 0
           ? __("None in the period before", "foundhint-local-seo")
           : __("None in either period", "foundhint-local-seo"),
-      tone: "neutral",
+      tone: null,
     };
   }
 
-  const days = report.window?.days ?? 0;
-
   return {
-    text: sprintf(
+    chip: sprintf(
       change >= 0
-        ? /* translators: 1: percentage, 2: number of days. */
-          __("↑ %1$s%% vs previous %2$d days", "foundhint-local-seo")
-        : /* translators: 1: percentage, 2: number of days. */
-          __("↓ %1$s%% vs previous %2$d days", "foundhint-local-seo"),
+        ? /* translators: %s: percentage. */
+          __("↑ %s%%", "foundhint-local-seo")
+        : /* translators: %s: percentage. */
+          __("↓ %s%%", "foundhint-local-seo"),
       Math.abs(change).toFixed(1),
-      days,
+    ),
+    note: sprintf(
+      /* translators: %d: number of days. */
+      __("vs previous %d days", "foundhint-local-seo"),
+      report.window?.days ?? 0,
     ),
     tone: change >= 0 ? "up" : "down",
   };

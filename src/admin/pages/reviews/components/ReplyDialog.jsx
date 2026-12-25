@@ -80,7 +80,7 @@ export function ReplyDialog({ review, context, onClose }) {
           : __("Reply to this review", "foundhint-local-seo")
       }
       description={__(
-        "Write a reply. It is posted on your Google profile when you press Publish reply.",
+        "Write a reply. It is posted on your Google profile when you press Publish Reply.",
         "foundhint-local-seo",
       )}
       onClose={onClose}
@@ -108,8 +108,8 @@ export function ReplyDialog({ review, context, onClose }) {
             {saving
               ? __("Publishing…", "foundhint-local-seo")
               : editing
-                ? __("Update reply", "foundhint-local-seo")
-                : __("Publish reply", "foundhint-local-seo")}
+                ? __("Update Reply", "foundhint-local-seo")
+                : __("Publish Reply", "foundhint-local-seo")}
           </button>
         </>
       }

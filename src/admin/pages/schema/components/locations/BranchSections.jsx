@@ -172,7 +172,7 @@ export function BranchSections({
           )}
         >
           <ChevronLeftIcon aria-hidden="true" className="fhint:size-4" />
-          {__("All locations", "foundhint-local-seo")}
+          {__("All Locations", "foundhint-local-seo")}
         </button>
         <span aria-hidden="true" className="fhint:text-[#bab6b6]">
           /
@@ -362,13 +362,13 @@ export function BranchSections({
               disabled={createState.isLoading}
               onClick={makePage}
               className={cn(
-                "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:border-0 fhint:bg-[#FF6B35] fhint:px-[15px] fhint:py-2 fhint:text-[13px] fhint:font-bold fhint:text-white fhint:hover:bg-[#E85A25] fhint:disabled:opacity-60",
+                "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-[7px] fhint:border-0 fhint:bg-[#FF6B35] fhint:px-[15px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-[13px] fhint:font-bold fhint:text-white fhint:hover:bg-[#E85A25] fhint:disabled:opacity-60",
                 focus,
               )}
             >
               {createState.isLoading
                 ? __("Creating…", "foundhint-local-seo")
-                : __("Create and publish page", "foundhint-local-seo")}
+                : __("Create and Publish Page", "foundhint-local-seo")}
             </button>
           </div>
         ) : null}

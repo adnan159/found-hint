@@ -34,7 +34,7 @@ export function ImagePicker({
   const pick = async () => {
     const images = await chooseImages({
       title: __("Choose photos of your business", "foundhint-local-seo"),
-      button: __("Add photos", "foundhint-local-seo"),
+      button: __("Add Photos", "foundhint-local-seo"),
       multiple: true,
     });
 

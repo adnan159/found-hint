@@ -48,7 +48,7 @@ export function WelcomeStep({ onStart }) {
 
         <div className="fhint:flex fhint:flex-wrap fhint:gap-2.5">
           <Button size="lg" onClick={onStart}>
-            {__("Get started", "foundhint-local-seo")}
+            {__("Get Started", "foundhint-local-seo")}
           </Button>
         </div>
       </div>

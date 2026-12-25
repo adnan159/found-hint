@@ -65,7 +65,7 @@ function MappingRow({ location, googleLocations, onMap, onUnmap, isBusy }) {
           disabled={isBusy}
           onClick={() => onUnmap(location.mapped_to)}
         >
-          <UnlinkIcon data-icon="inline-start" />
+          <UnlinkIcon className="fhint:size-3.5" />
           {__("Unlink", "foundhint-local-seo")}
         </Button>
       </div>
@@ -129,7 +129,7 @@ function MappingRow({ location, googleLocations, onMap, onUnmap, isBusy }) {
         disabled={!choice || isBusy}
         onClick={() => onMap(choice, location.id)}
       >
-        <LinkIcon data-icon="inline-start" />
+        <LinkIcon className="fhint:size-3.5" />
         {__("Link", "foundhint-local-seo")}
       </Button>
     </div>

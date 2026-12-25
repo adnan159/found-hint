@@ -23,9 +23,10 @@ import { pillButton } from "@/components/location-bar/styles";
  * @param {string}                    props.title   The screen's name.
  * @param {string}                    props.hint    What the screen is for.
  * @param {boolean}                   props.ready   Whether the business bar has loaded.
+ * @param {import('react').ReactNode} [props.note]    Quiet text beside the name.
  * @param {import('react').ReactNode} [props.actions] Buttons on the right.
  */
-export function ScreenTitleBar({ title, hint, ready, actions }) {
+export function ScreenTitleBar({ title, hint, ready, note, actions }) {
   const headingRef = useRef(null);
 
   useEffect(() => {
@@ -59,6 +60,7 @@ export function ScreenTitleBar({ title, hint, ready, actions }) {
             {hint ? (
               <Hint about={title} side="bottom" align="start" text={hint} />
             ) : null}
+            {note}
           </div>
         </div>
 
@@ -79,7 +81,7 @@ export function ScreenTitleBar({ title, hint, ready, actions }) {
  * @param {Object}   props
  * @param {Function} props.onClick
  * @param {boolean}  props.syncing
- * @param {string}   props.label     "Sync reviews", "Sync posts".
+ * @param {string}   props.label     "Sync Reviews", "Sync Posts".
  * @param {string}   props.busyLabel Said while it runs.
  * @param {string}   props.title     The tooltip: what it reads.
  */

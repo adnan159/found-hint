@@ -63,7 +63,7 @@ const COLOUR = {
 };
 
 const action = cn(
-  "fhint:inline-flex fhint:items-center fhint:gap-2 fhint:px-3.5 fhint:py-2.5 fhint:text-sm fhint:font-bold fhint:no-underline",
+  "fhint:inline-flex fhint:items-center fhint:gap-2 fhint:px-3.5 fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-bold fhint:no-underline",
   focus,
 );
 
@@ -201,8 +201,8 @@ export function JsonPreview({
             "fhint:cursor-pointer fhint:border-0 fhint:bg-primary fhint:text-primary-foreground fhint:disabled:opacity-50",
           )}
         >
-          <CopyIcon aria-hidden="true" className="fhint:size-4" />
-          {__("Copy schema", "foundhint-local-seo")}
+          <CopyIcon aria-hidden="true" className="fhint:size-3.5" />
+          {__("Copy Schema", "foundhint-local-seo")}
         </button>
         <a
           href={`https://search.google.com/test/rich-results?url=${encodeURIComponent(url)}`}
@@ -210,7 +210,7 @@ export function JsonPreview({
           rel="noopener noreferrer"
           className={cn(action, "fhint:bg-foreground fhint:text-background!")}
         >
-          <FlaskConicalIcon aria-hidden="true" className="fhint:size-4" />
+          <FlaskConicalIcon aria-hidden="true" className="fhint:size-3.5" />
           {__("Test with Google", "foundhint-local-seo")}
           <span className="fhint:sr-only">
             {__("(opens in a new tab)", "foundhint-local-seo")}

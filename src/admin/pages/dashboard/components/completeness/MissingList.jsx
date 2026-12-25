@@ -23,7 +23,7 @@ export function MissingList({ items }) {
         return (
           <li
             key={item.id}
-            className="fhint:flex fhint:items-center fhint:gap-2.5 fhint:border-b fhint:border-b-border fhint:py-2.25"
+            className="fhint:m-0 fhint:flex fhint:items-center fhint:gap-2.5 fhint:border-b fhint:border-b-border fhint:py-2.25 fhint:first:pt-0"
           >
             <span
               aria-hidden="true"

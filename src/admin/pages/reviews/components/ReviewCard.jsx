@@ -215,10 +215,10 @@ export function ReviewCard({ review, onReply, auto = false }) {
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                         <AlertDialogCancel>
-                          {__("Keep reply", "foundhint-local-seo")}
+                          {__("Keep Reply", "foundhint-local-seo")}
                         </AlertDialogCancel>
                         <AlertDialogAction onClick={onDelete}>
-                          {__("Delete reply", "foundhint-local-seo")}
+                          {__("Delete Reply", "foundhint-local-seo")}
                         </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>

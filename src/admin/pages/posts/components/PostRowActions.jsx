@@ -121,10 +121,10 @@ export function PostRowActions({ post, name, onEdit }) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>
-              {__("Keep post", "foundhint-local-seo")}
+              {__("Keep Post", "foundhint-local-seo")}
             </AlertDialogCancel>
             <AlertDialogAction onClick={onDelete}>
-              {__("Delete post", "foundhint-local-seo")}
+              {__("Delete Post", "foundhint-local-seo")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

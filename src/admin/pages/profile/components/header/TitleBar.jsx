@@ -96,7 +96,7 @@ export function TitleBar({
           ) : null}
           <span
             className={cn(
-              "fhint:inline-flex fhint:h-9 fhint:items-center fhint:gap-2 fhint:rounded-full fhint:px-4 fhint:text-sm fhint:font-bold fhint:whitespace-nowrap",
+              "fhint:inline-flex fhint:h-8.5 fhint:items-center fhint:gap-2 fhint:rounded-full fhint:px-4 fhint:text-sm fhint:font-bold fhint:whitespace-nowrap",
               google.mapped
                 ? "fhint:bg-success-tint fhint:text-success"
                 : "fhint:bg-muted fhint:text-muted-strong",
@@ -107,10 +107,10 @@ export function TitleBar({
               className="fhint:size-2 fhint:rounded-full fhint:bg-current"
             />
             {google.mapped
-              ? __("Google connected", "foundhint-local-seo")
+              ? __("Google Connected", "foundhint-local-seo")
               : google.connected
-                ? __("No Google listing chosen", "foundhint-local-seo")
-                : __("Google not connected", "foundhint-local-seo")}
+                ? __("No Google Listing Chosen", "foundhint-local-seo")
+                : __("Google Not Connected", "foundhint-local-seo")}
           </span>
           {google.mapped ? (
             <button
@@ -130,7 +130,7 @@ export function TitleBar({
             <Link to="/google" className={pillLink}>
               <LinkIcon aria-hidden="true" className="fhint:size-3.5" />
               {google.connected
-                ? __("Choose a listing", "foundhint-local-seo")
+                ? __("Choose a Listing", "foundhint-local-seo")
                 : __("Connect Google", "foundhint-local-seo")}
             </Link>
           )}

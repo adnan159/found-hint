@@ -36,7 +36,7 @@ export function RemoveDialog({ open, name, removing, onOpenChange, onRemove }) {
             className={dialogButton}
             onClick={() => onOpenChange(false)}
           >
-            {__("Keep it", "foundhint-local-seo")}
+            {__("Keep It", "foundhint-local-seo")}
           </button>
           <button
             type="button"
@@ -47,7 +47,7 @@ export function RemoveDialog({ open, name, removing, onOpenChange, onRemove }) {
             )}
             onClick={onRemove}
           >
-            {__("Remove service", "foundhint-local-seo")}
+            {__("Remove Service", "foundhint-local-seo")}
           </button>
         </AlertDialogFooter>
       </AlertDialogContent>

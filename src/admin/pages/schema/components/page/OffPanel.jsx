@@ -20,7 +20,7 @@ const COPY = {
         "Turn it on to describe your brand: its name, logo, contact details and profiles.",
         "foundhint-local-seo",
       ),
-    action: () => __("Turn on organization schema", "foundhint-local-seo"),
+    action: () => __("Turn On Organization Schema", "foundhint-local-seo"),
   },
   localbusiness: {
     title: () => __("Main business schema is off", "foundhint-local-seo"),
@@ -29,7 +29,7 @@ const COPY = {
         "Turn it on to choose your main business and publish its address, opening hours and category.",
         "foundhint-local-seo",
       ),
-    action: () => __("Turn on localbusiness schema", "foundhint-local-seo"),
+    action: () => __("Turn On LocalBusiness Schema", "foundhint-local-seo"),
   },
   locations: {
     title: () => __("Location schema is off", "foundhint-local-seo"),
@@ -38,7 +38,7 @@ const COPY = {
         "Turn it on to publish each branch: its own address, phone, hours and page.",
         "foundhint-local-seo",
       ),
-    action: () => __("Turn on location schema", "foundhint-local-seo"),
+    action: () => __("Turn On Location Schema", "foundhint-local-seo"),
   },
   services: {
     title: () => __("Service schema is off", "foundhint-local-seo"),
@@ -47,7 +47,7 @@ const COPY = {
         "Turn it on to publish what you offer, who provides it, where, and at what price.",
         "foundhint-local-seo",
       ),
-    action: () => __("Turn on service schema", "foundhint-local-seo"),
+    action: () => __("Turn On Service Schema", "foundhint-local-seo"),
   },
   website: {
     title: () => __("Website structure is off", "foundhint-local-seo"),
@@ -56,7 +56,7 @@ const COPY = {
         "Turn it on to publish your website's name and how its pages fit together.",
         "foundhint-local-seo",
       ),
-    action: () => __("Turn on website structure", "foundhint-local-seo"),
+    action: () => __("Turn On Website Structure", "foundhint-local-seo"),
   },
 };
 
@@ -73,7 +73,7 @@ const HEAD_OFFICE = {
       "It's described in 01 Organization, and your branches link to it as their parent. Change this in location setup.",
       "foundhint-local-seo",
     ),
-  action: () => __("Turn on localbusiness schema", "foundhint-local-seo"),
+  action: () => __("Turn On LocalBusiness Schema", "foundhint-local-seo"),
 };
 
 /**
@@ -162,7 +162,7 @@ export function OffPanel({
               onClick={() => onOpenTab("locations")}
               className={linkAction}
             >
-              {__("Change in location setup", "foundhint-local-seo")}
+              {__("Change in Location Setup", "foundhint-local-seo")}
             </button>
           </span>
         ) : null}
@@ -178,7 +178,7 @@ export function OffPanel({
             "fhint:inline-flex fhint:items-center fhint:gap-2",
           )}
         >
-          <PowerIcon aria-hidden="true" className="fhint:size-4" />
+          <PowerIcon aria-hidden="true" className="fhint:size-3.5" />
           {busy
             ? sprintf(
                 /* translators: %s: e.g. "Turn on service schema". */

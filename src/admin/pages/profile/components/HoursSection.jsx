@@ -109,11 +109,11 @@ export function HoursSection({ model, onChange, errors }) {
           onClick={addSpecial}
           className={cn(
             quietButton,
-            "fhint:justify-center fhint:border-dashed fhint:py-2.5",
+            "fhint:justify-center fhint:border-dashed",
           )}
         >
           <PlusIcon aria-hidden="true" className="fhint:size-3.5" />
-          {__("Add special hours", "foundhint-local-seo")}
+          {__("Add Special Hours", "foundhint-local-seo")}
         </button>
       </div>
     </>

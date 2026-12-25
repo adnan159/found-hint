@@ -11,6 +11,8 @@ import { panel, panelChip, panelHeader, panelTitle } from "@/lib/panelStyles";
  * A panel with no children is its heading row alone.
  *
  * @param {Object}                    props
+ * @param {string}                    [props.id]    Makes the panel a target
+ *                                                  for the sidebar's sub-items.
  * @param {import('react').ElementType} [props.icon]  Lucide icon.
  * @param {string}                    props.title
  * @param {string}                    [props.description] A line under the title.
@@ -20,6 +22,7 @@ import { panel, panelChip, panelHeader, panelTitle } from "@/lib/panelStyles";
  * @param {string}                    [props.bodyClassName]
  */
 export function Panel({
+  id: anchor,
   icon: Icon,
   title,
   after,
@@ -32,7 +35,13 @@ export function Panel({
   const id = useId();
 
   return (
-    <section aria-labelledby={id} className={panel}>
+    // `scroll-mt` keeps the heading clear of the sticky page chrome when
+    // the sidebar jumps to it.
+    <section
+      id={anchor}
+      aria-labelledby={id}
+      className={cn(panel, anchor ? "fhint:scroll-mt-6" : null)}
+    >
       {/* One fixed height for every panel's heading row, so the list and
           the sidebar beside it line up whether or not a row has a button.
           A heading row alone drops its rule: the panel's own bottom edge

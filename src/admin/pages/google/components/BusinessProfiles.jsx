@@ -119,9 +119,9 @@ export function BusinessProfiles({ overview, isConnected }) {
           disabled={!isConnected || isSyncing}
         >
           {isSyncing ? (
-            <Spinner data-icon="inline-start" />
+            <Spinner className="fhint:size-3.5" />
           ) : (
-            <RefreshCwIcon data-icon="inline-start" />
+            <RefreshCwIcon className="fhint:size-3.5" />
           )}
           {__("Read from Google", "foundhint-local-seo")}
         </Button>

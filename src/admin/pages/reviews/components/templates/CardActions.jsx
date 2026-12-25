@@ -4,7 +4,7 @@ import { cn } from "cn";
 import { focus } from "@/pages/profile/styles";
 
 const dashed =
-  "fhint:inline-flex fhint:items-center fhint:gap-2 fhint:border fhint:border-dashed fhint:border-input fhint:bg-card fhint:px-3 fhint:py-2 fhint:text-sm fhint:font-extrabold";
+  "fhint:inline-flex fhint:items-center fhint:gap-2 fhint:border fhint:border-dashed fhint:border-input fhint:bg-card fhint:px-3 fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold";
 
 /**
  * The card's action: Add a template.
@@ -25,7 +25,7 @@ export function CardActions({ onAdd }) {
         )}
       >
         <PlusIcon aria-hidden="true" className="fhint:size-3.5" />
-        {__("Add a template", "foundhint-local-seo")}
+        {__("Add a Template", "foundhint-local-seo")}
       </button>
     </>
   );

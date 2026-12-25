@@ -49,7 +49,7 @@ export function CronGuide({ state, onClose }) {
             {__("Close", "foundhint-local-seo")}
           </button>
           <button type="button" onClick={copy} className={primaryAction}>
-            {__("Copy cron line", "foundhint-local-seo")}
+            {__("Copy Cron Line", "foundhint-local-seo")}
           </button>
         </>
       }

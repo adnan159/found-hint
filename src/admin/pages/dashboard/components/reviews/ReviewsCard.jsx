@@ -1,13 +1,17 @@
 import { useState } from "react";
 import { __ } from "@wordpress/i18n";
+import { ArrowRightIcon, MessageSquareIcon } from "lucide-react";
 import { Link } from "react-router";
+import Panel from "@/components/Panel";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import ReplyDialog from "@/pages/reviews/components/ReplyDialog";
-import DashboardCard from "../DashboardCard";
+import CardError from "../CardError";
 import { replyContext } from "../../lib/reviews";
 import LatestReview from "./LatestReview";
 import ReviewStats from "./ReviewStats";
 import ReviewsPerMonth from "./ReviewsPerMonth";
+import PillButton from "../PillButton";
 
 /**
  * This location's Google reviews at a glance (`App\Dashboard\ReviewSummary`):
@@ -16,7 +20,7 @@ import ReviewsPerMonth from "./ReviewsPerMonth";
  *
  * Reviews live on the location's Google listing. With none linked the card
  * says so in words and points to the Google screen; it shows no zeros and
- * no sample reviews.
+ * no sample reviews. Drawn by `Panel`, as Customer Activity.
  *
  * @param {Object}   props
  * @param {Object}   props.reviews   From `GET /dashboard`.
@@ -29,24 +33,30 @@ export function ReviewsCard({ reviews, isLoading, isError, onRetry }) {
   const linked = Boolean(reviews?.linked);
 
   return (
-    <DashboardCard
+    <Panel
+      icon={MessageSquareIcon}
       title={__("Reviews", "foundhint-local-seo")}
-      link={
-        linked
-          ? { to: "/reviews", label: __("All reviews", "foundhint-local-seo") }
-          : null
+      actions={
+        linked ? (
+          <PillButton render={<Link to="/reviews" />}>
+            {__("All Reviews", "foundhint-local-seo")}
+            <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
+          </PillButton>
+        ) : null
       }
-      isLoading={isLoading}
-      isError={isError}
-      errorTitle={__("We couldn't load your reviews", "foundhint-local-seo")}
-      errorText={__(
-        "Nothing was changed. Try again in a moment.",
-        "foundhint-local-seo",
-      )}
-      onRetry={onRetry}
-      skeletonClassName="fhint:h-96"
     >
-      {linked ? (
+      {isLoading ? (
+        <Skeleton className="fhint:h-96 fhint:w-full" />
+      ) : isError ? (
+        <CardError
+          title={__("We couldn't load your reviews", "foundhint-local-seo")}
+          text={__(
+            "Nothing was changed. Try again in a moment.",
+            "foundhint-local-seo",
+          )}
+          onRetry={onRetry}
+        />
+      ) : linked ? (
         <>
           <ReviewStats reviews={reviews} />
           <ReviewsPerMonth months={reviews.per_month ?? []} />
@@ -77,7 +87,7 @@ export function ReviewsCard({ reviews, isLoading, isError, onRetry }) {
           onClose={() => setReplying(null)}
         />
       ) : null}
-    </DashboardCard>
+    </Panel>
   );
 }
 
@@ -96,7 +106,7 @@ function NotLinked() {
         render={<Link to="/google" />}
         className="fhint:justify-self-start fhint:text-foreground!"
       >
-        {__("Go to Google settings", "foundhint-local-seo")}
+        {__("Go to Google Settings", "foundhint-local-seo")}
       </Button>
     </div>
   );

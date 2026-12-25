@@ -57,7 +57,7 @@ export function FieldHeader({
           className={cn(linkAction, "fhint:ml-auto")}
         >
           {status.edited ? (
-            __("Use Google's value", "foundhint-local-seo")
+            __("Use Google's Value", "foundhint-local-seo")
           ) : (
             <>
               {__("Edit", "foundhint-local-seo")}

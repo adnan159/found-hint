@@ -325,7 +325,7 @@ export function LocationSetup({ setup, onClose }) {
                   focus,
                 )}
               >
-                {__("Choose a Google profile instead", "foundhint-local-seo")}
+                {__("Choose a Google Profile Instead", "foundhint-local-seo")}
               </button>
             </>
           ) : null}
@@ -529,7 +529,7 @@ export function LocationSetup({ setup, onClose }) {
               ? __("Continue", "foundhint-local-seo")
               : saveState.isLoading
                 ? __("Saving…", "foundhint-local-seo")
-                : __("Generate schema", "foundhint-local-seo")}
+                : __("Generate Schema", "foundhint-local-seo")}
           </button>
         </div>
       </DialogContent>

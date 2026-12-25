@@ -47,7 +47,7 @@ export function WeekDayRow({
               onClick={() => onChange({ ...day, open: false })}
               className={linkButton}
             >
-              {__("Mark as closed", "foundhint-local-seo")}
+              {__("Mark as Closed", "foundhint-local-seo")}
             </button>
           ) : null}
         </span>
@@ -56,8 +56,8 @@ export function WeekDayRow({
         <button type="button" onClick={() => onCopy()} className={linkButton}>
           <span aria-live="polite">
             {copied
-              ? __("Copied to all", "foundhint-local-seo")
-              : __("Copy to all", "foundhint-local-seo")}
+              ? __("Copied to All", "foundhint-local-seo")
+              : __("Copy to All", "foundhint-local-seo")}
           </span>
         </button>
       ) : null}

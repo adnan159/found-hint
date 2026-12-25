@@ -49,7 +49,7 @@ export function ReviewList({
                 "foundhint-local-seo",
               )
             : __(
-                "Press Sync reviews at the top to read the reviews on your Google profile.",
+                "Press Sync Reviews at the top to read the reviews on your Google profile.",
                 "foundhint-local-seo",
               )}
         </EmptyDescription>

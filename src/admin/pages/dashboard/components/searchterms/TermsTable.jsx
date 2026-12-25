@@ -10,7 +10,7 @@ const TONES = {
 };
 
 const head =
-  "fhint:border-b fhint:border-b-border fhint:py-2 fhint:text-[12px] fhint:font-bold fhint:text-muted-strong";
+  "fhint:border-b fhint:border-b-border fhint:pt-0 fhint:pb-2.5 fhint:text-[13px] fhint:font-medium fhint:text-muted-strong fhint:capitalize";
 
 /**
  * The terms: what was searched, how often the profile was shown for it, and
@@ -41,7 +41,10 @@ export function TermsTable({ rows }) {
           const change = changeCell(row);
 
           return (
-            <tr key={row.term} className="fhint:border-b fhint:border-b-border">
+            <tr
+              key={row.term}
+              className="fhint:border-b fhint:border-b-border fhint:last:border-b-0 fhint:last:[&>td]:pb-0"
+            >
               <td className="fhint:py-2.25 fhint:pr-3 fhint:break-words">
                 {row.term}
               </td>

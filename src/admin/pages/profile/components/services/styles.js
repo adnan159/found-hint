@@ -15,6 +15,6 @@ export const fieldControl = cn(
   "fhint:max-w-none!",
 );
 export const pillButton = cn(
-  "fhint:inline-flex fhint:h-11 fhint:cursor-pointer fhint:items-center fhint:gap-2 fhint:rounded-full fhint:px-6 fhint:text-sm fhint:font-extrabold",
+  "fhint:inline-flex fhint:h-8.5 fhint:cursor-pointer fhint:items-center fhint:gap-2 fhint:rounded-full fhint:px-4 fhint:text-sm fhint:font-extrabold",
   focus,
 );

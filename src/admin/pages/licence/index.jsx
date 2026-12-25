@@ -23,7 +23,7 @@ export default function LicencePage() {
           rel="noopener noreferrer"
           className={`${primaryButton} fhint:justify-self-start fhint:text-primary-foreground! fhint:no-underline`}
         >
-          {__("Open the licence page", "foundhint-local-seo")}
+          {__("Open the Licence Page", "foundhint-local-seo")}
           <span className="fhint:sr-only">
             {__("(opens in a new tab)", "foundhint-local-seo")}
           </span>

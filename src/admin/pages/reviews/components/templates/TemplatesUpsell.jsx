@@ -22,7 +22,7 @@ export function TemplatesUpsell() {
         href={upgradeUrl()}
         target="_blank"
         rel="noopener noreferrer"
-        className={primaryAction}
+        className={`${primaryAction} fhint:text-primary-foreground! fhint:no-underline`}
       >
         {__("Unlock with Premium", "foundhint-local-seo")}
       </a>

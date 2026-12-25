@@ -4,7 +4,7 @@ import { PERIODS } from "../../lib/searchTerms";
 
 /**
  * The design's segmented control: Last month, 60 days, 90 days, the chosen
- * one raised on a white pill.
+ * one raised on a white pill. Same size as the activity `RangePicker`.
  *
  * @param {Object}   props
  * @param {string}   props.value    Selected period key.
@@ -15,7 +15,7 @@ export function PeriodTabs({ value, onChange }) {
     <div
       role="group"
       aria-label={__("Search terms period", "foundhint-local-seo")}
-      className="fhint:flex fhint:gap-1 fhint:rounded-full fhint:bg-muted fhint:p-0.75"
+      className="fhint:inline-flex fhint:max-w-full fhint:gap-0.5 fhint:rounded-full fhint:bg-muted fhint:p-0.75 fhint:sm:gap-1"
     >
       {PERIODS.map((period) => (
         <button
@@ -24,11 +24,11 @@ export function PeriodTabs({ value, onChange }) {
           aria-pressed={value === period.key}
           onClick={() => onChange(period.key)}
           className={cn(
-            "fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:px-3 fhint:py-1.25 fhint:text-[12.5px] fhint:font-bold fhint:whitespace-nowrap",
+            "fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:h-7 fhint:px-3 fhint:py-0 fhint:text-[12.5px] fhint:leading-none fhint:font-bold fhint:whitespace-nowrap fhint:capitalize fhint:transition-colors",
             "fhint:focus-visible:outline-2 fhint:focus-visible:outline-offset-2 fhint:focus-visible:outline-ring",
             value === period.key
               ? "fhint:bg-card fhint:text-foreground fhint:shadow-sm"
-              : "fhint:bg-transparent fhint:text-muted-strong",
+              : "fhint:bg-transparent fhint:text-muted-strong fhint:hover:text-foreground",
           )}
         >
           {period.label()}

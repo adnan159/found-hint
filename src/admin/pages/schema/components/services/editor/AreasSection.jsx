@@ -126,7 +126,7 @@ export function AreasSection({ form, suggestions = [] }) {
             disabled={!name.trim()}
             onClick={addTyped}
             className={cn(
-              "fhint:cursor-pointer fhint:border-0 fhint:bg-[#201e1d] fhint:px-4 fhint:py-[9px] fhint:text-[13px] fhint:font-bold fhint:text-white fhint:disabled:cursor-not-allowed fhint:disabled:opacity-50",
+              "fhint:inline-flex fhint:items-center fhint:justify-center fhint:cursor-pointer fhint:border-0 fhint:bg-[#201e1d] fhint:px-4 fhint:min-h-8.5 fhint:py-1.25 fhint:text-[13px] fhint:font-bold fhint:text-white fhint:disabled:cursor-not-allowed fhint:disabled:opacity-50",
               focus,
             )}
           >

@@ -41,7 +41,7 @@ export function ActivityNotice({ report, onRetry, notConnected, errorTitle }) {
             onClick={onRetry}
             className="fhint:justify-self-start"
           >
-            {__("Try again", "foundhint-local-seo")}
+            {__("Try Again", "foundhint-local-seo")}
           </Button>
         ) : null}
       </div>
@@ -77,7 +77,7 @@ export function ActivityNotice({ report, onRetry, notConnected, errorTitle }) {
           render={<Link to="/google" />}
           className="fhint:justify-self-start fhint:text-foreground!"
         >
-          {__("Go to Google settings", "foundhint-local-seo")}
+          {__("Go to Google Settings", "foundhint-local-seo")}
         </Button>
       ) : null}
     </div>
