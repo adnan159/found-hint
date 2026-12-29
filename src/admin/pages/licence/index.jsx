@@ -1,7 +1,11 @@
 import { __ } from "@wordpress/i18n";
-import PageHeader from "@/components/PageHeader";
+import { KeyRoundIcon } from "lucide-react";
+import ExternalAction from "@/components/ExternalAction";
+import Panel from "@/components/Panel";
+import ScreenTitleBar from "@/components/ScreenTitleBar";
+import useSelectedLocation from "@/hooks/useSelectedLocation";
 import { licensePageUrl } from "@/lib/pro";
-import { primaryButton } from "@/pages/profile/styles";
+import { help } from "@/pages/profile/styles";
 import BuyPremium from "./components/BuyPremium";
 
 /**
@@ -11,23 +15,35 @@ import BuyPremium from "./components/BuyPremium";
  * where to buy it.
  */
 export default function LicencePage() {
+  const { ready } = useSelectedLocation();
   const url = licensePageUrl();
 
   return (
     <>
-      <PageHeader title={__("Licence", "foundhint-local-seo")} />
+      <ScreenTitleBar
+        title={__("Licence", "foundhint-local-seo")}
+        hint={__(
+          "FoundHint works fully on its own. A licence is only for FoundHint Premium, a separate plugin.",
+          "foundhint-local-seo",
+        )}
+        ready={ready}
+      />
       {url ? (
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${primaryButton} fhint:justify-self-start fhint:text-primary-foreground! fhint:no-underline`}
+        <Panel
+          icon={KeyRoundIcon}
+          title={__("Your licence", "foundhint-local-seo")}
+          bodyClassName="fhint:justify-items-start"
         >
-          {__("Open the Licence Page", "foundhint-local-seo")}
-          <span className="fhint:sr-only">
-            {__("(opens in a new tab)", "foundhint-local-seo")}
-          </span>
-        </a>
+          <p className={`${help} fhint:m-0`}>
+            {__(
+              "Your FoundHint Premium licence is on its own page.",
+              "foundhint-local-seo",
+            )}
+          </p>
+          <ExternalAction href={url}>
+            {__("Open the Licence Page", "foundhint-local-seo")}
+          </ExternalAction>
+        </Panel>
       ) : (
         <BuyPremium />
       )}

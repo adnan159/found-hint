@@ -112,9 +112,22 @@ export function changeSummary(change, report, key) {
     };
   }
 
+  // Said in words: an arrow on "0.0%" would claim a rise.
+  if (Math.abs(change) < 0.05) {
+    return {
+      chip: null,
+      note: sprintf(
+        /* translators: %d: number of days. */
+        __("Same as the previous %d days", "foundhint-local-seo"),
+        report.window?.days ?? 0,
+      ),
+      tone: null,
+    };
+  }
+
   return {
     chip: sprintf(
-      change >= 0
+      change > 0
         ? /* translators: %s: percentage. */
           __("↑ %s%%", "foundhint-local-seo")
         : /* translators: %s: percentage. */
@@ -126,7 +139,7 @@ export function changeSummary(change, report, key) {
       __("vs previous %d days", "foundhint-local-seo"),
       report.window?.days ?? 0,
     ),
-    tone: change >= 0 ? "up" : "down",
+    tone: change > 0 ? "up" : "down",
   };
 }
 

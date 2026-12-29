@@ -1,6 +1,6 @@
 import { __, sprintf } from "@wordpress/i18n";
 import { CheckIcon, MinusIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import ActionButton from "@/components/ActionButton";
 
 const LABELS = {
   business: () => __("Business details", "foundhint-local-seo"),
@@ -21,7 +21,7 @@ export function DoneStep({ steps, onFinish, onBack }) {
   const outstanding = dataSteps.filter((step) => !step.done);
 
   return (
-    <div className="fhint:flex fhint:flex-col fhint:gap-6">
+    <div className="fhint:flex fhint:flex-col fhint:gap-5">
       <ul className="fhint:flex fhint:flex-col fhint:border fhint:border-border">
         {dataSteps.map((step) => (
           <li
@@ -32,8 +32,8 @@ export function DoneStep({ steps, onFinish, onBack }) {
               aria-hidden="true"
               className={
                 step.done
-                  ? "fhint:flex fhint:size-[17px] fhint:shrink-0 fhint:items-center fhint:justify-center fhint:bg-success fhint:text-success-foreground"
-                  : "fhint:flex fhint:size-[17px] fhint:shrink-0 fhint:items-center fhint:justify-center fhint:bg-muted fhint:text-muted-foreground fhint:ring-1 fhint:ring-border"
+                  ? "fhint:grid fhint:size-5 fhint:shrink-0 fhint:place-items-center fhint:rounded-full fhint:bg-success fhint:text-success-foreground"
+                  : "fhint:grid fhint:size-5 fhint:shrink-0 fhint:place-items-center fhint:rounded-full fhint:bg-muted fhint:text-muted-strong"
               }
             >
               {step.done ? (
@@ -71,12 +71,12 @@ export function DoneStep({ steps, onFinish, onBack }) {
       </p>
 
       <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2.5 fhint:border-t fhint:border-t-border fhint:pt-5">
-        <Button size="lg" onClick={onFinish}>
+        <ActionButton onClick={onFinish}>
           {__("Go to the Dashboard", "foundhint-local-seo")}
-        </Button>
-        <Button size="lg" variant="outline" onClick={onBack}>
+        </ActionButton>
+        <ActionButton variant="outline" onClick={onBack}>
           {__("Back", "foundhint-local-seo")}
-        </Button>
+        </ActionButton>
       </div>
     </div>
   );

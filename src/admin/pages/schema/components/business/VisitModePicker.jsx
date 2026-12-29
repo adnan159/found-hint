@@ -1,6 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
-import { card, label } from "../styles";
+import OptionCard from "../shared/OptionCard";
+import { label } from "../styles";
 
 const MODES = () => [
   [
@@ -28,27 +29,16 @@ export function VisitModePicker({ value, locked, onChange }) {
       >
         {__("Customers visit you at", "foundhint-local-seo")}
       </legend>
-      <div className="fhint:flex fhint:flex-wrap fhint:gap-2">
+      <div className="fhint:grid fhint:gap-2 fhint:sm:grid-cols-2">
         {MODES().map(([mode, text]) => (
-          <label
+          <OptionCard
             key={mode}
-            className={cn(
-              card(value === mode),
-              "fhint:items-center fhint:py-2",
-              locked && "fhint:cursor-default",
-            )}
-          >
-            <input
-              type="radio"
-              name="fhint-visit-mode"
-              checked={value === mode}
-              disabled={locked}
-              onChange={() => onChange(mode)}
-              // WordPress pulls every admin radio up 4px.
-              className="fhint:m-0! fhint:accent-primary"
-            />
-            <span className="fhint:text-sm">{text}</span>
-          </label>
+            name="fhint-visit-mode"
+            checked={value === mode}
+            disabled={locked}
+            onPick={() => onChange(mode)}
+            title={text}
+          />
         ))}
       </div>
     </fieldset>

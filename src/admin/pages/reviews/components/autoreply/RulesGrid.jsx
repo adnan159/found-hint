@@ -67,7 +67,7 @@ export function RulesGrid({
           )),
         ])}
       </div>
-      <span className="fhint:text-[12.5px] fhint:text-muted-strong">
+      <span className="fhint:text-sm fhint:text-muted-strong">
         {__(
           "We suggest replying to 1 and 2 star reviews yourself. Unhappy customers notice a personal reply.",
           "foundhint-local-seo",

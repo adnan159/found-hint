@@ -4,7 +4,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { cn } from "cn";
 import { focus } from "@/pages/profile/styles";
 import { dialogButton } from "../styles";
-import ReviewsDialog from "./ReviewsDialog";
+import DialogFrame from "@/components/DialogFrame";
 
 /**
  * The photos a customer attached to their review: small thumbnails under the
@@ -68,13 +68,13 @@ export function ReviewPhotos({ photos, name }) {
       </ul>
 
       {current ? (
-        <ReviewsDialog
+        <DialogFrame
           title={altFor(open)}
           description={__(
             "The photo the customer attached to their review, at full size.",
             "foundhint-local-seo",
           )}
-          width="fhint:sm:max-w-[760px]"
+          width="fhint:sm:max-w-190"
           onClose={() => setOpen(null)}
           note={__(
             "Photo shared on Google by the reviewer.",
@@ -124,7 +124,7 @@ export function ReviewPhotos({ photos, name }) {
             }}
             className="fhint:mx-auto fhint:block fhint:max-h-[70vh] fhint:max-w-full fhint:object-contain"
           />
-        </ReviewsDialog>
+        </DialogFrame>
       ) : null}
     </>
   );

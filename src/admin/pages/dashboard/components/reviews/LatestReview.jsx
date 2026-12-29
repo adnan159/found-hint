@@ -1,8 +1,9 @@
+import { tag, tagTones } from "@/pages/profile/styles";
+import { softAction } from "@/lib/panelStyles";
 import { useState } from "react";
 import { __ } from "@wordpress/i18n";
 import { CheckIcon } from "lucide-react";
 import { cn } from "cn";
-import { Button } from "@/components/ui/button";
 import { relativeTime } from "@/lib/relativeTime";
 import Stars from "@/pages/reviews/components/Stars";
 import { SHORT_REVIEW, initialsOf, reviewerName } from "../../lib/reviews";
@@ -31,17 +32,15 @@ export function LatestReview({ review, onReply }) {
       </span>
       <div className="fhint:min-w-0 fhint:flex-1">
         <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2">
-          <strong className="fhint:text-[13.5px]">
-            {reviewerName(review)}
-          </strong>
+          <strong className="fhint:text-sm">{reviewerName(review)}</strong>
           <Stars value={review.star_rating} />
-          <span className="fhint:ml-auto fhint:text-[12px] fhint:text-muted-strong">
+          <span className="fhint:ml-auto fhint:text-sm fhint:text-muted-strong">
             {relativeTime(review.reviewed_at)}
           </span>
         </div>
         <p
           className={cn(
-            "fhint:mt-1 fhint:mb-0 fhint:text-[13px] fhint:leading-normal",
+            "fhint:mt-1 fhint:mb-0 fhint:text-sm fhint:leading-normal",
             text
               ? "fhint:text-foreground-soft"
               : "fhint:text-muted-strong fhint:italic",
@@ -60,7 +59,7 @@ export function LatestReview({ review, onReply }) {
               type="button"
               aria-expanded={open}
               onClick={() => setOpen(!open)}
-              className="fhint:cursor-pointer fhint:border-0 fhint:bg-transparent fhint:p-0 fhint:text-[12px] fhint:font-bold fhint:text-muted-strong fhint:underline"
+              className="fhint:cursor-pointer fhint:border-0 fhint:bg-transparent fhint:p-0 fhint:text-sm fhint:font-bold fhint:text-muted-strong fhint:underline"
             >
               {open
                 ? __("Show Less", "foundhint-local-seo")
@@ -68,15 +67,21 @@ export function LatestReview({ review, onReply }) {
             </button>
           ) : null}
           {review.needs_reply ? (
-            <Button
+            <button
               type="button"
               onClick={() => onReply(review)}
-              className="fhint:rounded-full fhint:px-3.5"
+              className={softAction}
             >
               {__("Reply", "foundhint-local-seo")}
-            </Button>
+            </button>
           ) : (
-            <span className="fhint:inline-flex fhint:items-center fhint:gap-1 fhint:rounded-full fhint:bg-success-tint fhint:px-2.25 fhint:py-0.5 fhint:text-[11.5px] fhint:font-bold fhint:text-success">
+            <span
+              className={cn(
+                tag,
+                tagTones.ok,
+                "fhint:inline-flex fhint:items-center fhint:gap-1",
+              )}
+            >
               <CheckIcon aria-hidden="true" className="fhint:size-3" />
               {__("Replied", "foundhint-local-seo")}
             </span>

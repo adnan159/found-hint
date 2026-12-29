@@ -10,10 +10,18 @@ export const WIDE_FIELDS = [
   "social",
   "images",
   "areas_served",
+  "knows_about",
 ];
 
 /** The price ranges schema.org's `priceRange` is usually given as. */
-export const PRICE_RANGES = ["$", "$$", "$$$", "$$$$"];
+const PRICE_RANGES = ["$", "$$", "$$$", "$$$$"];
+
+/** Their options; a saved value outside the usual ranges stays choosable. */
+export const priceOptions = (value) =>
+  (value && !PRICE_RANGES.includes(value)
+    ? [...PRICE_RANGES, value]
+    : PRICE_RANGES
+  ).map((range) => [range, range]);
 
 /**
  * Where a field's value stands.

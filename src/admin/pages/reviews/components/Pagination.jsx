@@ -1,3 +1,4 @@
+import { selectLook } from "@/lib/fieldStyles";
 import { useId } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { cn } from "cn";
@@ -46,7 +47,7 @@ export function Pagination({ page, pages, perPage, onPage, onPerPage, label }) {
           onChange={(event) => onPerPage(Number(event.target.value))}
           // WordPress draws a select's arrow inside it, on the right; the
           // small input's tight padding would put the number under it.
-          className={cn(smallInput, "fhint:min-w-[68px] fhint:pr-7!")}
+          className={cn(smallInput, selectLook, "fhint:min-w-17")}
         >
           {PER_PAGE_OPTIONS.map((size) => (
             <option key={size} value={size}>
@@ -89,7 +90,7 @@ export function Pagination({ page, pages, perPage, onPage, onPerPage, label }) {
                     n,
                   )}
                   className={cn(
-                    "fhint:grid fhint:h-[30px] fhint:min-w-[30px] fhint:cursor-pointer fhint:place-items-center fhint:border fhint:px-2 fhint:text-sm fhint:font-extrabold",
+                    "fhint:grid fhint:h-7.5 fhint:min-w-7.5 fhint:cursor-pointer fhint:place-items-center fhint:border fhint:px-2 fhint:text-sm fhint:font-extrabold",
                     n === page
                       ? "fhint:border-foreground fhint:bg-foreground fhint:text-background"
                       : "fhint:border-input fhint:bg-card fhint:text-foreground fhint:hover:bg-muted",

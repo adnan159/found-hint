@@ -1,11 +1,11 @@
 import RequestError from "@/components/RequestError";
-import { Skeleton } from "@/components/ui/skeleton";
 import useSelectedLocation from "@/hooks/useSelectedLocation";
 import { hasPro } from "@/lib/pro";
 import {
   useGetBusinessSchemaQuery,
   useGetSchemaStateQuery,
 } from "@/store/api/schemaManagerApi";
+import SchemaSkeleton from "./shared/SchemaSkeleton";
 import SettingsTab from "./settings/SettingsTab";
 import ConnectGoogleNotice from "./page/ConnectGoogleNotice";
 import SchemaHeader from "./page/SchemaHeader";
@@ -22,7 +22,7 @@ import { tabSummaries } from "../lib/tabSummaries";
  * The Schema Manager, served by FoundHint Premium.
  *
  * Six tabs: Organization, LocalBusiness, Location, Service, Website
- * structure, Settings — each schema tab with its own on/off switch. Until
+ * structure, Settings — each schema tab turned on or off from inside it. Until
  * Google is connected there is nothing to set up but "Who publishes it".
  *
  * This file wires the page together; the parts live in `hooks/` (open tab,
@@ -62,6 +62,8 @@ export function SchemaManager() {
   const { toggle, switching } = useTabSwitch({ tab, guard: unsaved.guard });
 
   const loading = !state || !business;
+  // The error above says why; nothing more is on its way.
+  const failed = Boolean(stateError ?? businessError);
   const connectFirst = state && !state.connected;
 
   return (
@@ -87,11 +89,18 @@ export function SchemaManager() {
             dirty={unsaved.dirty}
             enabled={state?.enabled}
             onPick={(key) => (key === tab ? null : unsaved.pickTab(key))}
-            onToggle={toggle}
           />
 
           {loading ? (
-            <Skeleton className="fhint:h-[60vh] fhint:w-full" />
+            failed ? null : (
+              <SchemaSkeleton
+                shape={
+                  ["organization", "localbusiness"].includes(tab)
+                    ? "form"
+                    : "list"
+                }
+              />
+            )
           ) : (
             <TabPanel
               tab={tab}

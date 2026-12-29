@@ -33,7 +33,7 @@ export function PostFailedNote({ post }) {
       role="alert"
       className="fhint:mt-1 fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:bg-destructive-tint fhint:px-3.5 fhint:py-2.5 fhint:text-sm fhint:text-destructive"
     >
-      <span className="fhint:min-w-0 fhint:flex-1">
+      <span className="fhint:min-w-0 fhint:grow fhint:basis-48">
         {post.status === "rejected"
           ? __(
               "Google rejected this post after checking it.",

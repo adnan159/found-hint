@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { toast } from "sonner";
 import { help } from "@/pages/profile/styles";
-import ReviewsDialog from "@/pages/reviews/components/ReviewsDialog";
+import DialogFrame from "@/components/DialogFrame";
 import { dialogButton, primaryAction } from "@/pages/reviews/styles";
 import { cronLine } from "@/lib/cron";
 
@@ -32,7 +32,7 @@ export function CronGuide({ state, onClose }) {
   };
 
   return (
-    <ReviewsDialog
+    <DialogFrame
       title={__("Make background tasks run on time", "foundhint-local-seo")}
       description={__(
         "How to set up a cron job for FoundHint.",
@@ -107,7 +107,7 @@ export function CronGuide({ state, onClose }) {
         </span>
         <code className={code}>{"define( 'DISABLE_WP_CRON', true );"}</code>
       </div>
-    </ReviewsDialog>
+    </DialogFrame>
   );
 }
 

@@ -1,21 +1,45 @@
 import { useId, useState } from "react";
 import { __, _n, sprintf } from "@wordpress/i18n";
+import { StoreIcon } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "cn";
 import { fieldErrors } from "@/lib/errors";
 import { useSetMainBusinessMutation } from "@/store/api/schemaManagerApi";
 import PanelHeading from "../shared/PanelHeading";
+import HeadOfficeFields from "../shared/HeadOfficeFields";
+import OptionCard from "../shared/OptionCard";
 import {
-  card,
-  fieldError,
-  input,
-  label,
+  BADGES,
   muted,
   panel,
+  pill,
   primaryAction,
+  sectionTitle,
 } from "../styles";
 
 const MANUAL = "manual";
+
+/** "Gulshan · ★ 4.8 (120 reviews)": what tells two profiles apart. */
+function candidateLine(option) {
+  return [
+    option.area,
+    option.rating
+      ? sprintf(
+          /* translators: 1: average rating, 2: number of reviews. */
+          _n(
+            "★ %1$s (%2$d review)",
+            "★ %1$s (%2$d reviews)",
+            option.reviews,
+            "foundhint-local-seo",
+          ),
+          option.rating,
+          option.reviews,
+        )
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
 
 /**
  * "Choose your main business" — asked on the Main business tab before its
@@ -76,34 +100,6 @@ export function MainBusinessPicker({ main, locked }) {
     }
   };
 
-  const field = (key, text, placeholder, required = false) => (
-    <div className="fhint:grid fhint:content-start fhint:gap-1.5">
-      <label htmlFor={`${ids}-${key}`} className={label}>
-        {text}
-        {required ? (
-          <span className="fhint:ml-1.5 fhint:text-[11px] fhint:font-bold fhint:text-destructive">
-            {__("Required", "foundhint-local-seo")}
-          </span>
-        ) : null}
-      </label>
-      <input
-        id={`${ids}-${key}`}
-        value={manual[key]}
-        onChange={(event) =>
-          setManual((current) => ({ ...current, [key]: event.target.value }))
-        }
-        placeholder={placeholder}
-        aria-invalid={Boolean(errors[key])}
-        className={input(errors[key] ? "missing" : "open")}
-      />
-      {errors[key] ? (
-        <span role="alert" className={fieldError}>
-          {errors[key]}
-        </span>
-      ) : null}
-    </div>
-  );
-
   return (
     <section
       aria-labelledby={`${ids}-title`}
@@ -111,7 +107,8 @@ export function MainBusinessPicker({ main, locked }) {
     >
       <PanelHeading
         id={`${ids}-title`}
-        title={__("Main business schema", "foundhint-local-seo")}
+        icon={StoreIcon}
+        title={__("Main business", "foundhint-local-seo")}
         description={sprintf(
           /* translators: %d: Google profiles connected. */
           _n(
@@ -126,7 +123,7 @@ export function MainBusinessPicker({ main, locked }) {
 
       <div className="fhint:grid fhint:gap-4 fhint:px-5 fhint:py-5">
         <div className="fhint:grid fhint:gap-1">
-          <strong className="fhint:text-[15px]">
+          <strong className={sectionTitle}>
             {__("Choose your main business", "foundhint-local-seo")}
           </strong>
           <span className={muted}>
@@ -143,96 +140,49 @@ export function MainBusinessPicker({ main, locked }) {
           className="fhint:grid fhint:gap-2"
         >
           {candidates.map((option) => (
-            <label
+            <OptionCard
               key={option.id}
-              className={cn(card(choice === option.id), "fhint:items-start")}
-            >
-              <input
-                type="radio"
-                name={`${ids}-main`}
-                checked={choice === option.id}
-                disabled={locked}
-                onChange={() => setChoice(option.id)}
-                className="fhint:mt-[3px] fhint:accent-primary"
-              />
-              <span className="fhint:grid fhint:gap-0.5">
-                <span className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-1.5 fhint:text-sm">
-                  <strong>{option.name}</strong>
-                  {option.area ? (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>{option.area}</span>
-                    </>
-                  ) : null}
-                  {option.rating ? (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>
-                        {sprintf(
-                          /* translators: 1: average rating, 2: number of reviews. */
-                          _n(
-                            "★ %1$s (%2$d review)",
-                            "★ %1$s (%2$d reviews)",
-                            option.reviews,
-                            "foundhint-local-seo",
-                          ),
-                          option.rating,
-                          option.reviews,
-                        )}
-                      </span>
-                    </>
-                  ) : null}
-                </span>
-                {option.suggested ? (
-                  <span className="fhint:text-[12px] fhint:font-bold fhint:text-success">
-                    {__(
-                      "Suggested: website and address match your site",
-                      "foundhint-local-seo",
-                    )}
-                  </span>
-                ) : null}
-              </span>
-            </label>
-          ))}
-
-          <label className={cn(card(isManual), "fhint:items-start")}>
-            <input
-              type="radio"
               name={`${ids}-main`}
-              checked={isManual}
+              checked={choice === option.id}
               disabled={locked}
-              onChange={() => setChoice(MANUAL)}
-              className="fhint:mt-[3px] fhint:accent-primary"
+              onPick={() => setChoice(option.id)}
+              title={option.name}
+              tag={
+                option.suggested ? (
+                  <span className={cn(pill, BADGES.recommended)}>
+                    {__("Suggested", "foundhint-local-seo")}
+                  </span>
+                ) : null
+              }
+              detail={candidateLine(option)}
+              body={
+                option.suggested
+                  ? __(
+                      "Its website and address match your site.",
+                      "foundhint-local-seo",
+                    )
+                  : ""
+              }
             />
-            <span className="fhint:text-sm fhint:font-bold">
-              {__(
-                "My head office isn't on Google — enter details manually",
-                "foundhint-local-seo",
-              )}
-            </span>
-          </label>
-
-          {isManual ? (
-            <div className="fhint:grid fhint:grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] fhint:gap-4 fhint:border fhint:border-border fhint:px-4 fhint:py-4">
-              {field(
-                "name",
-                __("Head office name", "foundhint-local-seo"),
-                __("e.g. Smile Dental Ltd.", "foundhint-local-seo"),
-                true,
-              )}
-              {field(
-                "address",
-                __("Address", "foundhint-local-seo"),
-                __("Street, city", "foundhint-local-seo"),
-              )}
-              {field(
-                "website",
-                __("Website", "foundhint-local-seo"),
-                "https://",
-              )}
-            </div>
-          ) : null}
+          ))}
+          <OptionCard
+            name={`${ids}-main`}
+            checked={isManual}
+            disabled={locked}
+            onPick={() => setChoice(MANUAL)}
+            title={__("My head office isn't on Google", "foundhint-local-seo")}
+            body={__("Enter its details by hand.", "foundhint-local-seo")}
+          />
         </div>
+
+        {isManual ? (
+          <HeadOfficeFields
+            head={manual}
+            setHead={setManual}
+            errors={errors}
+            disabled={locked}
+          />
+        ) : null}
 
         <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border-t fhint:border-t-border fhint:pt-4">
           <span className={cn(muted, "fhint:flex-[1_1_260px]")}>
@@ -250,7 +200,7 @@ export function MainBusinessPicker({ main, locked }) {
             type="button"
             onClick={onContinue}
             disabled={disabled}
-            className={cn(primaryAction, "fhint:disabled:opacity-50")}
+            className={primaryAction}
           >
             {setState.isLoading
               ? __("Saving…", "foundhint-local-seo")

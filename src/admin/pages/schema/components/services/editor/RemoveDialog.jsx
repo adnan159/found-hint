@@ -16,14 +16,14 @@ export function RemoveDialog({ open, name, removing, onOpenChange, onRemove }) {
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>
+          <AlertDialogTitle className="fhint:m-0 fhint:font-bold">
             {sprintf(
               /* translators: %s: service name. */
               __("Remove %s?", "foundhint-local-seo"),
               name,
             )}
           </AlertDialogTitle>
-          <AlertDialogDescription>
+          <AlertDialogDescription className="fhint:m-0">
             {__(
               "The service is removed from FoundHint, including your profile's service list, and its schema stops printing. To keep it but hide it from your site, switch it off instead.",
               "foundhint-local-seo",

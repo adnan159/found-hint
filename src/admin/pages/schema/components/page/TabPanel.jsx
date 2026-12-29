@@ -1,4 +1,3 @@
-import { Skeleton } from "@/components/ui/skeleton";
 import { LOCKED_COPY } from "../../lib/lockedCopy";
 import { SAMPLE_SCHEMA } from "../../lib/sample";
 import { lockedBusinessState } from "../../lib/schema";
@@ -7,15 +6,17 @@ import MainBusinessPicker from "../business/MainBusinessPicker";
 import ComingSoonTab from "./ComingSoonTab";
 import SampleRows from "./SampleRows";
 import OffPanel from "./OffPanel";
+import OnBar from "./OnBar";
 import LocationTab from "../locations/LocationTab";
 import ServiceTab from "../services/ServiceTab";
 import { TABS } from "./TabBar";
+import SchemaSkeleton from "../shared/SchemaSkeleton";
 import OutputSettings from "../settings/OutputSettings";
 import SettingsTab from "../settings/SettingsTab";
 import WebsiteTab from "../website/WebsiteTab";
 
 /**
- * The open tab: its form, or — switched off — only the off panel, with the
+ * The open tab: its form under a bar that turns it off, or — switched off — only the off panel, with the
  * button that turns it back on. Its saved details are kept either way.
  *
  * Live when Premium serves the tab; without Premium, read-only and filled
@@ -49,7 +50,18 @@ export function TabPanel(props) {
     );
   }
 
-  return <TabContent {...props} />;
+  return (
+    <>
+      {props.enabled?.[props.tab] ? (
+        <OnBar
+          tab={props.tab}
+          busy={props.switching}
+          onTurnOff={() => props.onToggle?.(props.tab, false)}
+        />
+      ) : null}
+      <TabContent {...props} />
+    </>
+  );
 }
 
 function TabContent({
@@ -92,7 +104,7 @@ function TabContent({
         {...editing}
       />
     ) : (
-      <Skeleton className="fhint:h-[60vh] fhint:w-full" />
+      <SchemaSkeleton />
     );
   }
 
@@ -106,6 +118,7 @@ function TabContent({
         onOpenMain={onOpenMain}
         syncedAt={syncedAt}
         state={branches.state}
+        loading={branches.loading}
         locked={!plan.locations}
         {...editing}
       />

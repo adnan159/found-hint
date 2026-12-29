@@ -75,7 +75,7 @@ export function LocationSwitcher({ entries, location, onSwitch, busy }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="fhint:w-[320px] fhint:rounded-none"
+        className="fhint:w-80 fhint:rounded-none"
       >
         <DropdownMenuGroup>
           <DropdownMenuLabel>

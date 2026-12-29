@@ -16,14 +16,14 @@ export function KindSwitch({ mode, onChange }) {
       aria-checked={mode === key}
       onClick={() => onChange(key)}
       className={cn(
-        "fhint:inline-flex fhint:h-12 fhint:flex-1 fhint:cursor-pointer fhint:items-center fhint:justify-center fhint:gap-2 fhint:rounded-full fhint:border-0 fhint:text-[15px] fhint:font-extrabold",
+        "fhint:inline-flex fhint:h-8.5 fhint:flex-1 fhint:cursor-pointer fhint:items-center fhint:justify-center fhint:gap-2 fhint:rounded-full fhint:border-0 fhint:text-sm fhint:font-bold",
         mode === key
-          ? "fhint:bg-card fhint:text-foreground fhint:shadow-[0_1px_4px_rgba(45,43,43,0.18)]"
+          ? "fhint:bg-card fhint:text-foreground fhint:shadow-sm"
           : "fhint:bg-transparent fhint:text-muted-strong",
         focus,
       )}
     >
-      <Icon aria-hidden="true" className="fhint:size-4" />
+      <Icon aria-hidden="true" className="fhint:size-3.5" />
       {text}
     </button>
   );
@@ -32,7 +32,7 @@ export function KindSwitch({ mode, onChange }) {
     <div
       role="radiogroup"
       aria-label={__("Kind of service", "foundhint-local-seo")}
-      className="fhint:flex fhint:gap-1 fhint:rounded-full fhint:bg-background fhint:p-1"
+      className="fhint:flex fhint:gap-1 fhint:rounded-full fhint:bg-muted fhint:p-1"
     >
       {tab("custom", PencilIcon, __("Custom name", "foundhint-local-seo"))}
       {tab("google", LinkIcon, __("Google service", "foundhint-local-seo"))}

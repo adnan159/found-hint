@@ -42,7 +42,7 @@ export function HoursGrid({ hours }) {
         return (
           <div
             key={day.day_name}
-            className="fhint:-mr-px fhint:-mb-px fhint:grid fhint:min-w-0 fhint:gap-0.5 fhint:border-r fhint:border-b fhint:border-border fhint:px-[11px] fhint:py-2"
+            className="fhint:-mr-px fhint:-mb-px fhint:grid fhint:min-w-0 fhint:gap-0.5 fhint:border-r fhint:border-b fhint:border-border fhint:px-2.75 fhint:py-2"
           >
             <dt className="fhint:text-sm fhint:text-muted-strong">
               {day.day_name}

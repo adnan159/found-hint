@@ -26,7 +26,7 @@ export function CustomerActivity() {
   return (
     <Panel
       icon={ActivityIcon}
-      title={__("Customer Activity", "foundhint-local-seo")}
+      title={__("Customer activity", "foundhint-local-seo")}
       actions={
         ready ? (
           <RangePicker

@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { errorText } from "@/pages/profile/styles";
 import { TEMPLATE_LIMIT } from "../lib/templates";
-import ReviewsDialog from "./ReviewsDialog";
+import DialogFrame from "@/components/DialogFrame";
 import SoonTag from "@/components/SoonTag";
 import TemplateFields from "./templates/TemplateFields";
 import DialogFooter from "./templates/DialogFooter";
@@ -75,7 +75,7 @@ export function TemplateDialog({
   };
 
   return (
-    <ReviewsDialog
+    <DialogFrame
       title={
         template
           ? __("Edit template", "foundhint-local-seo")
@@ -125,7 +125,7 @@ export function TemplateDialog({
         </p>
       ) : null}
       <TemplateFields form={form} setForm={setForm} errors={errors} />
-    </ReviewsDialog>
+    </DialogFrame>
   );
 }
 

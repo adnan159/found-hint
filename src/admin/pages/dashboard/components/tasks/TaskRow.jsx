@@ -1,11 +1,9 @@
+import { softAction } from "@/lib/panelStyles";
 import { __, sprintf } from "@wordpress/i18n";
 import { Link } from "react-router";
 import { cn } from "cn";
 import { describeTask } from "../../lib/tasks";
 import TaskMenu from "./TaskMenu";
-
-const action =
-  "fhint:inline-flex fhint:items-center fhint:justify-center fhint:flex-none fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:bg-notice fhint:px-3 fhint:min-h-8.5 fhint:py-1.25 fhint:text-[12px] fhint:font-bold fhint:text-link-accent! fhint:no-underline fhint:hover:underline fhint:focus-visible:outline-2 fhint:focus-visible:outline-ring";
 
 /**
  * One task: a priority dot (with its word for screen readers), what to do
@@ -33,7 +31,7 @@ export function TaskRow({ task, onReply, onChoose, focusAfter }) {
         aria-hidden="true"
         className={cn(
           "fhint:mt-1.5 fhint:size-2 fhint:flex-none fhint:rounded-full",
-          high ? "fhint:bg-destructive" : "fhint:bg-[#B26A00]",
+          high ? "fhint:bg-destructive" : "fhint:bg-band-fair",
         )}
       />
       <span className="fhint:sr-only">
@@ -42,9 +40,9 @@ export function TaskRow({ task, onReply, onChoose, focusAfter }) {
           : __("Medium priority:", "foundhint-local-seo")}
       </span>
       <div className="fhint:grid fhint:min-w-0 fhint:flex-1 fhint:gap-0.5">
-        <strong className="fhint:text-[13.5px]">{text.title}</strong>
+        <strong className="fhint:text-sm">{text.title}</strong>
         {text.detail ? (
-          <span className="fhint:text-[12.5px] fhint:text-muted-strong">
+          <span className="fhint:text-sm fhint:text-muted-strong">
             {text.detail}
           </span>
         ) : null}
@@ -53,13 +51,13 @@ export function TaskRow({ task, onReply, onChoose, focusAfter }) {
         <button
           type="button"
           aria-label={name}
-          className={action}
+          className={softAction}
           onClick={() => onReply(text.action.reply)}
         >
           {text.label}
         </button>
       ) : (
-        <Link to={text.action.to} aria-label={name} className={action}>
+        <Link to={text.action.to} aria-label={name} className={softAction}>
           {text.label}
         </Link>
       )}

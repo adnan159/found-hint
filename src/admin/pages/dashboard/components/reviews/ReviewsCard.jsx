@@ -1,9 +1,9 @@
+import ActionButton from "@/components/ActionButton";
 import { useState } from "react";
 import { __ } from "@wordpress/i18n";
 import { ArrowRightIcon, MessageSquareIcon } from "lucide-react";
 import { Link } from "react-router";
 import Panel from "@/components/Panel";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import ReplyDialog from "@/pages/reviews/components/ReplyDialog";
 import CardError from "../CardError";
@@ -11,7 +11,6 @@ import { replyContext } from "../../lib/reviews";
 import LatestReview from "./LatestReview";
 import ReviewStats from "./ReviewStats";
 import ReviewsPerMonth from "./ReviewsPerMonth";
-import PillButton from "../PillButton";
 
 /**
  * This location's Google reviews at a glance (`App\Dashboard\ReviewSummary`):
@@ -38,10 +37,10 @@ export function ReviewsCard({ reviews, isLoading, isError, onRetry }) {
       title={__("Reviews", "foundhint-local-seo")}
       actions={
         linked ? (
-          <PillButton render={<Link to="/reviews" />}>
+          <ActionButton variant="outline" render={<Link to="/reviews" />}>
             {__("All Reviews", "foundhint-local-seo")}
-            <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
-          </PillButton>
+            <ArrowRightIcon className="fhint:size-3.5" aria-hidden="true" />
+          </ActionButton>
         ) : null
       }
     >
@@ -71,7 +70,7 @@ export function ReviewsCard({ reviews, isLoading, isError, onRetry }) {
               ))}
             </ul>
           ) : (
-            <p className="fhint:m-0 fhint:text-[13px] fhint:text-muted-strong">
+            <p className="fhint:m-0 fhint:text-sm fhint:text-muted-strong">
               {__("No reviews on this listing yet.", "foundhint-local-seo")}
             </p>
           )}
@@ -94,20 +93,19 @@ export function ReviewsCard({ reviews, isLoading, isError, onRetry }) {
 function NotLinked() {
   return (
     <div className="fhint:grid fhint:gap-3">
-      <p className="fhint:m-0 fhint:text-[13.5px] fhint:text-muted-strong">
+      <p className="fhint:m-0 fhint:text-sm fhint:text-muted-strong">
         {__(
           "Reviews come from this location's Google Business Profile. Connect Google and link this location to see its reviews here and reply to them.",
           "foundhint-local-seo",
         )}
       </p>
-      <Button
+      <ActionButton
         variant="outline"
-        size="sm"
         render={<Link to="/google" />}
-        className="fhint:justify-self-start fhint:text-foreground!"
+        className="fhint:justify-self-start"
       >
         {__("Go to Google Settings", "foundhint-local-seo")}
-      </Button>
+      </ActionButton>
     </div>
   );
 }

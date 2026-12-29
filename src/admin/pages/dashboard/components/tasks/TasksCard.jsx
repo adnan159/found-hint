@@ -53,7 +53,7 @@ export function TasksCard({ reply }) {
   };
 
   return (
-    <Panel icon={ListTodoIcon} title={__("To-Do", "foundhint-local-seo")}>
+    <Panel icon={ListTodoIcon} title={__("To-do", "foundhint-local-seo")}>
       <p aria-live="polite" className="fhint:sr-only">
         {notice}
       </p>

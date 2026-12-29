@@ -51,7 +51,7 @@ export function ExtraCategoriesField({ model, onChange, errors, max }) {
         {extra.map((category) => (
           <span
             key={category.id}
-            className="fhint:inline-flex fhint:items-center fhint:gap-[7px] fhint:rounded-full fhint:border fhint:border-border fhint:bg-background fhint:py-[5px] fhint:pr-2 fhint:pl-3 fhint:text-sm fhint:font-semibold"
+            className="fhint:inline-flex fhint:items-center fhint:gap-1.75 fhint:rounded-full fhint:border fhint:border-border fhint:bg-background fhint:py-1.25 fhint:pr-2 fhint:pl-3 fhint:text-sm fhint:font-semibold"
           >
             {category.name}
             <button

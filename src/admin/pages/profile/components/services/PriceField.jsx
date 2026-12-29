@@ -1,3 +1,4 @@
+import { selectLook } from "@/lib/fieldStyles";
 import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
 import FieldHint from "./FieldHint";
@@ -27,7 +28,7 @@ export function PriceField({ id, price, currency, onPrice, onCurrency }) {
     : [[currency, ""], ...CURRENCIES];
 
   return (
-    <div className="fhint:grid fhint:gap-2.5">
+    <div className="fhint:grid fhint:gap-1.5">
       <div className="fhint:flex fhint:items-center fhint:gap-2">
         <label htmlFor={`${id}-price`} className={fieldLabel}>
           {__("Price", "foundhint-local-seo")}
@@ -49,7 +50,8 @@ export function PriceField({ id, price, currency, onPrice, onCurrency }) {
           aria-label={__("Currency", "foundhint-local-seo")}
           className={cn(
             fieldControl,
-            "fhint:w-[130px] fhint:flex-none fhint:border-r-0 fhint:bg-muted",
+            selectLook,
+            "fhint:w-32.5 fhint:flex-none fhint:border-r-0",
           )}
         >
           {currencies.map(([code, sign]) => (

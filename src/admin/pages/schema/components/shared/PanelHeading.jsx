@@ -27,10 +27,20 @@ export function Counter({ counter }) {
  * @param {string}  props.id            The title's id.
  * @param {string}  props.title
  * @param {string}  [props.description]
+ * @param {import('react').ElementType} [props.icon]  Before the title.
+ * @param {import('react').ReactNode}   [props.aside] On the right.
  * @param {Object}  [props.counter]     `{ from_google, total }`.
  * @param {boolean} [props.srOnly]      Show the title to screen readers only.
  */
-export function PanelHeading({ id, title, description, counter, srOnly }) {
+export function PanelHeading({
+  id,
+  title,
+  description,
+  icon: Icon,
+  aside,
+  counter,
+  srOnly,
+}) {
   if (srOnly) {
     return (
       <>
@@ -48,13 +58,22 @@ export function PanelHeading({ id, title, description, counter, srOnly }) {
 
   return (
     <div className={panelHeader}>
-      <span className="fhint:grid fhint:min-w-0 fhint:flex-[1_1_260px] fhint:gap-1">
+      {Icon ? (
+        <span
+          aria-hidden="true"
+          className="fhint:grid fhint:size-5.5 fhint:flex-none fhint:place-items-center fhint:text-muted-strong"
+        >
+          <Icon className="fhint:size-4" />
+        </span>
+      ) : null}
+      <span className="fhint:grid fhint:min-w-0 fhint:flex-[1_1_220px] fhint:gap-1">
         <h2 id={id} className={panelTitle}>
           {title}
         </h2>
         {description ? <span className={muted}>{description}</span> : null}
       </span>
       {counter ? <Counter counter={counter} /> : null}
+      {aside}
     </div>
   );
 }

@@ -48,7 +48,7 @@ export function PhotoField({
               src={value}
               alt={__("The chosen photo", "foundhint-local-seo")}
               referrerPolicy="no-referrer"
-              className="fhint:size-full fhint:min-h-20 fhint:rounded-[12px] fhint:border fhint:border-border fhint:object-cover"
+              className="fhint:size-full fhint:min-h-20 fhint:border fhint:border-border fhint:object-cover"
             />
             <button
               type="button"

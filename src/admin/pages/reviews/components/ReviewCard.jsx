@@ -92,7 +92,7 @@ export function ReviewCard({ review, onReply, auto = false }) {
         name,
       )}
       className={cn(
-        "fhint:grid fhint:gap-3 fhint:px-[22px] fhint:py-5",
+        "fhint:grid fhint:gap-3 fhint:px-5.5 fhint:py-5",
         removed && "fhint:bg-muted/40",
       )}
     >
@@ -148,8 +148,8 @@ export function ReviewCard({ review, onReply, auto = false }) {
         <ReviewPhotos photos={review.photos} name={name} />
 
         {replied ? (
-          <div className="fhint:grid fhint:gap-1.5 fhint:bg-[#faf6f4] fhint:px-3.5 fhint:py-3">
-            <div className="fhint:flex fhint:items-center fhint:gap-2">
+          <div className="fhint:grid fhint:gap-1.5 fhint:bg-muted fhint:px-3.5 fhint:py-3">
+            <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2">
               <strong className="fhint:text-sm">
                 {__("Your reply", "foundhint-local-seo")}
               </strong>

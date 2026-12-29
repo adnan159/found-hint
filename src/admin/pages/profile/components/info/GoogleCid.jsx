@@ -23,7 +23,7 @@ export function GoogleCid({ cid, mapped }) {
   };
 
   return (
-    <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border fhint:border-border fhint:bg-muted fhint:px-[15px] fhint:py-[13px]">
+    <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border fhint:border-border fhint:bg-muted fhint:px-3.75 fhint:py-3.25">
       <div className="fhint:min-w-0 fhint:flex-1">
         <strong className="fhint:block fhint:text-sm">
           {__("Google CID", "foundhint-local-seo")}
@@ -46,8 +46,8 @@ export function GoogleCid({ cid, mapped }) {
         </span>
       </div>
       {cid ? (
-        <span className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-[7px]">
-          <code className="fhint:border fhint:border-border fhint:bg-card fhint:px-2.5 fhint:py-[7px] fhint:font-mono fhint:text-[12.5px]">
+        <span className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-1.75">
+          <code className="fhint:border fhint:border-border fhint:bg-card fhint:px-2.5 fhint:py-1.75 fhint:font-mono fhint:text-[12.5px]">
             {cid}
           </code>
           <button type="button" onClick={copyCid} className={quietButton}>

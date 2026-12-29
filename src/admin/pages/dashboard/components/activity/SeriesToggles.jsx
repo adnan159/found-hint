@@ -30,7 +30,7 @@ export function SeriesToggles({ hidden, onToggle }) {
             aria-pressed={on}
             onClick={() => onToggle(series.key)}
             className={cn(
-              "fhint:inline-flex fhint:h-8.5 fhint:cursor-pointer fhint:items-center fhint:gap-2 fhint:rounded-full fhint:border fhint:py-0 fhint:pr-3.5 fhint:pl-2 fhint:text-[12.5px] fhint:leading-none fhint:font-bold fhint:whitespace-nowrap fhint:capitalize fhint:transition-colors",
+              "fhint:inline-flex fhint:h-8.5 fhint:cursor-pointer fhint:items-center fhint:gap-2 fhint:rounded-full fhint:border fhint:py-0 fhint:pr-3.5 fhint:pl-2 fhint:text-[12.5px] fhint:leading-none fhint:font-bold fhint:whitespace-nowrap fhint:transition-colors",
               "fhint:focus-visible:outline-2 fhint:focus-visible:outline-offset-2 fhint:focus-visible:outline-ring",
               on
                 ? "fhint:border-input fhint:bg-card fhint:text-foreground fhint:hover:bg-muted"

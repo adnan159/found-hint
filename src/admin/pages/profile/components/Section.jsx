@@ -1,6 +1,13 @@
 import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
-import { chip, primaryButton, quietButton, tagTones } from "../styles";
+import {
+  dialogButton,
+  panel,
+  panelHeader,
+  panelTitle,
+  primaryAction,
+} from "@/lib/panelStyles";
+import { chip, tagTones } from "../styles";
 
 /**
  * The card inside one tab of the profile.
@@ -54,19 +61,21 @@ export function Section({
     <section
       id={`profile-${id}`}
       aria-labelledby={`profile-${id}-title`}
-      className="fhint:border fhint:border-border fhint:bg-card"
+      className={panel}
     >
-      <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border-b-2 fhint:border-b-border fhint:px-[22px] fhint:py-[18px] fhint:text-foreground">
+      <div
+        className={cn(
+          panelHeader,
+          "fhint:box-border fhint:min-h-16 fhint:py-2",
+        )}
+      >
         <span
           aria-hidden="true"
-          className="fhint:grid fhint:size-[22px] fhint:flex-none fhint:place-items-center fhint:text-muted-strong"
+          className="fhint:grid fhint:size-5.5 fhint:flex-none fhint:place-items-center fhint:text-muted-strong"
         >
           <Icon className="fhint:size-4" />
         </span>
-        <h2
-          id={`profile-${id}-title`}
-          className="fhint:m-0 fhint:text-base fhint:font-bold fhint:tracking-[-0.01em]"
-        >
+        <h2 id={`profile-${id}-title`} className={panelTitle}>
           {title}
         </h2>
         {badge ? (
@@ -75,7 +84,7 @@ export function Section({
       </div>
       <div className="fhint:grid fhint:gap-5 fhint:p-5">{children}</div>
       {onSave ? (
-        <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border-t fhint:border-border fhint:px-[22px] fhint:py-3.5">
+        <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border-t fhint:border-border fhint:px-5.5 fhint:py-3.5">
           <span
             aria-live="polite"
             className={cn(
@@ -90,7 +99,7 @@ export function Section({
               type="button"
               onClick={onDiscard}
               disabled={disabled}
-              className={cn(quietButton, "fhint:px-4 fhint:text-sm")}
+              className={dialogButton}
             >
               {__("Discard", "foundhint-local-seo")}
             </button>
@@ -99,7 +108,7 @@ export function Section({
             type="button"
             onClick={onSave}
             disabled={disabled || isSaving || !hasUnsavedChanges}
-            className={cn(primaryButton, "fhint:px-4 fhint:text-sm")}
+            className={primaryAction}
           >
             {saveLabel}
           </button>

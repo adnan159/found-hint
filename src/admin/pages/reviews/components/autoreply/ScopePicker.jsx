@@ -41,7 +41,7 @@ export function ScopePicker({ scope, unanswered, onChange }) {
             aria-checked={scope === value}
             onClick={() => onChange(value)}
             className={cn(
-              "fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:px-3.5 fhint:py-1.75 fhint:text-[13px] fhint:font-bold fhint:whitespace-nowrap",
+              "fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:px-3.5 fhint:py-1.75 fhint:text-sm fhint:font-bold fhint:whitespace-nowrap",
               scope === value
                 ? "fhint:bg-card fhint:text-foreground fhint:shadow-sm"
                 : "fhint:bg-transparent fhint:text-muted-strong",
@@ -52,7 +52,7 @@ export function ScopePicker({ scope, unanswered, onChange }) {
           </button>
         ))}
       </div>
-      <span className="fhint:text-[12.5px] fhint:text-muted-strong">
+      <span className="fhint:text-sm fhint:text-muted-strong">
         {scope === "all"
           ? sprintf(
               /* translators: %d: reviews with no reply yet. */

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { PlusIcon, Trash2Icon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import ActionButton from "@/components/ActionButton";
+import { TextField } from "@/components/FormField";
+import { quietButton } from "@/pages/profile/styles";
 import RequestError from "@/components/RequestError";
 import {
   useCreateServiceMutation,
@@ -47,29 +47,30 @@ export function ServicesStep({ onDone, onBack, onSkip }) {
   };
 
   return (
-    <div className="fhint:flex fhint:flex-col fhint:gap-6">
+    <div className="fhint:flex fhint:flex-col fhint:gap-5">
       <RequestError error={error} />
 
       <form
         onSubmit={add}
         className="fhint:flex fhint:flex-wrap fhint:items-end fhint:gap-2.5"
       >
-        <Field className="fhint:min-w-[260px] fhint:flex-1">
-          <FieldLabel htmlFor="setup-service">
-            {__("Service name", "foundhint-local-seo")}
-          </FieldLabel>
-          <Input
-            id="setup-service"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder={__("Routine check-up", "foundhint-local-seo")}
-            disabled={!canAdd}
-          />
-        </Field>
-        <Button type="submit" disabled={isLoading || !canAdd || !name.trim()}>
+        <TextField
+          id="setup-service"
+          className="fhint:min-w-65 fhint:flex-1"
+          title={__("Service name", "foundhint-local-seo")}
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          placeholder={__("Routine check-up", "foundhint-local-seo")}
+          disabled={!canAdd}
+        />
+        <ActionButton
+          type="submit"
+          disabled={isLoading || !canAdd || !name.trim()}
+          className="fhint:min-h-10.5"
+        >
           <PlusIcon className="fhint:size-3.5" />
-          {__("Add", "foundhint-local-seo")}
-        </Button>
+          {__("Add Service", "foundhint-local-seo")}
+        </ActionButton>
       </form>
 
       {services.length > 0 ? (
@@ -82,11 +83,9 @@ export function ServicesStep({ onDone, onBack, onSkip }) {
               <span className="fhint:text-sm fhint:font-bold">
                 {service.name}
               </span>
-              <Button
+              <button
                 type="button"
-                variant="ghost"
-                size="icon"
-                className="fhint:ml-auto"
+                className={`${quietButton} fhint:ml-auto`}
                 aria-label={sprintf(
                   /* translators: %s: service name. */
                   __("Remove %s", "foundhint-local-seo"),
@@ -94,8 +93,8 @@ export function ServicesStep({ onDone, onBack, onSkip }) {
                 )}
                 onClick={() => deleteService(service.id)}
               >
-                <Trash2Icon />
-              </Button>
+                <Trash2Icon aria-hidden="true" className="fhint:size-3.5" />
+              </button>
             </li>
           ))}
         </ul>

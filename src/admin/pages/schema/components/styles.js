@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { textInput } from "@/lib/fieldStyles";
+import { selectLook, textInput } from "@/lib/fieldStyles";
 import {
   chip as headerChip,
   errorText,
@@ -28,7 +28,7 @@ export const panel = "fhint:border fhint:border-border fhint:bg-card";
 
 /** A panel's heading row, closed by the profile's heavier 2px rule. */
 export const panelHeader =
-  "fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border-b-2 fhint:border-b-border fhint:px-[22px] fhint:py-[18px] fhint:text-foreground";
+  "fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border-b-2 fhint:border-b-border fhint:px-5.5 fhint:py-4.5 fhint:text-foreground";
 
 /** A panel's title: the profile section's. */
 export const panelTitle =
@@ -41,12 +41,12 @@ export const panelChip = cn(headerChip, tagTones.accent);
  * The type scale, largest first:
  *
  *   panelTitle   16px bold     a card's title: "Address" (the profile's)
- *   sectionTitle 15px bold     a numbered step inside a card: "01 Location page"
+ *   sectionTitle 15px bold     a question inside a card: "Add schema to"
  *   groupHead    11.5px CAPS   a small run of items inside a card
  *   label        14px bold     one field: "City" (the profile's)
  */
 
-/** A numbered section's title inside a panel: "01 Location page". */
+/** A question's title inside a panel: "Add organization schema to". */
 export const sectionTitle =
   "fhint:m-0 fhint:text-[15px] fhint:leading-snug fhint:font-bold fhint:text-foreground";
 
@@ -103,10 +103,24 @@ export const input = (state) =>
     state === "missing" && "fhint:border-destructive",
   );
 
+/** A dropdown with the look of an open text field. */
+export const select = (state) => cn(input(state), selectLook);
+
+/**
+ * One field of a `fieldGrid`: its label row, control and notes share the
+ * grid's rows with the field beside it, so two inputs stay level when one
+ * label wraps.
+ */
+export const fieldCell =
+  "fhint:row-span-3 fhint:grid fhint:min-w-0 fhint:grid-rows-subgrid fhint:gap-y-1.5";
+
+/** Fields two to a row; one on phones. */
+export const fieldGrid = "fhint:sm:grid-cols-2";
+
 /** A radio card — chosen: an accent edge on the notice tint. */
 export const card = (on) =>
   cn(
-    "fhint:flex fhint:cursor-pointer fhint:items-start fhint:gap-2.5 fhint:border fhint:px-[13px] fhint:py-[11px]",
+    "fhint:flex fhint:cursor-pointer fhint:items-start fhint:gap-2.5 fhint:border fhint:px-3.25 fhint:py-2.75",
     on
       ? "fhint:border-primary fhint:bg-notice"
       : "fhint:border-border fhint:bg-card",

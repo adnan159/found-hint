@@ -1,3 +1,4 @@
+import { selectLook } from "@/lib/fieldStyles";
 import { useId, useRef } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { cn } from "cn";
@@ -56,7 +57,7 @@ export function TemplateFields({ form, setForm, errors = {} }) {
             value={form.rating}
             aria-describedby={describe("rating")}
             onChange={(event) => set({ rating: Number(event.target.value) })}
-            className={dialogInput}
+            className={cn(dialogInput, selectLook)}
           >
             {[5, 4, 3, 2, 1].map((stars) => (
               <option key={stars} value={stars}>
@@ -79,7 +80,7 @@ export function TemplateFields({ form, setForm, errors = {} }) {
             value={form.kind}
             aria-describedby={describe("kind")}
             onChange={(event) => set({ kind: event.target.value })}
-            className={dialogInput}
+            className={cn(dialogInput, selectLook)}
           >
             <option value="comment">
               {__("Reviews with a comment", "foundhint-local-seo")}

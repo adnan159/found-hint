@@ -26,13 +26,13 @@ export function KpiCard({ series, report }) {
 
   return (
     <div className="fhint:min-w-0 fhint:border fhint:border-border fhint:p-4">
-      <dt className="fhint:text-[13px] fhint:leading-4 fhint:font-medium fhint:text-muted-strong fhint:capitalize">
+      <dt className="fhint:text-sm fhint:leading-4 fhint:font-medium fhint:text-muted-strong">
         {series.label()}
       </dt>
       <dd className="fhint:m-0 fhint:mt-1.5 fhint:text-[30px] fhint:leading-8 fhint:font-bold fhint:tracking-[-0.02em] fhint:tabular-nums">
         {compactNumber(report.totals?.[series.key])}
       </dd>
-      <dd className="fhint:m-0 fhint:mt-1 fhint:text-[12.5px] fhint:leading-4.5 fhint:text-muted-strong">
+      <dd className="fhint:m-0 fhint:mt-1 fhint:text-sm fhint:leading-4.5 fhint:text-muted-strong">
         {chip ? (
           <>
             <span className={cn("fhint:font-bold", TONES[tone])}>

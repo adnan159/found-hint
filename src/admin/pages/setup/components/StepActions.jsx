@@ -1,6 +1,6 @@
 import { __ } from "@wordpress/i18n";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import ActionButton from "@/components/ActionButton";
+import { linkButton } from "@/pages/profile/styles";
 
 /**
  * The controls at the foot of every collecting step.
@@ -12,25 +12,23 @@ import { Spinner } from "@/components/ui/spinner";
 export function StepActions({ isSaving, onBack, onSkip, submitLabel }) {
   return (
     <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2.5 fhint:border-t fhint:border-t-border fhint:pt-5">
-      <Button type="submit" size="lg" disabled={isSaving}>
-        {isSaving ? <Spinner className="fhint:size-3.5" /> : null}
-        {submitLabel || __("Save and Continue", "foundhint-local-seo")}
-      </Button>
-
+      <ActionButton type="submit" disabled={isSaving}>
+        {isSaving
+          ? __("Saving…", "foundhint-local-seo")
+          : submitLabel || __("Save and Continue", "foundhint-local-seo")}
+      </ActionButton>
       {onBack ? (
-        <Button type="button" size="lg" variant="outline" onClick={onBack}>
+        <ActionButton variant="outline" onClick={onBack}>
           {__("Back", "foundhint-local-seo")}
-        </Button>
+        </ActionButton>
       ) : null}
-
-      <Button
+      <button
         type="button"
-        variant="ghost"
-        className="fhint:ml-auto"
         onClick={onSkip}
+        className={`${linkButton} fhint:ml-auto`}
       >
         {__("Skip This Step", "foundhint-local-seo")}
-      </Button>
+      </button>
     </div>
   );
 }

@@ -18,7 +18,7 @@ export function ReviewsPerMonth({ months }) {
     <div className="fhint:border fhint:border-border fhint:p-4">
       <div className="fhint:mb-2 fhint:flex fhint:text-[12.5px]">
         <strong className="fhint:flex-1">
-          {__("Reviews Per Month", "foundhint-local-seo")}
+          {__("Reviews per month", "foundhint-local-seo")}
         </strong>
         <span className="fhint:text-muted-strong">
           {sprintf(

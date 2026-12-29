@@ -1,3 +1,4 @@
+import { XIcon } from "lucide-react";
 import { __, _n, sprintf } from "@wordpress/i18n";
 import { Link } from "react-router";
 import { cn } from "cn";
@@ -35,7 +36,7 @@ export function PendingPhotos({
   onUpload,
 }) {
   return (
-    <div className="fhint:grid fhint:gap-3 fhint:border fhint:border-notice-border fhint:bg-notice fhint:p-[15px]">
+    <div className="fhint:grid fhint:gap-3 fhint:border fhint:border-notice-border fhint:bg-notice fhint:p-3.75">
       <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3">
         <div className="fhint:min-w-0 fhint:flex-1 fhint:text-notice-foreground">
           <strong className="fhint:block fhint:text-sm">
@@ -116,7 +117,7 @@ export function PendingPhotos({
                     focus,
                   )}
                 >
-                  ×
+                  <XIcon aria-hidden="true" className="fhint:size-3.5" />
                 </button>
               </div>
               <span className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-1.5">

@@ -27,7 +27,7 @@ export function InsertDetail({ onInsert }) {
       role="group"
       aria-labelledby={`${id}-insert`}
       aria-describedby={`${id}-insert-help`}
-      className="fhint:grid fhint:gap-2.5 fhint:bg-[#faf6f4] fhint:px-4 fhint:py-3.5"
+      className="fhint:grid fhint:gap-2.5 fhint:bg-muted fhint:px-4 fhint:py-3.5"
     >
       <div className="fhint:flex fhint:flex-wrap fhint:items-baseline fhint:gap-x-2 fhint:gap-y-0.5">
         <span id={`${id}-insert`} className={label}>

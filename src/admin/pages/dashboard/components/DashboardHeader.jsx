@@ -3,8 +3,8 @@ import { PlusIcon, RefreshCwIcon } from "lucide-react";
 import { Link } from "react-router";
 import { cn } from "cn";
 import ScreenTitleBar from "@/components/ScreenTitleBar";
-import { pillButton } from "@/components/location-bar/styles";
-import GoogleStatus from "./GoogleStatus";
+import { pillButton, primaryPill } from "@/components/location-bar/styles";
+import GoogleStatus from "@/components/GoogleStatus";
 import LastUpdated from "./LastUpdated";
 
 /**
@@ -46,7 +46,7 @@ export function DashboardHeader({
       actions={
         isLoading ? null : (
           <>
-            <GoogleStatus status={google?.status} />
+            <GoogleStatus status={google?.status} link />
             <button
               type="button"
               onClick={onRefresh}
@@ -73,13 +73,7 @@ export function DashboardHeader({
               />
               {__("Refresh", "foundhint-local-seo")}
             </button>
-            <Link
-              to="/posts"
-              className={cn(
-                pillButton,
-                "fhint:border-primary fhint:bg-primary fhint:text-primary-foreground! fhint:hover:bg-primary/90",
-              )}
-            >
+            <Link to="/posts" className={primaryPill}>
               <PlusIcon aria-hidden="true" className="fhint:size-3.5" />
               {__("Quick Post", "foundhint-local-seo")}
             </Link>

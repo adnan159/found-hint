@@ -1,7 +1,7 @@
 import { __, sprintf } from "@wordpress/i18n";
 import { cn } from "cn";
 import { focus, help } from "@/pages/profile/styles";
-import ReviewsDialog from "@/pages/reviews/components/ReviewsDialog";
+import DialogFrame from "@/components/DialogFrame";
 import { useGetPostPhotosQuery } from "@/store/api/postsApi";
 import { dialogButton } from "../../styles";
 
@@ -13,13 +13,13 @@ export function GooglePhotoPicker({ locationName, onPick, onClose }) {
   const photos = data?.gallery ?? [];
 
   return (
-    <ReviewsDialog
+    <DialogFrame
       title={__("Your gallery", "foundhint-local-seo")}
       description={__(
         "Choose a photo that is already on your Google profile.",
         "foundhint-local-seo",
       )}
-      width="fhint:sm:max-w-[640px]"
+      width="fhint:sm:max-w-160"
       onClose={onClose}
       note={__(
         "Photos on your Google Business Profile.",
@@ -68,7 +68,7 @@ export function GooglePhotoPicker({ locationName, onPick, onClose }) {
           )}
         </p>
       )}
-    </ReviewsDialog>
+    </DialogFrame>
   );
 }
 

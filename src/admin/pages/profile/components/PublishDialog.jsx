@@ -1,15 +1,10 @@
 import { __, sprintf } from "@wordpress/i18n";
 import { cn } from "cn";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import DialogFrame from "@/components/DialogFrame";
+import { dialogButton, primaryAction } from "@/lib/panelStyles";
 import { Spinner } from "@/components/ui/spinner";
 import { errorMessage } from "@/lib/errors";
-import { errorText, primaryButton, quietButton } from "../styles";
+import { errorText, help } from "../styles";
 import PublishStep from "./publish/PublishStep";
 import SkippedList from "./publish/SkippedList";
 import usePublish from "./publish/usePublish";
@@ -37,87 +32,32 @@ export function PublishDialog({ locationId = 0, onClose, onSent }) {
     checkAgain,
   } = usePublish(locationId, onSent);
 
+  const description = listing?.title
+    ? sprintf(
+        /* translators: %s: the name of a Google Business Profile listing. */
+        __(
+          "What is saved here, compared with your Google listing “%s”.",
+          "foundhint-local-seo",
+        ),
+        listing.title,
+      )
+    : __(
+        "What is saved here, compared with your Google listing.",
+        "foundhint-local-seo",
+      );
+
   return (
-    <Dialog open onOpenChange={(open) => (open || running ? null : onClose())}>
-      <DialogContent className="fhint:max-h-[calc(100vh-4rem)] fhint:overflow-auto fhint:rounded-none fhint:sm:max-w-[560px]">
-        <DialogHeader>
-          <DialogTitle className="fhint:text-[17px] fhint:font-extrabold">
-            {__("Send to Google", "foundhint-local-seo")}
-          </DialogTitle>
-          <DialogDescription>
-            {listing?.title
-              ? sprintf(
-                  /* translators: %s: the name of a Google Business Profile listing. */
-                  __(
-                    "What is saved here, compared with your Google listing “%s”.",
-                    "foundhint-local-seo",
-                  ),
-                  listing.title,
-                )
-              : __(
-                  "What is saved here, compared with your Google listing.",
-                  "foundhint-local-seo",
-                )}
-          </DialogDescription>
-        </DialogHeader>
-
-        <div aria-live="polite" className="fhint:grid fhint:gap-4">
-          {planState.isLoading || planState.isUninitialized ? (
-            <p className="fhint:m-0 fhint:flex fhint:items-center fhint:gap-2 fhint:text-sm">
-              <Spinner />
-              {__("Checking what Google has…", "foundhint-local-seo")}
-            </p>
-          ) : null}
-
-          {planState.isError ? (
-            <p role="alert" className={cn(errorText, "fhint:m-0")}>
-              {errorMessage(planState.error)}
-            </p>
-          ) : null}
-
-          {planState.isSuccess && !steps.length ? (
-            <p className="fhint:m-0 fhint:text-sm fhint:font-semibold">
-              {__(
-                "Google already has everything saved here. There is nothing to send.",
-                "foundhint-local-seo",
-              )}
-            </p>
-          ) : null}
-
-          {planState.isSuccess && steps.length ? (
-            <ol className="fhint:m-0 fhint:grid fhint:list-none fhint:gap-2.5 fhint:p-0">
-              {steps.map((step, index) => (
-                <PublishStep
-                  key={step.id}
-                  step={step}
-                  index={index}
-                  state={progress[step.id]}
-                  failure={failure}
-                />
-              ))}
-            </ol>
-          ) : null}
-
-          {planState.isSuccess && skipped.length ? (
-            <SkippedList skipped={skipped} />
-          ) : null}
-
-          {finished ? (
-            <p className="fhint:m-0 fhint:text-sm fhint:font-bold fhint:text-success">
-              {__(
-                "Sent to Google. It can take a few minutes to show on your listing.",
-                "foundhint-local-seo",
-              )}
-            </p>
-          ) : null}
-        </div>
-
-        <div className="fhint:flex fhint:justify-end fhint:gap-2">
+    <DialogFrame
+      title={__("Send to Google", "foundhint-local-seo")}
+      description={description}
+      onClose={() => (running ? null : onClose())}
+      footer={
+        <>
           <button
             type="button"
             onClick={onClose}
             disabled={running}
-            className={quietButton}
+            className={dialogButton}
           >
             {finished || !steps.length
               ? __("Close", "foundhint-local-seo")
@@ -127,7 +67,7 @@ export function PublishDialog({ locationId = 0, onClose, onSent }) {
             <button
               type="button"
               onClick={checkAgain}
-              className={primaryButton}
+              className={primaryAction}
             >
               {__("Check Again", "foundhint-local-seo")}
             </button>
@@ -137,7 +77,7 @@ export function PublishDialog({ locationId = 0, onClose, onSent }) {
               type="button"
               onClick={send}
               disabled={running}
-              className={primaryButton}
+              className={primaryAction}
             >
               {running
                 ? __("Sending…", "foundhint-local-seo")
@@ -146,9 +86,61 @@ export function PublishDialog({ locationId = 0, onClose, onSent }) {
                   : __("Send to Google", "foundhint-local-seo")}
             </button>
           ) : null}
-        </div>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <p className={cn(help, "fhint:m-0")}>{description}</p>
+      <div aria-live="polite" className="fhint:grid fhint:gap-4">
+        {planState.isLoading || planState.isUninitialized ? (
+          <p className="fhint:m-0 fhint:flex fhint:items-center fhint:gap-2 fhint:text-sm">
+            <Spinner />
+            {__("Checking what Google has…", "foundhint-local-seo")}
+          </p>
+        ) : null}
+
+        {planState.isError ? (
+          <p role="alert" className={cn(errorText, "fhint:m-0")}>
+            {errorMessage(planState.error)}
+          </p>
+        ) : null}
+
+        {planState.isSuccess && !steps.length ? (
+          <p className="fhint:m-0 fhint:text-sm fhint:font-semibold">
+            {__(
+              "Google already has everything saved here. There is nothing to send.",
+              "foundhint-local-seo",
+            )}
+          </p>
+        ) : null}
+
+        {planState.isSuccess && steps.length ? (
+          <ol className="fhint:m-0 fhint:grid fhint:list-none fhint:gap-2.5 fhint:p-0">
+            {steps.map((step, index) => (
+              <PublishStep
+                key={step.id}
+                step={step}
+                index={index}
+                state={progress[step.id]}
+                failure={failure}
+              />
+            ))}
+          </ol>
+        ) : null}
+
+        {planState.isSuccess && skipped.length ? (
+          <SkippedList skipped={skipped} />
+        ) : null}
+
+        {finished ? (
+          <p className="fhint:m-0 fhint:text-sm fhint:font-bold fhint:text-success">
+            {__(
+              "Sent to Google. It can take a few minutes to show on your listing.",
+              "foundhint-local-seo",
+            )}
+          </p>
+        ) : null}
+      </div>
+    </DialogFrame>
   );
 }
 

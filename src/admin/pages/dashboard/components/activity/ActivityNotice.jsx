@@ -1,6 +1,7 @@
+import CardError from "../CardError";
+import ActionButton from "@/components/ActionButton";
 import { __ } from "@wordpress/i18n";
 import { Link } from "react-router";
-import { Button } from "@/components/ui/button";
 
 /**
  * What the activity cards say when there are no figures to show, and why.
@@ -19,32 +20,20 @@ export function ActivityNotice({ report, onRetry, notConnected, errorTitle }) {
 
   if (state === "error") {
     return (
-      <div
-        role="alert"
-        className="fhint:grid fhint:gap-2 fhint:border fhint:border-border fhint:border-l-4 fhint:border-l-destructive fhint:bg-card fhint:px-4.5 fhint:py-4"
-      >
-        <strong className="fhint:text-sm">
-          {errorTitle ||
-            __("We couldn't load your Google activity", "foundhint-local-seo")}
-        </strong>
-        <span className="fhint:text-[13px] fhint:text-muted-strong">
-          {report.message ||
-            __(
-              "Nothing was changed, and the rest of the page is fine. Try again in a moment.",
-              "foundhint-local-seo",
-            )}
-        </span>
-        {onRetry ? (
-          <Button
-            type="button"
-            size="sm"
-            onClick={onRetry}
-            className="fhint:justify-self-start"
-          >
-            {__("Try Again", "foundhint-local-seo")}
-          </Button>
-        ) : null}
-      </div>
+      <CardError
+        title={
+          errorTitle ||
+          __("We couldn't load your Google activity", "foundhint-local-seo")
+        }
+        text={
+          report.message ||
+          __(
+            "Nothing was changed, and the rest of the page is fine. Try again in a moment.",
+            "foundhint-local-seo",
+          )
+        }
+        onRetry={onRetry}
+      />
     );
   }
 
@@ -66,19 +55,16 @@ export function ActivityNotice({ report, onRetry, notConnected, errorTitle }) {
           );
 
   return (
-    <div className="fhint:grid fhint:gap-3 fhint:border fhint:border-border fhint:bg-card fhint:px-4.5 fhint:py-4">
-      <p className="fhint:m-0 fhint:text-[13.5px] fhint:text-muted-strong">
-        {text}
-      </p>
+    <div className="fhint:grid fhint:gap-3">
+      <p className="fhint:m-0 fhint:text-sm fhint:text-muted-strong">{text}</p>
       {state !== "empty" ? (
-        <Button
+        <ActionButton
           variant="outline"
-          size="sm"
           render={<Link to="/google" />}
-          className="fhint:justify-self-start fhint:text-foreground!"
+          className="fhint:justify-self-start"
         >
           {__("Go to Google Settings", "foundhint-local-seo")}
-        </Button>
+        </ActionButton>
       ) : null}
     </div>
   );

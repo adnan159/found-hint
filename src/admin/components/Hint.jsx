@@ -84,7 +84,7 @@ export function Hint({
           />
         }
       >
-        <InfoIcon aria-hidden="true" className="fhint:size-[15px]" />
+        <InfoIcon aria-hidden="true" className="fhint:size-3.75" />
       </TooltipTrigger>
       <TooltipContent
         side={side}

@@ -415,6 +415,27 @@
   background: transparent;
 }
 
+/* On a dark panel (the JSON-LD preview), beside `fhint-scroll`: a little
+   wider, with a darker handle that lightens on hover. */
+@supports not selector(::-webkit-scrollbar) {
+  .fhint-scroll-dark {
+    scrollbar-color: #5f5856 transparent;
+  }
+}
+
+.fhint-scroll-dark::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.fhint-scroll-dark::-webkit-scrollbar-thumb {
+  background: #5f5856;
+}
+
+.fhint-scroll-dark::-webkit-scrollbar-thumb:hover {
+  background: #7d7572;
+}
+
 /*
  * Popups above WordPress. Dialogs, selects, menus and tooltips render into
  * <body> with `z-50`, which sits under the admin menu (9990) and the admin

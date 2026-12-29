@@ -28,9 +28,9 @@ export const input = textInput();
 export const smallInput = textInput({ size: "sm" });
 
 // The bordered white button used for secondary actions inside a section.
-export const quietButton = `fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-1.5 fhint:border fhint:border-input fhint:bg-card fhint:px-[11px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold fhint:text-foreground fhint:no-underline fhint:disabled:cursor-not-allowed fhint:disabled:text-muted-foreground ${FOCUS}`;
+export const quietButton = `fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-1.5 fhint:border fhint:border-input fhint:bg-card fhint:px-2.75 fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold fhint:text-foreground fhint:no-underline fhint:disabled:cursor-not-allowed fhint:disabled:text-muted-foreground ${FOCUS}`;
 
-export const primaryButton = `fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-1.5 fhint:border-0 fhint:bg-primary fhint:px-[13px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground fhint:disabled:cursor-not-allowed fhint:disabled:bg-border fhint:disabled:text-muted-foreground ${FOCUS}`;
+export const primaryButton = `fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-1.5 fhint:border-0 fhint:bg-primary fhint:px-3.25 fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground fhint:disabled:cursor-not-allowed fhint:disabled:bg-border fhint:disabled:text-muted-foreground ${FOCUS}`;
 
 export const linkButton = `fhint:cursor-pointer fhint:border-0 fhint:bg-transparent fhint:p-0 fhint:text-sm fhint:font-extrabold fhint:text-foreground fhint:underline ${FOCUS}`;
 
@@ -41,13 +41,13 @@ export const tag =
 export const tagTones = {
   ok: "fhint:bg-success-tint fhint:text-success",
   bad: "fhint:bg-destructive-tint fhint:text-destructive",
-  quiet: "fhint:bg-background fhint:text-muted-strong",
+  quiet: "fhint:bg-muted fhint:text-muted-strong",
   accent: "fhint:bg-notice fhint:text-notice-foreground",
 };
 
 // The pill beside a section title: "6 DAYS OPEN", "3 OF 5 USED".
 export const chip =
-  "fhint:px-[7px] fhint:py-[3px] fhint:text-[11.5px] fhint:font-extrabold fhint:tracking-[0.06em] fhint:uppercase";
+  "fhint:px-1.75 fhint:py-0.75 fhint:text-[11.5px] fhint:font-extrabold fhint:tracking-[0.06em] fhint:uppercase";
 
 export const focus = FOCUS;
 

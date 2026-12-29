@@ -1,20 +1,17 @@
-import { __ } from "@wordpress/i18n";
+import { __, _n, sprintf } from "@wordpress/i18n";
 import { Settings2Icon, ZapIcon } from "lucide-react";
-import { cn } from "cn";
+import ActionButton from "@/components/ActionButton";
+import ExternalAction from "@/components/ExternalAction";
+import Panel from "@/components/Panel";
+import SoonTag from "@/components/SoonTag";
 import { Switch } from "@/components/ui/switch";
 import { upgradeUrl } from "@/lib/pro";
-import { pillButton } from "@/components/location-bar/styles";
-import { help } from "@/pages/profile/styles";
-import { primaryAction } from "../../styles";
-
-const pill =
-  "fhint:inline-flex fhint:items-center fhint:rounded-full fhint:px-2 fhint:py-0.5 fhint:text-[11.5px] fhint:font-bold";
 
 /**
- * The auto-reply band across the top of Reviews (design): whether it is
- * active, what it does, how many replies it has sent, Set up, and the
- * switch — which saves at once. Without FoundHint Premium it says what
- * auto-reply does and links to Premium.
+ * Auto-reply, as one row above the reviews: what it does, how many replies
+ * it has sent, Set Up, and the switch — which saves at once. Drawn as
+ * Posts' blog sharing. Without FoundHint Premium it says what auto-reply
+ * does and links to Premium.
  *
  * @param {Object}   props
  * @param {Object}   props.autoReply From `useAutoReply()`.
@@ -23,98 +20,62 @@ const pill =
 export function AutoReplyBand({ autoReply, onSetUp }) {
   const { available, state, toggle, saving } = autoReply;
   const on = Boolean(state?.on);
+  const sent = state?.sent ?? 0;
 
   return (
-    <section
-      aria-label={__("Auto-reply", "foundhint-local-seo")}
-      className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-4 fhint:border fhint:border-border fhint:bg-card fhint:px-5 fhint:py-4"
-    >
-      <span
-        aria-hidden="true"
-        className="fhint:grid fhint:size-9 fhint:shrink-0 fhint:place-items-center fhint:bg-[#FFF1EB] fhint:text-[#D8521F]"
-      >
-        <ZapIcon className="fhint:size-4.5" />
-      </span>
-
-      <span className="fhint:grid fhint:min-w-0 fhint:flex-[1_1_320px] fhint:gap-0.5">
-        <span className="fhint:flex fhint:items-center fhint:gap-2">
-          <strong className="fhint:text-[15px]">
-            {__("Auto-reply", "foundhint-local-seo")}
-          </strong>
-          {available ? (
-            <span
-              className={cn(
-                pill,
-                on
-                  ? "fhint:bg-[#157F4B] fhint:text-white"
-                  : "fhint:bg-[#FBF0DE] fhint:text-[#201e1d]",
+    <Panel
+      icon={ZapIcon}
+      title={__("Auto-reply", "foundhint-local-seo")}
+      after={available ? null : <SoonTag kind="pro" />}
+      description={
+        on
+          ? __(
+              "FoundHint is replying to new reviews using your choices for each star rating.",
+              "foundhint-local-seo",
+            )
+          : __(
+              "Choose a template for each star rating, then switch it on.",
+              "foundhint-local-seo",
+            )
+      }
+      actions={
+        available ? (
+          <>
+            <span className="fhint:text-sm fhint:font-semibold fhint:text-muted-strong">
+              {sprintf(
+                /* translators: %d: replies auto-reply has sent. */
+                _n(
+                  "%d reply sent",
+                  "%d replies sent",
+                  sent,
+                  "foundhint-local-seo",
+                ),
+                sent,
               )}
-            >
+            </span>
+            <ActionButton variant="outline" onClick={onSetUp} disabled={!state}>
+              <Settings2Icon aria-hidden="true" className="fhint:size-3.5" />
+              {__("Set Up", "foundhint-local-seo")}
+            </ActionButton>
+            <span className="fhint:inline-flex fhint:items-center fhint:gap-2 fhint:text-sm fhint:font-semibold">
+              <Switch
+                checked={on}
+                disabled={!state || saving}
+                onCheckedChange={toggle}
+                aria-label={__("Auto-reply", "foundhint-local-seo")}
+              />
               {on
-                ? __("Active", "foundhint-local-seo")
-                : __("Paused", "foundhint-local-seo")}
+                ? __("On", "foundhint-local-seo")
+                : __("Off", "foundhint-local-seo")}
             </span>
-          ) : (
-            <span
-              className={cn(pill, "fhint:bg-[#FFF1EB] fhint:text-[#D8521F]")}
-            >
-              {__("Premium", "foundhint-local-seo")}
-            </span>
-          )}
-        </span>
-        <span className={cn(help, "fhint:text-[13px]")}>
-          {on
-            ? __(
-                "FoundHint is replying to new reviews using your choices for each star rating.",
-                "foundhint-local-seo",
-              )
-            : __(
-                "Choose a template for each star rating, then switch it on.",
-                "foundhint-local-seo",
-              )}
-        </span>
-      </span>
-
-      {available ? (
-        <>
-          <span className="fhint:grid fhint:text-center">
-            <strong className="fhint:text-lg">{state?.sent ?? 0}</strong>
-            <span className="fhint:text-[11.5px] fhint:text-muted-strong">
-              {__("Auto-replies sent", "foundhint-local-seo")}
-            </span>
-          </span>
-          <button
-            type="button"
-            onClick={onSetUp}
-            disabled={!state}
-            className={pillButton}
-          >
-            <Settings2Icon aria-hidden="true" className="fhint:size-3.5" />
-            {__("Set Up", "foundhint-local-seo")}
-          </button>
-          <span className="fhint:flex fhint:items-center fhint:gap-2 fhint:text-[12px] fhint:font-bold fhint:text-muted-strong">
-            {on
-              ? __("ON", "foundhint-local-seo")
-              : __("OFF", "foundhint-local-seo")}
-            <Switch
-              checked={on}
-              disabled={!state || saving}
-              onCheckedChange={toggle}
-              aria-label={__("Auto-reply", "foundhint-local-seo")}
-            />
-          </span>
-        </>
-      ) : (
-        <a
-          href={upgradeUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${primaryAction} fhint:text-primary-foreground! fhint:no-underline`}
-        >
-          {__("Unlock with Premium", "foundhint-local-seo")}
-        </a>
-      )}
-    </section>
+          </>
+        ) : (
+          <ExternalAction href={upgradeUrl()}>
+            {__("Unlock with Premium", "foundhint-local-seo")}
+          </ExternalAction>
+        )
+      }
+    />
   );
 }
 

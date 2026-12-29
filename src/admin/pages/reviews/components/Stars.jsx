@@ -28,7 +28,7 @@ export function Stars({ value }) {
             "fhint:size-3 fhint:flex-none",
             index < rating
               ? "fhint:fill-star fhint:text-star"
-              : "fhint:fill-[#D9D3D0] fhint:text-[#D9D3D0]",
+              : "fhint:fill-band-empty fhint:text-band-empty",
           )}
         />
       ))}

@@ -16,7 +16,7 @@ import Welcome from "./getstarted/Welcome";
  * (`useGetStartedState`). Google is never required.
  *
  * Because it is the page, its heading is the page's `h1` and takes focus
- * when the step changes, the same contract `PageHeader` keeps elsewhere:
+ * when the step changes, the same contract `ScreenTitleBar` keeps elsewhere:
  * in a hash-routed app the browser moves focus for nobody.
  */
 export function GetStarted() {

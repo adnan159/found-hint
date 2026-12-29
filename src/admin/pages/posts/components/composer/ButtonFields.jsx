@@ -1,3 +1,4 @@
+import { selectLook } from "@/lib/fieldStyles";
 import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
 import { help } from "@/pages/profile/styles";
@@ -22,7 +23,7 @@ export function ButtonFields({ id, form, set, errors, website }) {
             id={`${id}-cta_type`}
             value={form.cta_type}
             onChange={(event) => set({ cta_type: event.target.value })}
-            className={cn(dialogInput, "fhint:pr-8!")}
+            className={cn(dialogInput, selectLook)}
           >
             {buttonOptions().map((option) => (
               <option key={option.value} value={option.value}>

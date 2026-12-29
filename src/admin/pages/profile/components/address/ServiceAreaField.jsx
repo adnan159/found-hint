@@ -81,7 +81,7 @@ export function ServiceAreaField({ value, onChange, errors, max = 20 }) {
         </span>
       </div>
 
-      <div className={cn(chipBox, "fhint:min-h-[46px] fhint:gap-2")}>
+      <div className={cn(chipBox, "fhint:min-h-11.5 fhint:gap-2")}>
         <ul
           aria-label={__("Places served", "foundhint-local-seo")}
           className="fhint:m-0 fhint:flex fhint:list-none fhint:flex-wrap fhint:gap-2 fhint:p-0"
@@ -150,7 +150,7 @@ export function ServiceAreaField({ value, onChange, errors, max = 20 }) {
                   "foundhint-local-seo",
                 )
           }
-          className={cn(chipBoxInput, "fhint:min-w-[220px]")}
+          className={cn(chipBoxInput, "fhint:min-w-55")}
         />
       </div>
 

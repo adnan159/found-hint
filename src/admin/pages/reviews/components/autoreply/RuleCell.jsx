@@ -11,7 +11,7 @@ import { errorText, focus } from "@/pages/profile/styles";
 import SoonTag from "@/components/SoonTag";
 import { sourceItems } from "../../lib/autoReply";
 
-const warn = "fhint:border-[#E8A317]";
+const warn = "fhint:border-warning-border";
 
 /**
  * One cell of "How to reply": My templates, AI reply (coming soon) or
@@ -101,13 +101,13 @@ export function RuleCell({
       ) : null}
 
       {none ? (
-        <span className="fhint:text-[12px] fhint:text-[#8a5a00]">
+        <span className="fhint:text-sm fhint:text-warning-foreground">
           {__("No templates yet.", "foundhint-local-seo")}{" "}
           <button
             type="button"
             onClick={onAdd}
             className={cn(
-              "fhint:cursor-pointer fhint:border-0 fhint:bg-transparent fhint:p-0 fhint:font-bold fhint:text-[#D8521F] fhint:underline",
+              "fhint:cursor-pointer fhint:border-0 fhint:bg-transparent fhint:p-0 fhint:font-bold fhint:text-link-accent fhint:underline",
               focus,
             )}
           >

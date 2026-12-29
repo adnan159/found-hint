@@ -1,6 +1,15 @@
 import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
-import { BADGES, caption, fieldError, input, label, pill } from "../styles";
+import {
+  BADGES,
+  caption,
+  fieldCell,
+  fieldError,
+  input,
+  label,
+  pill,
+  select,
+} from "../styles";
 
 /**
  * One detail specific to the business type (a dentist's accepted
@@ -11,8 +20,8 @@ export function ExtraField({ extra, value, locked, error, onChange }) {
   const tone = error ? "missing" : locked ? "locked" : "open";
 
   return (
-    <div className="fhint:grid fhint:min-w-0 fhint:content-start fhint:gap-1.5">
-      <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2">
+    <div className={fieldCell}>
+      <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2 fhint:self-end">
         <label htmlFor={id} className={label}>
           {extra.label}
         </label>
@@ -30,7 +39,8 @@ export function ExtraField({ extra, value, locked, error, onChange }) {
               event.target.value === "" ? "" : event.target.value === "yes",
             )
           }
-          className={cn(input(locked ? "locked" : "open"), "fhint:pr-8!")}
+          aria-invalid={error ? true : undefined}
+          className={select(tone)}
         >
           <option value="">{__("Not set", "foundhint-local-seo")}</option>
           <option value="yes">{__("Yes", "foundhint-local-seo")}</option>
@@ -42,7 +52,8 @@ export function ExtraField({ extra, value, locked, error, onChange }) {
           value={value ?? ""}
           disabled={locked}
           onChange={(event) => onChange(event.target.value)}
-          className={cn(input(locked ? "locked" : "open"), "fhint:pr-8!")}
+          aria-invalid={error ? true : undefined}
+          className={select(tone)}
         >
           <option value="">{__("Not set", "foundhint-local-seo")}</option>
           {extra.options.map((option) => (
@@ -69,12 +80,14 @@ export function ExtraField({ extra, value, locked, error, onChange }) {
           className={input(tone)}
         />
       )}
-      <code className={caption}>{extra.key}</code>
-      {error ? (
-        <span role="alert" className={fieldError}>
-          {error}
-        </span>
-      ) : null}
+      <div className="fhint:grid fhint:content-start fhint:gap-1.5">
+        <code className={caption}>{extra.key}</code>
+        {error ? (
+          <span role="alert" className={fieldError}>
+            {error}
+          </span>
+        ) : null}
+      </div>
     </div>
   );
 }

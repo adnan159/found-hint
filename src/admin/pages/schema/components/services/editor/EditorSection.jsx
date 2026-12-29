@@ -4,11 +4,12 @@ import { cn } from "cn";
 import { panel, panelHeader, panelTitle } from "../../styles";
 
 /**
- * One section of the service editor as a card, built like a Business
- * Profile section: its icon and title (with an optional hint) over the
- * heavy 2px rule, then its fields with the profile's 20px padding.
+ * One section of the service or branch editor as a card, built like a
+ * Business Profile section: its icon and title (with an optional hint, and
+ * an `aside` such as a tag) over the heavy 2px rule, then its fields with
+ * the profile's 20px padding.
  */
-export function EditorSection({ icon: Icon, title, hint, children }) {
+export function EditorSection({ icon: Icon, title, hint, aside, children }) {
   const id = useId();
 
   return (
@@ -26,6 +27,7 @@ export function EditorSection({ icon: Icon, title, hint, children }) {
           {title}
         </h3>
         {hint ? <Hint about={title} text={hint} /> : null}
+        {aside}
       </div>
       <div className="fhint:grid fhint:gap-4.5 fhint:p-5">{children}</div>
     </section>

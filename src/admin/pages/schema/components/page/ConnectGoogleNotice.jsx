@@ -9,14 +9,14 @@ import { panelTitle, primaryAction } from "../styles";
  */
 export function ConnectGoogleNotice() {
   return (
-    <section className="fhint:grid fhint:justify-items-start fhint:gap-3 fhint:border fhint:border-border fhint:bg-card fhint:px-6 fhint:py-8">
+    <section className="fhint:grid fhint:justify-items-start fhint:gap-3 fhint:border fhint:border-border fhint:bg-card fhint:px-5 fhint:py-6">
       <h2 className={panelTitle}>
         {__(
           "Connect your Google Business Profile to set up schema",
           "foundhint-local-seo",
         )}
       </h2>
-      <p className="fhint:m-0 fhint:max-w-[60ch] fhint:text-sm fhint:leading-relaxed fhint:text-foreground-soft">
+      <p className="fhint:m-0 fhint:max-w-[60ch] fhint:text-sm fhint:leading-relaxed fhint:text-muted-strong">
         {__(
           "Your schema is built from your Business Profile: name, address, phone and hours come from Google, and you can edit any of them for your website. Nothing changes on your site until you connect.",
           "foundhint-local-seo",

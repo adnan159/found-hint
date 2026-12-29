@@ -1,14 +1,7 @@
 import { __ } from "@wordpress/i18n";
-import { cn } from "cn";
 import { HistoryIcon, PlusIcon } from "lucide-react";
 import ScreenTitleBar, { SyncButton } from "@/components/ScreenTitleBar";
-import { pillButton } from "@/components/location-bar/styles";
-
-// The main action, as the Business Profile's "Send to Google": a filled pill.
-const primaryPill = cn(
-  pillButton,
-  "fhint:border-primary fhint:bg-primary fhint:text-primary-foreground fhint:hover:bg-primary/90 fhint:disabled:border-border fhint:disabled:bg-border",
-);
+import { pillButton, primaryPill } from "@/components/location-bar/styles";
 
 /**
  * The Posts title row: the shared screen title bar, with the

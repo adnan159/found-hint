@@ -58,7 +58,7 @@ export function GoogleSignInButton({
  *
  * @return {JSX.Element} The mark.
  */
-function GoogleMark() {
+export function GoogleMark() {
   return (
     <svg
       aria-hidden="true"

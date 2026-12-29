@@ -3,7 +3,7 @@ import { cn } from "cn";
 import { Switch } from "@/components/ui/switch";
 import { errorText, help } from "@/pages/profile/styles";
 import { dialogButton, primaryAction } from "../../styles";
-import ReviewsDialog from "../ReviewsDialog";
+import DialogFrame from "@/components/DialogFrame";
 import RulesGrid from "./RulesGrid";
 import DailyLimit from "./DailyLimit";
 import ScopePicker from "./ScopePicker";
@@ -49,7 +49,7 @@ export function AutoReplyDialog({
   );
 
   return (
-    <ReviewsDialog
+    <DialogFrame
       title={__("Set up auto-reply", "foundhint-local-seo")}
       onClose={onClose}
       width="fhint:sm:max-w-180"
@@ -83,12 +83,12 @@ export function AutoReplyDialog({
         </>
       }
     >
-      <div className="fhint:flex fhint:items-center fhint:gap-3 fhint:bg-[#faf9f9] fhint:px-4 fhint:py-3">
+      <div className="fhint:flex fhint:items-center fhint:gap-3 fhint:bg-muted fhint:px-4 fhint:py-3">
         <span className="fhint:grid fhint:flex-1 fhint:gap-0.5">
           <strong className="fhint:text-sm">
             {__("Auto-reply", "foundhint-local-seo")}
           </strong>
-          <span className={cn(help, "fhint:text-[12.5px]")}>
+          <span className={cn(help, "fhint:text-sm")}>
             {draft.on
               ? __(
                   "On. FoundHint replies to reviews using the choices below.",
@@ -140,7 +140,7 @@ export function AutoReplyDialog({
           )
         }
       />
-    </ReviewsDialog>
+    </DialogFrame>
   );
 }
 

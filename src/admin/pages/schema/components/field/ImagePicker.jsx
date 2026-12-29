@@ -6,7 +6,7 @@ import { errorMessage } from "@/lib/errors";
 import { focus } from "@/pages/profile/styles";
 import { useImportSchemaPhotoMutation } from "@/store/api/schemaManagerApi";
 import { chooseImages, hasMediaLibrary } from "@/lib/media";
-import { chip, muted } from "../styles";
+import { dialogButton, muted } from "../styles";
 
 const MAX = 10;
 
@@ -123,7 +123,7 @@ export function ImagePicker({
               type="button"
               onClick={pick}
               disabled={!hasMediaLibrary() || value.length >= MAX}
-              className={cn(chip(false), "fhint:disabled:opacity-50")}
+              className={dialogButton}
             >
               {__("Choose from Media Library", "foundhint-local-seo")}
             </button>
@@ -188,7 +188,7 @@ export function ImagePicker({
                           ? __("Adding…", "foundhint-local-seo")
                           : photo.imported
                             ? __("Use", "foundhint-local-seo")
-                            : __("+ Add", "foundhint-local-seo")}
+                            : __("Add", "foundhint-local-seo")}
                       </span>
                     </button>
                   );

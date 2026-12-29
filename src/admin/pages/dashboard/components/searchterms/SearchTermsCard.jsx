@@ -28,10 +28,10 @@ export function SearchTermsCard() {
   return (
     <Panel
       icon={SearchIcon}
-      title={__("Top Search Terms", "foundhint-local-seo")}
+      title={__("Top search terms", "foundhint-local-seo")}
       actions={<PeriodTabs value={period} onChange={setPeriod} />}
     >
-      <p className="fhint:m-0 fhint:text-[13px] fhint:text-muted-strong">
+      <p className="fhint:m-0 fhint:text-sm fhint:text-muted-strong">
         {__(
           "The words people typed on Google before they found your profile.",
           "foundhint-local-seo",
@@ -51,7 +51,7 @@ export function SearchTermsCard() {
               ? __("Not ready yet", "foundhint-local-seo")
               : __("No searches to show", "foundhint-local-seo")}
           </strong>
-          <span className="fhint:text-[13px] fhint:text-muted-strong">
+          <span className="fhint:text-sm fhint:text-muted-strong">
             {state === "not_ready"
               ? sprintf(
                   /* translators: %s: month name, e.g. "November". */

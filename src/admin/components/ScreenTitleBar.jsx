@@ -6,10 +6,8 @@ import Hint from "@/components/Hint";
 import { pillButton } from "@/components/location-bar/styles";
 
 /**
- * A screen's title row, drawn as the Business Profile's
- * (`pages/profile/components/header/TitleBar`): "FoundHint / <screen>" over
+ * A screen's title row, the same on every screen: "FoundHint / <screen>" over
  * the title, an info hint beside it, and the screen's buttons on the right.
- * Reviews and Posts use it.
  *
  * The bar runs edge to edge under the business bar, cancelling `main`'s
  * padding. Whichever row is on top carries the rule that meets the
@@ -81,16 +79,24 @@ export function ScreenTitleBar({ title, hint, ready, note, actions }) {
  * @param {Object}   props
  * @param {Function} props.onClick
  * @param {boolean}  props.syncing
+ * @param {boolean}  [props.disabled]
  * @param {string}   props.label     "Sync Reviews", "Sync Posts".
  * @param {string}   props.busyLabel Said while it runs.
  * @param {string}   props.title     The tooltip: what it reads.
  */
-export function SyncButton({ onClick, syncing, label, busyLabel, title }) {
+export function SyncButton({
+  onClick,
+  syncing,
+  disabled = false,
+  label,
+  busyLabel,
+  title,
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
-      disabled={syncing}
+      disabled={syncing || disabled}
       title={title}
       className={pillButton}
     >

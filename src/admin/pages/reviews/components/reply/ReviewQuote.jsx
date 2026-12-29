@@ -12,7 +12,7 @@ import Stars from "../Stars";
  */
 export function ReviewQuote({ review, rating }) {
   return (
-    <blockquote className="fhint:m-0 fhint:grid fhint:gap-1.5 fhint:border fhint:border-border fhint:bg-[#faf6f4] fhint:px-3.5 fhint:py-3">
+    <blockquote className="fhint:m-0 fhint:grid fhint:gap-1.5 fhint:border fhint:border-border fhint:bg-muted fhint:px-3.5 fhint:py-3">
       <span className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2 fhint:text-sm">
         <strong>
           {review.is_anonymous || !review.reviewer_name

@@ -16,7 +16,7 @@ export function LastUpdated({ updatedAt, isRefreshing }) {
   return (
     <span
       aria-live="polite"
-      className="fhint:ml-1 fhint:text-[13px] fhint:leading-none fhint:whitespace-nowrap fhint:text-muted-strong"
+      className="fhint:ml-1 fhint:text-sm fhint:leading-none fhint:whitespace-nowrap fhint:text-muted-strong"
     >
       {updatedText(updatedAt, isRefreshing, now)}
     </span>

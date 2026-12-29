@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { cn } from "cn";
 import { WIDE_FIELDS, fieldStatus } from "../../lib/field";
+import { fieldCell } from "../styles";
 import FieldControl from "./FieldControl";
 import FieldHeader from "./FieldHeader";
 import FieldNotes from "./FieldNotes";
@@ -38,7 +39,7 @@ export function FieldRow({
   return (
     <div
       className={cn(
-        "fhint:grid fhint:min-w-0 fhint:content-start fhint:gap-1.5",
+        fieldCell,
         // A long field, or a group laid out one per row, takes the row.
         (fullRow || WIDE_FIELDS.includes(field.key)) && "fhint:col-span-full",
       )}
@@ -52,22 +53,26 @@ export function FieldRow({
         onEdit={onEdit}
         onReset={onReset}
       />
-      <FieldControl
-        id={id}
-        field={field}
-        value={value}
-        status={status}
-        describedBy={describedBy}
-        photos={photos}
-        onChange={onChange}
-      />
-      <FieldNotes
-        id={id}
-        field={field}
-        value={value}
-        error={error}
-        missing={missing}
-      />
+      <div className="fhint:grid fhint:min-w-0 fhint:content-start fhint:gap-1.5">
+        <FieldControl
+          id={id}
+          field={field}
+          value={value}
+          status={status}
+          describedBy={describedBy}
+          photos={photos}
+          onChange={onChange}
+        />
+      </div>
+      <div className="fhint:grid fhint:min-w-0 fhint:content-start fhint:gap-1.5">
+        <FieldNotes
+          id={id}
+          field={field}
+          value={value}
+          error={error}
+          missing={missing}
+        />
+      </div>
     </div>
   );
 }

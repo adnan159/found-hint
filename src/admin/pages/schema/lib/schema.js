@@ -72,37 +72,6 @@ export function placementLabel(placement) {
   }[placement];
 }
 
-/**
- * "2 hours ago" from a UTC 'Y-m-d H:i:s'.
- *
- * @param {string} utc Stored time.
- * @return {string}
- */
-export function relative(utc) {
-  if (!utc) {
-    return "";
-  }
-
-  const then = Date.parse(`${utc.replace(" ", "T")}Z`);
-  const minutes = Math.max(0, Math.round((Date.now() - then) / 60000));
-
-  if (Number.isNaN(then)) {
-    return "";
-  }
-
-  const format = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
-
-  if (minutes < 60) {
-    return format.format(-minutes, "minute");
-  }
-
-  if (minutes < 60 * 24) {
-    return format.format(-Math.round(minutes / 60), "hour");
-  }
-
-  return format.format(-Math.round(minutes / 1440), "day");
-}
-
 /** Whether Google could fetch this site (Rich Results Test needs it to). */
 export function isPublicSite() {
   const host = window.location.hostname;

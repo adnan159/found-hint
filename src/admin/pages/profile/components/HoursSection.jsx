@@ -76,7 +76,7 @@ export function HoursSection({ model, onChange, errors }) {
         ))}
       </div>
 
-      <div className="fhint:grid fhint:gap-2.5 fhint:border-t fhint:border-t-border fhint:pt-[18px]">
+      <div className="fhint:grid fhint:gap-2.5 fhint:border-t fhint:border-t-border fhint:pt-4.5">
         <div>
           <h3 className={cn(label, "fhint:m-0 fhint:text-sm")}>
             {__("Special hours", "foundhint-local-seo")}

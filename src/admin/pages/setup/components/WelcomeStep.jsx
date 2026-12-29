@@ -1,5 +1,5 @@
 import { __ } from "@wordpress/i18n";
-import { Button } from "@/components/ui/button";
+import ActionButton from "@/components/ActionButton";
 
 /**
  * The welcome screen.
@@ -37,9 +37,9 @@ const PILLARS = [
 
 export function WelcomeStep({ onStart }) {
   return (
-    <div className="fhint:flex fhint:flex-col fhint:gap-7">
+    <div className="fhint:flex fhint:flex-col fhint:gap-5">
       <div className="fhint:flex fhint:flex-col fhint:gap-5">
-        <p className="fhint:max-w-[58ch] fhint:text-[16.5px] fhint:leading-relaxed fhint:text-[#444141]">
+        <p className="fhint:max-w-[58ch] fhint:text-sm fhint:leading-relaxed fhint:text-foreground-soft">
           {__(
             "Set up your business details so customers and search engines find the same answers wherever they look — your address, your opening hours and what you offer.",
             "foundhint-local-seo",
@@ -47,9 +47,9 @@ export function WelcomeStep({ onStart }) {
         </p>
 
         <div className="fhint:flex fhint:flex-wrap fhint:gap-2.5">
-          <Button size="lg" onClick={onStart}>
+          <ActionButton onClick={onStart}>
             {__("Get Started", "foundhint-local-seo")}
-          </Button>
+          </ActionButton>
         </div>
       </div>
 
@@ -69,7 +69,7 @@ export function WelcomeStep({ onStart }) {
         ))}
       </div>
 
-      <p className="fhint:text-sm fhint:text-muted-foreground">
+      <p className="fhint:text-sm fhint:text-muted-strong">
         {__(
           "Takes about five minutes. You can change anything later.",
           "foundhint-local-seo",

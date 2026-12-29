@@ -2,7 +2,8 @@ import { useState } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { cn } from "cn";
 import { useGetSchemaPagesQuery } from "@/store/api/schemaManagerApi";
-import { card, chip, input, muted, sectionTitle } from "../styles";
+import OptionCard from "./OptionCard";
+import { chip, input, muted, sectionTitle } from "../styles";
 
 /**
  * "Add … schema to": Every page / Home page only / Pages I choose, with
@@ -67,30 +68,15 @@ export function PlacementCards({
       </legend>
       <div className="fhint:grid fhint:grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] fhint:gap-2">
         {options.map(([key, text, body]) => (
-          <label
+          <OptionCard
             key={key}
-            className={cn(
-              card(value === key),
-              locked && "fhint:cursor-default",
-            )}
-          >
-            <input
-              type="radio"
-              name={name}
-              checked={value === key}
-              disabled={locked}
-              onChange={() => onChange(key)}
-              // WordPress pulls every admin radio up 4px; 1px down sets it
-              // level with the title's 20px line.
-              className="fhint:m-0! fhint:mt-px! fhint:flex-none fhint:accent-primary"
-            />
-            <span>
-              <strong className="fhint:block fhint:text-sm fhint:leading-5">
-                {text}
-              </strong>
-              <span className={muted}>{body}</span>
-            </span>
-          </label>
+            name={name}
+            checked={value === key}
+            disabled={locked}
+            onPick={() => onChange(key)}
+            title={text}
+            body={body}
+          />
         ))}
       </div>
 
@@ -102,7 +88,7 @@ export function PlacementCards({
             onChange={(event) => setSearch(event.target.value)}
             placeholder={__("Search your pages", "foundhint-local-seo")}
             aria-label={__("Search your pages", "foundhint-local-seo")}
-            className={cn(input("open"), "fhint:max-w-[320px]")}
+            className={cn(input("open"), "fhint:max-w-80")}
           />
           <div
             className="fhint:flex fhint:flex-wrap fhint:gap-1.5"

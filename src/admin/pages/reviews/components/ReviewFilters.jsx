@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from "react";
+import { selectLook } from "@/lib/fieldStyles";
 import { __ } from "@wordpress/i18n";
 import { SearchIcon } from "lucide-react";
 import { cn } from "cn";
@@ -49,7 +50,7 @@ export function ReviewFilters({ filters, onChange }) {
           id={`${id}-rating`}
           value={filters.rating}
           onChange={set("rating")}
-          className={input}
+          className={cn(input, selectLook)}
         >
           <option value="0">{__("All ratings", "foundhint-local-seo")}</option>
           <option value="5">{__("5 stars", "foundhint-local-seo")}</option>
@@ -67,7 +68,7 @@ export function ReviewFilters({ filters, onChange }) {
           id={`${id}-replied`}
           value={filters.replied}
           onChange={set("replied")}
-          className={input}
+          className={cn(input, selectLook)}
         >
           <option value="">{__("All reviews", "foundhint-local-seo")}</option>
           <option value="replied">
@@ -86,7 +87,7 @@ export function ReviewFilters({ filters, onChange }) {
           id={`${id}-status`}
           value={filters.status}
           onChange={set("status")}
-          className={input}
+          className={cn(input, selectLook)}
         >
           <option value="all">{__("Any status", "foundhint-local-seo")}</option>
           <option value="live">{__("Live", "foundhint-local-seo")}</option>

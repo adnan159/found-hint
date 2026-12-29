@@ -1,18 +1,11 @@
 import { __ } from "@wordpress/i18n";
-import { AlertTriangleIcon, InfoIcon } from "lucide-react";
+import { UserCheckIcon } from "lucide-react";
 import { toast } from "sonner";
 import RequestError from "@/components/RequestError";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { MODE_HINTS, MODE_LABELS } from "../../lib/modes";
 import PanelHeading from "../shared/PanelHeading";
-import { panel } from "../styles";
+import { label, muted, panel, select } from "../styles";
+import DetectedPlugins from "./DetectedPlugins";
 import {
   useGetSchemaOutputQuery,
   useSaveSchemaOutputMutation,
@@ -50,88 +43,43 @@ export function SettingsTab() {
     >
       <PanelHeading
         id="schema-owner-title"
+        icon={UserCheckIcon}
         title={__("Who publishes it", "foundhint-local-seo")}
         description={__(
           "Two descriptions of the same business on one page is worse than one — search engines pick one and ignore the other.",
           "foundhint-local-seo",
         )}
       />
-      <div className="fhint:grid fhint:gap-5 fhint:px-5.5 fhint:py-5">
+      <div className="fhint:grid fhint:gap-4.5 fhint:p-5">
         <RequestError error={error} />
-        <Field>
-          <FieldLabel htmlFor="schema-mode">
-            {__("Publishing", "foundhint-local-seo")}
-          </FieldLabel>
-          <Select
-            value={mode}
-            onValueChange={onModeChange}
-            disabled={!data || isSaving}
-          >
-            <SelectTrigger id="schema-mode">
-              {/* Base UI's Value renders the raw value unless given a
-                function. Every other select here happens to use values
-                that read as labels, so this is the first place it shows. */}
-              <SelectValue>
-                {(value) => (MODE_LABELS[value] ? MODE_LABELS[value]() : value)}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent>
+        <div className="fhint:grid fhint:gap-4.5 fhint:md:grid-cols-2">
+          <div className="fhint:grid fhint:content-start fhint:gap-1.5">
+            <label htmlFor="schema-mode" className={label}>
+              {__("Publishing", "foundhint-local-seo")}
+            </label>
+            <select
+              id="schema-mode"
+              value={mode}
+              disabled={!data || isSaving}
+              onChange={(event) => onModeChange(event.target.value)}
+              aria-describedby="schema-mode-hint"
+              className={select("open")}
+            >
               {(ownership.modes ?? Object.keys(MODE_LABELS)).map((value) => (
-                <SelectItem key={value} value={value}>
+                <option key={value} value={value}>
                   {MODE_LABELS[value] ? MODE_LABELS[value]() : value}
-                </SelectItem>
+                </option>
               ))}
-            </SelectContent>
-          </Select>
-          <FieldDescription>
-            {MODE_HINTS[mode] ? MODE_HINTS[mode]() : ""}
-          </FieldDescription>
-        </Field>
-
-        {ownership.detected?.length ? (
-          <div className="fhint:flex fhint:flex-col fhint:gap-2">
-            <span className="fhint:text-[11px] fhint:font-extrabold fhint:tracking-[0.1em] fhint:text-muted-foreground fhint:uppercase">
-              {__("Also installed", "foundhint-local-seo")}
+            </select>
+            <span id="schema-mode-hint" className={muted}>
+              {MODE_HINTS[mode] ? MODE_HINTS[mode]() : ""}
             </span>
-            {ownership.detected.map((plugin) => (
-              <div
-                key={plugin.id}
-                className="fhint:flex fhint:items-start fhint:gap-2 fhint:text-sm"
-              >
-                {plugin.emits_local_business === true ? (
-                  <AlertTriangleIcon
-                    aria-hidden="true"
-                    className="fhint:mt-0.5 fhint:size-4 fhint:shrink-0"
-                  />
-                ) : (
-                  <InfoIcon
-                    aria-hidden="true"
-                    className="fhint:mt-0.5 fhint:size-4 fhint:shrink-0 fhint:text-muted-foreground"
-                  />
-                )}
-                <span>
-                  <span className="fhint:font-bold">{plugin.name}</span>{" "}
-                  <span className="fhint:text-muted-strong">
-                    {plugin.emits_local_business === true
-                      ? __(
-                          "— publishes local business markup of its own.",
-                          "foundhint-local-seo",
-                        )
-                      : plugin.emits_local_business === false
-                        ? __(
-                            "— does not publish local business markup.",
-                            "foundhint-local-seo",
-                          )
-                        : __(
-                            "— may publish local business markup, depending on how it is set up. Check your page source if you are not sure.",
-                            "foundhint-local-seo",
-                          )}
-                  </span>
-                </span>
-              </div>
-            ))}
           </div>
-        ) : null}
+
+          {ownership.detected?.length ? (
+            <DetectedPlugins plugins={ownership.detected} />
+          ) : null}
+        </div>
       </div>
     </section>
   );

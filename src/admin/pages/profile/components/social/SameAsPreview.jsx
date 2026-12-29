@@ -13,7 +13,7 @@ export function SameAsPreview({ sameAs, saved }) {
   const [showJson, setShowJson] = useState(false);
 
   return (
-    <div className="fhint:grid fhint:gap-2 fhint:border fhint:border-border fhint:bg-muted fhint:px-[15px] fhint:py-[13px]">
+    <div className="fhint:grid fhint:gap-2 fhint:border fhint:border-border fhint:bg-muted fhint:px-3.75 fhint:py-3.25">
       <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3">
         <span className="fhint:min-w-0 fhint:flex-1 fhint:text-sm">
           <strong>

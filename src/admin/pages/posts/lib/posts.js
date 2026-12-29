@@ -1,3 +1,4 @@
+import { relativeTime } from "@/lib/relativeTime";
 import { __, _n, sprintf } from "@wordpress/i18n";
 
 /** Google's limits, as the server checks them (PostValidator). */
@@ -74,46 +75,7 @@ export function sourceLabel(source) {
 }
 
 /**
- * "3d ago" from a UTC 'Y-m-d H:i:s'.
- *
- * @param {string} utc Stored time.
- * @return {string}
- */
-export function ago(utc) {
-  if (!utc) {
-    return "";
-  }
-
-  const then = Date.parse(`${utc.replace(" ", "T")}Z`);
-
-  if (Number.isNaN(then)) {
-    return "";
-  }
-
-  const minutes = Math.max(0, Math.round((Date.now() - then) / 60000));
-
-  if (minutes < 1) {
-    return __("just now", "foundhint-local-seo");
-  }
-
-  if (minutes < 60) {
-    /* translators: %d: minutes. Short, as in "5m ago". */
-    return sprintf(__("%dm ago", "foundhint-local-seo"), minutes);
-  }
-
-  const hours = Math.round(minutes / 60);
-
-  if (hours < 24) {
-    /* translators: %d: hours. Short, as in "3h ago". */
-    return sprintf(__("%dh ago", "foundhint-local-seo"), hours);
-  }
-
-  /* translators: %d: days. Short, as in "3d ago". */
-  return sprintf(__("%dd ago", "foundhint-local-seo"), Math.round(hours / 24));
-}
-
-/**
- * "in 3d" until a UTC 'Y-m-d H:i:s'; "any minute" once it is due (the
+ * "in 3 days" until a UTC 'Y-m-d H:i:s'; "any minute" once it is due (the
  * sender runs every few minutes, so a due post is about to go).
  *
  * @param {string} utc Stored time.
@@ -132,23 +94,10 @@ export function until(utc) {
     return __("any minute", "foundhint-local-seo");
   }
 
-  if (minutes < 60) {
-    /* translators: %d: minutes. Short, as in "in 5m". */
-    return sprintf(__("in %dm", "foundhint-local-seo"), minutes);
-  }
-
-  const hours = Math.round(minutes / 60);
-
-  if (hours < 24) {
-    /* translators: %d: hours. Short, as in "in 3h". */
-    return sprintf(__("in %dh", "foundhint-local-seo"), hours);
-  }
-
-  /* translators: %d: days. Short, as in "in 3d". */
-  return sprintf(__("in %dd", "foundhint-local-seo"), Math.round(hours / 24));
+  return relativeTime(utc);
 }
 
-/** "Posted 3d ago", "Draft, last edited 2d ago", … for a post row. */
+/** "Posted 3 days ago", "Draft, last edited 2 days ago", … for a post row. */
 export function whenText(post) {
   if (post.status === "sending") {
     return __("Being sent to Google now", "foundhint-local-seo");
@@ -156,7 +105,7 @@ export function whenText(post) {
 
   if (post.status === "scheduled") {
     return sprintf(
-      /* translators: 1: e.g. "in 3d", 2: the date and time it goes out. */
+      /* translators: 1: e.g. "in 3 days", 2: the date and time it goes out. */
       __("Goes live %1$s · %2$s", "foundhint-local-seo"),
       until(post.scheduled_at),
       formatWhen(post.scheduled_local, true),
@@ -165,24 +114,24 @@ export function whenText(post) {
 
   if (post.status === "draft") {
     return sprintf(
-      /* translators: %s: e.g. "2d ago". */
+      /* translators: %s: e.g. "2 days ago". */
       __("Draft, last edited %s", "foundhint-local-seo"),
-      ago(post.updated_at),
+      relativeTime(post.updated_at),
     );
   }
 
   if (post.status === "failed") {
     return sprintf(
-      /* translators: %s: e.g. "2d ago". */
+      /* translators: %s: e.g. "2 days ago". */
       __("Not sent, last tried %s", "foundhint-local-seo"),
-      ago(post.updated_at),
+      relativeTime(post.updated_at),
     );
   }
 
   return sprintf(
-    /* translators: %s: e.g. "2d ago". */
+    /* translators: %s: e.g. "2 days ago". */
     __("Posted %s", "foundhint-local-seo"),
-    ago(post.published_at || post.updated_at),
+    relativeTime(post.published_at || post.updated_at),
   );
 }
 
