@@ -68,7 +68,7 @@ export function AddressSection({
       {locked ? (
         <div
           role="note"
-          className="fhint:border fhint:border-warning-border fhint:bg-warning fhint:px-[15px] fhint:py-[13px] fhint:text-sm fhint:leading-normal fhint:text-warning-foreground"
+          className="fhint:border fhint:border-warning-border fhint:bg-warning fhint:px-3.75 fhint:py-3.25 fhint:text-sm fhint:leading-normal fhint:text-warning-foreground"
         >
           {__(
             "For your safety, Google does not let apps change a verified address. To move your address, update it in your Google Business Profile and FoundHint will pick up the change on the next sync.",
@@ -77,7 +77,7 @@ export function AddressSection({
         </div>
       ) : null}
 
-      <div className="fhint:grid fhint:grid-cols-1 fhint:gap-[18px] fhint:md:grid-cols-3">
+      <div className="fhint:grid fhint:grid-cols-1 fhint:gap-4.5 fhint:md:grid-cols-3">
         {field("address_line_1", __("Street address", "foundhint-local-seo"))}
         {field(
           "address_line_2",
@@ -105,7 +105,7 @@ export function AddressSection({
         />
       ) : null}
 
-      <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border fhint:border-border fhint:bg-muted fhint:px-[15px] fhint:py-[13px]">
+      <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border fhint:border-border fhint:bg-muted fhint:px-3.75 fhint:py-3.25">
         <MapPinIcon
           aria-hidden="true"
           className="fhint:size-4 fhint:flex-none fhint:text-primary"
@@ -146,7 +146,7 @@ export function AddressSection({
             rel="noopener noreferrer"
             className={quietLink}
           >
-            {__("Change address on Google", "foundhint-local-seo")}
+            {__("Change Address on Google", "foundhint-local-seo")}
             <ExternalLinkIcon aria-hidden="true" className="fhint:size-3" />
           </a>
         ) : null}

@@ -31,8 +31,8 @@ export function BranchButtons({ branches, current, onPick }) {
             className={cn(
               "fhint:cursor-pointer fhint:border fhint:bg-card fhint:px-3 fhint:py-2 fhint:text-left",
               on
-                ? "fhint:border-primary fhint:bg-notice fhint:shadow-[0_0_0_1px_var(--primary)]"
-                : "fhint:border-input",
+                ? "fhint:border-primary fhint:bg-notice"
+                : "fhint:border-border",
               current !== undefined &&
                 branch.status === "inactive" &&
                 !on &&

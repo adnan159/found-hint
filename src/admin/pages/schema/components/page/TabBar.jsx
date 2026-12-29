@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
-import { __, sprintf } from "@wordpress/i18n";
+import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
-import { Switch } from "@/components/ui/switch";
 import { focus } from "@/pages/profile/styles";
 import { SWITCHED, TABS } from "../../lib/tabs";
 
@@ -12,24 +11,17 @@ export { TABS, SWITCHED };
  * what it describes. The chosen one: an accent rule along its bottom.
  * The tab list lives in `lib/tabs`.
  *
+ * A card only opens its tab. Whether the tab is on shows as a dot; turning
+ * it on or off is done inside the tab (`OnBar`, `OffPanel`).
+ *
  * @param {Object}   props
  * @param {string}   props.current   The open tab.
  * @param {Object}   props.summaries Summary text by tab.
  * @param {boolean}  props.dirty     The open tab has unsaved changes.
- * @param {Object}   props.enabled   Switch state by tab; missing = unknown.
- * @param {boolean}  props.locked    Switches can't be changed (no Premium).
+ * @param {Object}   props.enabled   On/off by tab; missing = unknown.
  * @param {Function} props.onPick    Open a tab.
- * @param {Function} props.onToggle  `(key, on)`: switch a tab.
  */
-export function TabBar({
-  current,
-  summaries,
-  dirty,
-  enabled = {},
-  locked,
-  onPick,
-  onToggle,
-}) {
+export function TabBar({ current, summaries, dirty, enabled = {}, onPick }) {
   const bar = useRef(null);
 
   // Keep the open tab in sight when the row scrolls.
@@ -45,14 +37,15 @@ export function TabBar({
       ref={bar}
       // One row, always: on a narrow screen the row scrolls sideways
       // instead of wrapping. A 1px gap over the border colour draws the
-      // dividers.
-      className="fhint:grid fhint:snap-x fhint:auto-cols-[minmax(190px,1fr)] fhint:grid-flow-col fhint:gap-px fhint:overflow-x-auto fhint:overscroll-x-contain fhint:border fhint:border-border fhint:bg-border"
+      // dividers; the scrollbar's track stays white over it.
+      className="fhint-scroll fhint:[&::-webkit-scrollbar-track]:bg-card! fhint:grid fhint:snap-x fhint:auto-cols-[minmax(190px,1fr)] fhint:grid-flow-col fhint:gap-px fhint:overflow-x-auto fhint:overscroll-x-contain fhint:border fhint:border-border fhint:bg-border"
     >
       {TABS.map(([key, title, description], index) => {
         const on = key === current;
         const unsaved = dirty && on;
         const switched = SWITCHED.includes(key);
         const off = switched && enabled[key] === false;
+        const live = switched && enabled[key] === true;
 
         return (
           <div
@@ -73,8 +66,7 @@ export function TabBar({
               aria-current={on ? "page" : undefined}
               onClick={() => onPick(key)}
               className={cn(
-                "fhint:grid fhint:min-w-0 fhint:flex-1 fhint:cursor-pointer fhint:content-start fhint:gap-1 fhint:border-0 fhint:bg-transparent fhint:pt-4 fhint:pb-3.5 fhint:pl-4 fhint:text-left fhint:text-foreground",
-                switched ? "fhint:pr-14" : "fhint:pr-3",
+                "fhint:grid fhint:min-w-0 fhint:flex-1 fhint:cursor-pointer fhint:content-start fhint:gap-1 fhint:border-0 fhint:bg-transparent fhint:pt-4 fhint:px-4 fhint:pb-3.5 fhint:text-left fhint:text-foreground",
                 focus,
               )}
             >
@@ -99,10 +91,26 @@ export function TabBar({
               </span>
               <span
                 className={cn(
-                  "fhint:text-[13px] fhint:text-muted-strong",
+                  "fhint:flex fhint:items-baseline fhint:gap-1.5 fhint:text-[13px] fhint:text-muted-strong",
                   unsaved && "fhint:font-bold fhint:text-foreground",
                 )}
               >
+                {live || off ? (
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "fhint:size-2 fhint:flex-none fhint:rounded-full fhint:border",
+                      live
+                        ? "fhint:border-success fhint:bg-success"
+                        : "fhint:border-muted-foreground",
+                    )}
+                  />
+                ) : null}
+                {live ? (
+                  <span className="fhint:sr-only">
+                    {__("On", "foundhint-local-seo")}
+                  </span>
+                ) : null}
                 {unsaved
                   ? __("Unsaved changes", "foundhint-local-seo")
                   : off
@@ -114,21 +122,6 @@ export function TabBar({
                 {description()}
               </span>
             </button>
-
-            {switched && enabled[key] !== undefined ? (
-              <span className="fhint:absolute fhint:top-3.5 fhint:right-3">
-                <Switch
-                  checked={!off}
-                  disabled={locked}
-                  onCheckedChange={(next) => onToggle?.(key, next)}
-                  aria-label={sprintf(
-                    /* translators: %s: a schema tab, e.g. "Organization". */
-                    __("Publish %s", "foundhint-local-seo"),
-                    title(),
-                  )}
-                />
-              </span>
-            ) : null}
           </div>
         );
       })}

@@ -18,10 +18,10 @@ export function UnsavedDialog({ open, onStay, onDiscard, onSave }) {
     <AlertDialog open={open} onOpenChange={(next) => (next ? null : onStay())}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>
+          <AlertDialogTitle className="fhint:m-0 fhint:font-bold">
             {__("You have unsaved changes", "foundhint-local-seo")}
           </AlertDialogTitle>
-          <AlertDialogDescription>
+          <AlertDialogDescription className="fhint:m-0">
             {__(
               "Save them before you leave this tab, discard them, or stay here.",
               "foundhint-local-seo",

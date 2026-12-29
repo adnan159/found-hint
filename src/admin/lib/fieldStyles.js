@@ -32,9 +32,10 @@ const BASE =
 
 const SIZES = {
   // Hour pickers, filters: sized by their content, not their column.
-  sm: "fhint:px-[7px]! fhint:py-[5px]! fhint:text-sm",
+  sm: "fhint:h-8.5 fhint:px-1.75! fhint:py-1.25! fhint:text-sm",
   // The default field.
-  md: "fhint:w-full fhint:px-3! fhint:py-2.5! fhint:text-sm",
+  // Date pickers are drawn taller than text by the browser: same height here.
+  md: "fhint:w-full fhint:px-3! fhint:py-2.5! fhint:text-sm fhint:[&[type=date]]:h-10.5 fhint:[&[type=month]]:h-10.5",
   // A dialog with one job, read at arm's length.
   lg: "fhint:w-full fhint:px-4! fhint:py-3! fhint:text-[15px]",
 };
@@ -54,6 +55,14 @@ const FIRM = "fhint:border-[#b9b2af] fhint-firm-edge";
 export function textInput({ size = "md", firm = false } = {}) {
   return cn(BASE, SIZES[size] ?? SIZES.md, firm && FIRM, focusRing);
 }
+
+/**
+ * Added to a `<select>` drawn as a text field. Browsers count a select as
+ * read-only, so without the `enabled:` classes it takes the grey of a field
+ * that cannot be edited; WordPress caps its width at 25rem.
+ */
+export const selectLook =
+  "fhint:max-w-none! fhint:pr-8! fhint:text-sm! fhint:enabled:bg-card! fhint:enabled:text-foreground!";
 
 /**
  * A box of chips with a text input after them — extra categories, places

@@ -1,9 +1,9 @@
+import ActionButton from "@/components/ActionButton";
 import { useState } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { CheckIcon } from "lucide-react";
 import { VISIBLE_TASKS } from "../../lib/tasks";
 import TaskRow from "./TaskRow";
-import PillButton from "../PillButton";
 
 /**
  * The tasks, the first few until **Show All**, or that there are none.
@@ -25,7 +25,7 @@ export function TaskList({ tasks, onReply, onChoose, focusAfter }) {
           aria-hidden="true"
           className="fhint:size-4 fhint:text-success"
         />
-        <span className="fhint:text-[13.5px]">
+        <span className="fhint:text-sm">
           {__(
             "You're all caught up. New tasks appear here when something needs you.",
             "foundhint-local-seo",
@@ -49,7 +49,8 @@ export function TaskList({ tasks, onReply, onChoose, focusAfter }) {
         ))}
       </ul>
       {tasks.length > VISIBLE_TASKS ? (
-        <PillButton
+        <ActionButton
+          variant="outline"
           type="button"
           aria-expanded={all}
           onClick={() => setAll((now) => !now)}
@@ -62,7 +63,7 @@ export function TaskList({ tasks, onReply, onChoose, focusAfter }) {
                 __("Show All %d Tasks", "foundhint-local-seo"),
                 tasks.length,
               )}
-        </PillButton>
+        </ActionButton>
       ) : null}
     </>
   );

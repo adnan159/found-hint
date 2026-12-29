@@ -15,10 +15,10 @@ export function OptionCard({ accent, label, title, body, points, action }) {
     <div
       className={`fhint:flex fhint:flex-col fhint:border fhint:border-border fhint:border-t-4 fhint:bg-card fhint:p-6.5 ${accent}`}
     >
-      <div className="fhint:mb-2.5 fhint:text-[11px] fhint:font-extrabold fhint:tracking-[0.14em] fhint:text-muted-foreground fhint:uppercase">
+      <div className="fhint:mb-2.5 fhint:text-[11px] fhint:font-extrabold fhint:tracking-[0.14em] fhint:text-muted-strong fhint:uppercase">
         {label}
       </div>
-      <h3 className="fhint:m-0 fhint:mb-2.5 fhint:font-heading fhint:text-[21px] fhint:font-extrabold">
+      <h3 className="fhint:m-0 fhint:mb-2.5 fhint:font-heading fhint:text-base fhint:font-extrabold">
         {title}
       </h3>
       <p className="fhint:mb-4.5 fhint:text-sm fhint:leading-[1.5] fhint:text-muted-strong">

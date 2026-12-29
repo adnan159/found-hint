@@ -4,7 +4,7 @@ import { chip, label, muted } from "../styles";
 
 /**
  * The other branches in this branch's group. What it is part of
- * (parentOrganization) is chosen in "03 Parent business" above the fields.
+ * (parentOrganization) is chosen in the "Parent business" card above the fields.
  */
 export function BranchGroupFields({ parent, sisters }) {
   return (

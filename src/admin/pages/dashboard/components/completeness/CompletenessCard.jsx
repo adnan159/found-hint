@@ -1,3 +1,4 @@
+import ActionButton from "@/components/ActionButton";
 import { __, _n, sprintf } from "@wordpress/i18n";
 import { ClipboardCheckIcon, PencilIcon } from "lucide-react";
 import { Link } from "react-router";
@@ -8,7 +9,6 @@ import { completenessBand } from "../../lib/completeness";
 import Checklist from "./Checklist";
 import CompletenessRing from "./CompletenessRing";
 import MissingList from "./MissingList";
-import PillButton from "../PillButton";
 
 /**
  * How much of this location's profile is filled in
@@ -36,12 +36,12 @@ export function CompletenessCard({
   return (
     <Panel
       icon={ClipboardCheckIcon}
-      title={__("Profile Completeness", "foundhint-local-seo")}
+      title={__("Profile completeness", "foundhint-local-seo")}
       actions={
-        <PillButton render={<Link to="/business" />}>
-          <PencilIcon data-icon="inline-start" aria-hidden="true" />
+        <ActionButton variant="outline" render={<Link to="/business" />}>
+          <PencilIcon className="fhint:size-3.5" aria-hidden="true" />
           {__("Edit Profile", "foundhint-local-seo")}
-        </PillButton>
+        </ActionButton>
       }
     >
       {isLoading ? (
@@ -64,7 +64,7 @@ export function CompletenessCard({
             <CompletenessRing percent={percent} tone={band.tone} />
             <div className="fhint:grid fhint:gap-0.5">
               <strong className="fhint:text-[15px]">{band.label}</strong>
-              <span className="fhint:text-[13px] fhint:text-muted-strong">
+              <span className="fhint:text-sm fhint:text-muted-strong">
                 {missing.length
                   ? sprintf(
                       /* translators: %d: number of profile fields still empty. */

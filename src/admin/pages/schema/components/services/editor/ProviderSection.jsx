@@ -1,11 +1,10 @@
 import { Building2Icon } from "lucide-react";
 import { __, sprintf } from "@wordpress/i18n";
-import { cn } from "cn";
-import Hint from "@/components/Hint";
-import { card, chip, label, muted } from "../../styles";
-import { FIELD_PILL, PILL_TONES } from "../pills";
-import { EditorSection } from "./EditorSection";
-import { FieldError } from "./FieldError";
+import OptionCard from "../../shared/OptionCard";
+import { chip, label } from "../../styles";
+import EditorSection from "./EditorSection";
+import FieldError from "./FieldError";
+import PersonFields from "./PersonFields";
 
 /**
  * 02 Service provider: the main business or chosen branches, and an
@@ -17,7 +16,7 @@ import { FieldError } from "./FieldError";
  * @param {number} props.list    The branch in view (0: the business).
  */
 export function ProviderSection({ form, options, list }) {
-  const { values, set, locked, errors, field, control } = form;
+  const { values, set, locked, errors, field } = form;
   const branches = options.branches ?? [];
   const provider = values.provider;
 
@@ -43,6 +42,15 @@ export function ProviderSection({ form, options, list }) {
     ],
   ];
 
+  const pickMode = (mode) =>
+    set({
+      provider: {
+        mode,
+        // Opened from a branch: that branch provides it.
+        branch_ids: mode === "branches" && list ? [list] : provider.branch_ids,
+      },
+    });
+
   const toggleBranch = (id) =>
     set({
       provider: {
@@ -66,47 +74,17 @@ export function ProviderSection({ form, options, list }) {
         <legend className="fhint:sr-only">
           {__("Provided by", "foundhint-local-seo")}
         </legend>
-        {modes.map(([key, text, body]) => {
-          const off = locked || (key === "branches" && !branches.length);
-
-          return (
-            <label
-              key={key}
-              className={cn(
-                card(provider.mode === key),
-                off && "fhint:cursor-default fhint:opacity-70",
-              )}
-            >
-              <input
-                type="radio"
-                name={field("provider")}
-                checked={provider.mode === key}
-                disabled={off}
-                onChange={() =>
-                  set({
-                    provider: {
-                      mode: key,
-                      // Opened from a branch: that branch provides it.
-                      branch_ids:
-                        key === "branches" && list
-                          ? [list]
-                          : provider.branch_ids,
-                    },
-                  })
-                }
-                // WordPress pulls every admin radio up 4px; 1px down sets it
-                // level with the title's 20px line.
-                className="fhint:m-0! fhint:mt-px! fhint:flex-none fhint:accent-primary"
-              />
-              <span>
-                <strong className="fhint:block fhint:text-sm fhint:leading-5">
-                  {text}
-                </strong>
-                <span className={muted}>{body}</span>
-              </span>
-            </label>
-          );
-        })}
+        {modes.map(([key, text, body]) => (
+          <OptionCard
+            key={key}
+            name={field("provider")}
+            checked={provider.mode === key}
+            disabled={locked || (key === "branches" && !branches.length)}
+            onPick={() => pickMode(key)}
+            title={text}
+            body={body}
+          />
+        ))}
       </fieldset>
 
       {provider.mode === "branches" ? (
@@ -140,57 +118,7 @@ export function ProviderSection({ form, options, list }) {
       ) : null}
       <FieldError messages={errors.provider} />
 
-      <div className="fhint:grid fhint:grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] fhint:gap-x-4 fhint:gap-y-5">
-        <div className="fhint:grid fhint:content-start fhint:gap-1.5">
-          <span className="fhint:flex fhint:items-center fhint:gap-1.5">
-            <label htmlFor={field("person")} className={label}>
-              {__("Specific provider", "foundhint-local-seo")}
-            </label>
-            <span className={cn(FIELD_PILL, PILL_TONES.optional)}>
-              {__("Optional", "foundhint-local-seo")}
-            </span>
-            <Hint
-              about={__("Specific provider", "foundhint-local-seo")}
-              text={__(
-                "A dentist, technician or partner company who does the work. They are added as their own entry linked to your business, which stays the provider.",
-                "foundhint-local-seo",
-              )}
-            />
-          </span>
-          <input
-            id={field("person")}
-            value={values.person.name}
-            disabled={locked}
-            onChange={(event) =>
-              set({ person: { ...values.person, name: event.target.value } })
-            }
-            placeholder={__("e.g. Dr. Farhana Rahman", "foundhint-local-seo")}
-            className={control("person")}
-          />
-          <FieldError messages={errors.person} />
-        </div>
-        <div className="fhint:grid fhint:content-start fhint:gap-1.5">
-          <label htmlFor={field("person-type")} className={label}>
-            {__("Provider is a", "foundhint-local-seo")}
-          </label>
-          <select
-            id={field("person-type")}
-            value={values.person.type}
-            disabled={locked}
-            onChange={(event) =>
-              set({ person: { ...values.person, type: event.target.value } })
-            }
-            className={cn(control("person"), "fhint:pr-8!")}
-          >
-            <option value="Person">
-              {__("Person (dentist, technician)", "foundhint-local-seo")}
-            </option>
-            <option value="Organization">
-              {__("Partner company", "foundhint-local-seo")}
-            </option>
-          </select>
-        </div>
-      </div>
+      <PersonFields form={form} />
     </EditorSection>
   );
 }

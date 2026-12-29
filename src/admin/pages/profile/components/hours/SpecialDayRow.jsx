@@ -1,9 +1,9 @@
+import { Switch } from "@/components/ui/switch";
 import { __, sprintf } from "@wordpress/i18n";
 import { cn } from "cn";
 import { errorText, linkButton, smallInput } from "../../styles";
 import DayTimes from "./DayTimes";
 import { firstOf } from "./errors";
-import OpenSwitch from "./OpenSwitch";
 import { STATE } from "./styles";
 
 /**
@@ -33,17 +33,17 @@ export function SpecialDayRow({ day, errors: dayErrors, onChange, onRemove }) {
           onChange={(next) => onChange(next)}
         />
       ) : (
-        <span className="fhint:min-w-0 fhint:flex-1 fhint:text-sm fhint:text-muted-foreground">
+        <span className="fhint:order-last fhint:min-w-0 fhint:basis-full fhint:lg:order-none fhint:lg:flex-1 fhint:lg:basis-0 fhint:text-sm fhint:text-muted-foreground">
           {__("Closed all day", "foundhint-local-seo")}
         </span>
       )}
       <button type="button" onClick={onRemove} className={linkButton}>
         {__("Remove", "foundhint-local-seo")}
       </button>
-      <OpenSwitch
-        on={day.open}
-        onToggle={() => onChange({ ...day, open: !day.open })}
-        name={sprintf(
+      <Switch
+        checked={day.open}
+        onCheckedChange={() => onChange({ ...day, open: !day.open })}
+        aria-label={sprintf(
           /* translators: %s: a date. */
           __("%s is open", "foundhint-local-seo"),
           name,

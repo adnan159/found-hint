@@ -151,7 +151,7 @@ export function Profile() {
       <div className="fhint:flex fhint:flex-col fhint:gap-4">
         {header}
         <Skeleton className="fhint:h-9 fhint:w-full" />
-        <Skeleton className="fhint:h-[320px] fhint:w-full" />
+        <Skeleton className="fhint:h-80 fhint:w-full" />
       </div>
     );
   }

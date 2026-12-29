@@ -3,14 +3,10 @@ import { cn } from "cn";
 import { BUSINESS_GROUPS, STOREFRONT_ONLY } from "../../lib/business";
 import FieldRow from "../field/FieldRow";
 import FieldGroup from "../shared/FieldGroup";
-import { muted } from "../styles";
+import { Counter } from "../shared/PanelHeading";
+import { fieldGrid, muted } from "../styles";
 import ExtraField from "./ExtraField";
 import VisitModePicker from "./VisitModePicker";
-
-// Most groups: as many columns as fit. The address: two.
-const AUTO_GRID =
-  "fhint:grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))]";
-const ADDRESS_GRID = "fhint:sm:grid-cols-2";
 
 // Fields that take a whole row: all of Business information, and the long
 // address lines.
@@ -34,6 +30,7 @@ const fullRow = (group, key) =>
  * @param {Object[]} props.photos     The listing's photos, for the picker.
  * @param {Object}   props.extras     `{ fields, typeLabel, value(key),
  *                                    onChange(key, value) }`, or null.
+ * @param {Object}   [props.counter]  `{ from_google, total }`.
  */
 export function BusinessFields({
   fields,
@@ -46,7 +43,11 @@ export function BusinessFields({
   errors,
   photos,
   extras,
+  counter,
 }) {
+  // In the first card's title bar.
+  const counterGroup = counter ? "info" : null;
+
   const row = (group) => (field) => (
     <FieldRow
       key={field.key}
@@ -80,7 +81,10 @@ export function BusinessFields({
               key={group}
               group={group}
               title={title()}
-              grid={AUTO_GRID}
+              grid={fieldGrid}
+              aside={
+                group === counterGroup ? <Counter counter={counter} /> : null
+              }
             >
               {inGroup.map(row(group))}
             </FieldGroup>
@@ -93,7 +97,7 @@ export function BusinessFields({
             key={group}
             group={group}
             title={title()}
-            grid={ADDRESS_GRID}
+            grid={fieldGrid}
           >
             {organization ? (
               <p className={cn(muted, "fhint:col-span-full fhint:m-0")}>
@@ -131,7 +135,7 @@ export function BusinessFields({
             __("Details for %s", "foundhint-local-seo"),
             extras.typeLabel,
           )}
-          grid={AUTO_GRID}
+          grid={fieldGrid}
         >
           {extras.fields.map((extra) => (
             <ExtraField

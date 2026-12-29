@@ -38,7 +38,7 @@ export function CronWarning({ job }) {
   return (
     <div
       role="status"
-      className="fhint:flex fhint:flex-wrap fhint:items-start fhint:gap-3 fhint:border fhint:border-[#E8A317] fhint:bg-[#fff8e6] fhint:px-4 fhint:py-3 fhint:text-sm fhint:text-[#6b4700]"
+      className="fhint:flex fhint:flex-wrap fhint:items-start fhint:gap-3 fhint:border fhint:border-warning-border fhint:bg-warning fhint:px-4 fhint:py-3 fhint:text-sm fhint:text-warning-foreground"
     >
       <TriangleAlertIcon
         aria-hidden="true"
@@ -64,7 +64,7 @@ export function CronWarning({ job }) {
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "fhint:inline-flex fhint:items-center fhint:justify-center fhint:cursor-pointer fhint:border fhint:border-[#E8A317] fhint:bg-card fhint:px-3 fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-bold fhint:text-[#6b4700] fhint:hover:bg-[#fff1cc]",
+          "fhint:inline-flex fhint:items-center fhint:justify-center fhint:cursor-pointer fhint:border fhint:border-warning-border fhint:bg-card fhint:px-3 fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-bold fhint:text-warning-foreground fhint:hover:bg-[#fff1cc]",
           focus,
         )}
       >

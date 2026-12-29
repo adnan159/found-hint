@@ -1,7 +1,10 @@
 import { __ } from "@wordpress/i18n";
+import { BracesIcon } from "lucide-react";
+import ExternalAction from "@/components/ExternalAction";
+import Panel from "@/components/Panel";
+import SoonTag from "@/components/SoonTag";
 import { pluginFile } from "@/lib/bootstrap";
 import { upgradeUrl } from "@/lib/pro";
-import { primaryButton } from "@/pages/profile/styles";
 
 const POINTS = [
   () =>
@@ -27,11 +30,12 @@ const POINTS = [
  */
 export function SchemaIntro() {
   return (
-    <section className="fhint:grid fhint:max-w-280 fhint:gap-6 fhint:border fhint:border-border fhint:bg-card fhint:p-6">
+    <Panel
+      icon={BracesIcon}
+      title={__("Schema Manager", "foundhint-local-seo")}
+      after={<SoonTag kind="pro" />}
+    >
       <div className="fhint:grid fhint:max-w-180 fhint:justify-items-start fhint:gap-3">
-        <h2 className="fhint:m-0 fhint:text-base fhint:font-bold">
-          {__("Schema Manager", "foundhint-local-seo")}
-        </h2>
         <p className="fhint:m-0 fhint:text-sm fhint:leading-relaxed fhint:text-muted-strong">
           {__(
             "Schema is code on your website that tells search engines what your business is, where it is and when it is open. FoundHint Premium, a separate plugin, adds it to your site.",
@@ -45,21 +49,13 @@ export function SchemaIntro() {
             </li>
           ))}
         </ul>
-        <a
-          href={upgradeUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${primaryButton} fhint:text-primary-foreground! fhint:no-underline`}
-        >
+        <ExternalAction href={upgradeUrl()}>
           {__("Unlock with Premium", "foundhint-local-seo")}
-          <span className="fhint:sr-only">
-            {__("(opens in a new tab)", "foundhint-local-seo")}
-          </span>
-        </a>
+        </ExternalAction>
       </div>
 
       <figure className="fhint:m-0 fhint:grid fhint:gap-2">
-        <figcaption className="fhint:text-[12.5px] fhint:text-muted-strong">
+        <figcaption className="fhint:text-sm fhint:text-muted-strong">
           {__(
             "Screenshot: the Schema Manager in FoundHint Premium.",
             "foundhint-local-seo",
@@ -77,7 +73,7 @@ export function SchemaIntro() {
           className="fhint:h-auto fhint:w-full fhint:border fhint:border-border"
         />
       </figure>
-    </section>
+    </Panel>
   );
 }
 

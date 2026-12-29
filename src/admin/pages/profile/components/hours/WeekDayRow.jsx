@@ -1,13 +1,13 @@
+import { Switch } from "@/components/ui/switch";
 import { __, sprintf } from "@wordpress/i18n";
 import { cn } from "cn";
 import { errorText, linkButton } from "../../styles";
 import DayTimes from "./DayTimes";
 import { firstOf } from "./errors";
-import OpenSwitch from "./OpenSwitch";
 import { STATE } from "./styles";
 
 const ROW =
-  "fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border-b fhint:border-b-border fhint:px-0.5 fhint:py-[11px] fhint:last:border-b-0";
+  "fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border-b fhint:border-b-border fhint:px-0.5 fhint:py-2.75 fhint:last:border-b-0";
 
 /**
  * One weekday: its times, or that it is closed, or that nobody has said.
@@ -26,7 +26,7 @@ export function WeekDayRow({
 
   return (
     <div className={ROW}>
-      <span className="fhint:w-24 fhint:flex-none fhint:text-sm fhint:font-bold">
+      <span className="fhint:w-24 fhint:flex-none fhint:text-sm fhint:max-lg:grow fhint:font-bold">
         {day.name}
       </span>
       {day.configured && day.open ? (
@@ -37,7 +37,7 @@ export function WeekDayRow({
           onChange={(next) => onChange(next)}
         />
       ) : (
-        <span className="fhint:flex fhint:min-w-0 fhint:flex-1 fhint:flex-wrap fhint:items-center fhint:gap-2 fhint:text-sm fhint:text-muted-foreground">
+        <span className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2 fhint:text-sm fhint:order-last fhint:min-w-0 fhint:basis-full fhint:lg:order-none fhint:lg:flex-1 fhint:lg:basis-0 fhint:text-muted-foreground">
           {day.configured
             ? __("Closed all day", "foundhint-local-seo")
             : __("Not set yet", "foundhint-local-seo")}
@@ -61,12 +61,12 @@ export function WeekDayRow({
           </span>
         </button>
       ) : null}
-      <OpenSwitch
-        on={day.configured && day.open}
-        onToggle={() =>
+      <Switch
+        checked={day.configured && day.open}
+        onCheckedChange={() =>
           onChange({ ...day, open: !(day.configured && day.open) })
         }
-        name={sprintf(
+        aria-label={sprintf(
           /* translators: %s: a weekday. */
           __("%s is open", "foundhint-local-seo"),
           day.name,

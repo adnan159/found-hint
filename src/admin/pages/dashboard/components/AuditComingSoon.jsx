@@ -1,8 +1,8 @@
 import { __ } from "@wordpress/i18n";
+import ActionButton from "@/components/ActionButton";
 import { ArrowRightIcon, GaugeIcon } from "lucide-react";
 import { Link } from "react-router";
 import Panel from "@/components/Panel";
-import PillButton from "./PillButton";
 
 /**
  * The SEO audit's place on the dashboard while the new audit is built
@@ -17,15 +17,15 @@ export function AuditComingSoon() {
   return (
     <Panel
       icon={GaugeIcon}
-      title={__("SEO Audit", "foundhint-local-seo")}
+      title={__("SEO audit", "foundhint-local-seo")}
       actions={
-        <PillButton render={<Link to="/audit" />}>
+        <ActionButton variant="outline" render={<Link to="/audit" />}>
           {__("Open Audit", "foundhint-local-seo")}
-          <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
-        </PillButton>
+          <ArrowRightIcon className="fhint:size-3.5" aria-hidden="true" />
+        </ActionButton>
       }
     >
-      <p className="fhint:m-0 fhint:text-[13.5px] fhint:leading-normal fhint:text-muted-strong">
+      <p className="fhint:m-0 fhint:text-sm fhint:leading-normal fhint:text-muted-strong">
         {__(
           "A new SEO audit summary is coming to the dashboard. Your current audit is on the SEO audit screen.",
           "foundhint-local-seo",

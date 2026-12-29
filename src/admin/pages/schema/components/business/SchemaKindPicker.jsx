@@ -63,9 +63,9 @@ export function SchemaKindPicker({ value, locked, onChange }) {
               // WordPress pulls every admin radio up 4px; 3px down sets it
               // level with the title's line, which the scope pill makes
               // taller than 20px.
-              className="fhint:m-0! fhint:mt-[3px]! fhint:flex-none fhint:accent-primary"
+              className="fhint:m-0! fhint:mt-0.75! fhint:flex-none fhint:accent-primary"
             />
-            <span className="fhint:grid fhint:min-w-0 fhint:gap-[5px]">
+            <span className="fhint:grid fhint:min-w-0 fhint:gap-1.25">
               <span className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2">
                 <strong className="fhint:text-sm fhint:leading-5">
                   {title}

@@ -8,6 +8,7 @@ import Posts from "./pages/posts";
 import Reviews from "./pages/reviews";
 import Schema from "./pages/schema";
 import NotFound from "./pages/not-found";
+import RouteError from "./pages/not-found/RouteError";
 import Profile from "./pages/profile";
 import Setup from "./pages/setup";
 import SetupGoogle from "./pages/setup/google";
@@ -38,7 +39,7 @@ export const router = createHashRouter([
   {
     path: "/",
     element: <RootLayout />,
-    errorElement: <NotFound />,
+    errorElement: <RouteError />,
     children: [
       { index: true, element: <Dashboard /> },
       { path: "audit", element: <Audit /> },

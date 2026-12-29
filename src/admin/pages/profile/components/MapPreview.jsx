@@ -41,7 +41,7 @@ export function MapPreview({ latitude, longitude, query, label }) {
       // Google's page learns it was framed by this admin screen and no more:
       // no path, so no screen name or location id goes with it.
       referrerPolicy="no-referrer"
-      className="fhint:block fhint:h-[260px] fhint:w-full fhint:border fhint:border-border fhint:bg-muted"
+      className="fhint:block fhint:h-65 fhint:w-full fhint:border fhint:border-border fhint:bg-muted"
     />
   );
 }

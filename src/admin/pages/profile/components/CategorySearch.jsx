@@ -77,7 +77,7 @@ export function CategorySearch({
   };
 
   return (
-    <div className="fhint:relative fhint:min-w-[180px] fhint:flex-1">
+    <div className="fhint:relative fhint:min-w-45 fhint:flex-1">
       <input
         role="combobox"
         aria-expanded={showing}

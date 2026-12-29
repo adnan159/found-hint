@@ -1,3 +1,4 @@
+import { selectLook } from "@/lib/fieldStyles";
 import { useId } from "react";
 import { __ } from "@wordpress/i18n";
 import { hasPro } from "@/lib/pro";
@@ -121,7 +122,7 @@ export function PostFilters({ filters, counts, onChange }) {
               onChange={(event) =>
                 onChange({ ...filters, [key]: event.target.value })
               }
-              className={input}
+              className={cn(input, selectLook)}
             >
               {options.map(([value, text]) => (
                 <option key={value} value={value}>

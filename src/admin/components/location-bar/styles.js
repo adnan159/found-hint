@@ -14,3 +14,9 @@ export const pillButton = cn(
 
 // The pill, for a link: keeps its colour against WordPress's blue link hover.
 export const pillLink = cn(pillButton, "fhint:text-foreground!");
+
+/** The bar's one main action: New Post, Send to Google. */
+export const primaryPill = cn(
+  pillButton,
+  "fhint:border-primary fhint:bg-primary fhint:text-primary-foreground! fhint:hover:bg-primary/90 fhint:disabled:border-border fhint:disabled:bg-border fhint:disabled:text-muted-foreground!",
+);

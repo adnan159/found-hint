@@ -47,9 +47,10 @@ export default function useLocationBranches({ pro, open, locationId, choose }) {
     ? locationId
     : 0;
 
-  const { data: branchState } = useGetLocationSchemaQuery(branchId, {
-    skip: !pro || !branchId || !open,
-  });
+  const { data: branchState, isLoading: branchLoading } =
+    useGetLocationSchemaQuery(branchId, {
+      skip: !pro || !branchId || !open,
+    });
 
   // A pill switches the bar; the unsaved-changes guard prompts first.
   const pickBranch = (id) => {
@@ -66,6 +67,7 @@ export default function useLocationBranches({ pro, open, locationId, choose }) {
       : branchId
         ? lockedLocationState(SAMPLE_SCHEMA)
         : null,
+    loading: branchLoading,
     pickBranch,
   };
 }

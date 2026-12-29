@@ -19,7 +19,7 @@ export function SoonTag({ kind = "soon", className }) {
     return (
       <span
         className={cn(
-          "fhint:inline-flex fhint:items-center fhint:rounded-full fhint:border fhint:border-primary/40 fhint:bg-linear-to-r fhint:from-notice fhint:to-card fhint:px-2 fhint:py-[3px] fhint:text-[10px] fhint:leading-none fhint:font-extrabold fhint:tracking-[0.08em] fhint:whitespace-nowrap fhint:text-notice-foreground fhint:uppercase fhint:shadow-[0_1px_2px_rgb(255_107_53/0.18)]",
+          "fhint:inline-flex fhint:items-center fhint:rounded-full fhint:border fhint:border-primary/40 fhint:bg-linear-to-r fhint:from-notice fhint:to-card fhint:px-2 fhint:py-0.75 fhint:text-[10px] fhint:leading-none fhint:font-extrabold fhint:tracking-[0.08em] fhint:whitespace-nowrap fhint:text-notice-foreground fhint:uppercase fhint:shadow-[0_1px_2px_rgb(255_107_53/0.18)]",
           className,
         )}
       >

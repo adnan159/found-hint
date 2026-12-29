@@ -76,7 +76,7 @@ export function QuickTemplates({ review, context, templates, rating, onPick }) {
       {gaps.length ? (
         <p
           role="status"
-          className="fhint:m-0 fhint:text-[12.5px] fhint:text-[#8a5a00]"
+          className="fhint:m-0 fhint:text-[12.5px] fhint:text-warning-foreground"
         >
           {sprintf(
             /* translators: %s: placeholders, e.g. "{{location_city}}". */

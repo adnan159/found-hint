@@ -73,7 +73,7 @@ export function BusinessBar({
     .join("  ·  ");
 
   return (
-    <div className="fhint:box-border fhint:flex fhint:min-h-[68px] fhint:flex-wrap fhint:items-center fhint:gap-x-4 fhint:gap-y-3 fhint:border-b fhint:border-b-divider fhint:bg-card fhint:px-4 fhint:py-2.5">
+    <div className="fhint:box-border fhint:flex fhint:min-h-17 fhint:flex-wrap fhint:items-center fhint:gap-x-4 fhint:gap-y-3 fhint:border-b fhint:border-b-divider fhint:bg-card fhint:px-4 fhint:py-2.5">
       {/* The listing's own logo from Google; without one, its initials. */}
       <span
         aria-hidden="true"
@@ -92,7 +92,7 @@ export function BusinessBar({
           initials(name)
         )}
       </span>
-      <div className="fhint:min-w-[180px] fhint:flex-1">
+      <div className="fhint:min-w-45 fhint:flex-1">
         <p className="fhint:m-0 fhint:truncate fhint:text-[16px] fhint:leading-tight fhint:font-extrabold fhint:tracking-[-0.01em]">
           {name}
         </p>

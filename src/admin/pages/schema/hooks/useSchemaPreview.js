@@ -31,38 +31,59 @@ export default function useSchemaPreview({
   state,
   skip,
 }) {
-  const [preview, { isLoading }] = usePreviewSchemaMutation();
+  const [preview] = usePreviewSchemaMutation();
   const [built, setBuilt] = useState(null);
-  const timer = useRef(0);
+  // Counts the wait as well as the request, and starts true: before the
+  // first build there is no telling whether anything prints.
+  const [building, setBuilding] = useState(!skip);
+  const run = useRef(0);
 
   useEffect(() => {
     if (skip) {
       return undefined;
     }
 
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(async () => {
+    // A build that a newer change has overtaken is dropped when it lands.
+    run.current += 1;
+    const current = run.current;
+
+    setBuilding(true);
+
+    const timer = window.setTimeout(async () => {
+      let result = null;
+
       try {
-        setBuilt(
-          await preview({
-            entity,
-            ...(id === undefined ? {} : { id }),
-            ...(list === undefined ? {} : { list }),
-            draft: dirty ? draft : {},
-          }).unwrap(),
-        );
+        result = await preview({
+          entity,
+          ...(id === undefined ? {} : { id }),
+          ...(list === undefined ? {} : { list }),
+          draft: dirty ? draft : {},
+        }).unwrap();
       } catch {
         // Keep the last good preview.
       }
+
+      if (current !== run.current) {
+        return;
+      }
+
+      if (result) {
+        setBuilt(result);
+      }
+
+      setBuilding(false);
     }, DELAY);
 
-    return () => window.clearTimeout(timer.current);
+    return () => {
+      window.clearTimeout(timer);
+      run.current += 1;
+    };
   }, [entity, id, list, draft, dirty, state, skip, preview]);
 
   return {
     document: built?.document ?? null,
     result: built,
-    loading: isLoading,
+    loading: building && !skip,
     clear: () => setBuilt(null),
   };
 }

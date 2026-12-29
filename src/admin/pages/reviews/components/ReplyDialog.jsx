@@ -5,7 +5,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { dialogButton, primaryAction } from "../styles";
 import { useSaveReviewReplyMutation } from "@/store/api/reviewsApi";
 import { MAX_BYTES, bytes, firstNameOf } from "../lib/replies";
-import ReviewsDialog from "./ReviewsDialog";
+import DialogFrame from "@/components/DialogFrame";
 import QuickReply from "./reply/QuickReply";
 import QuickTemplates from "./reply/QuickTemplates";
 import ReplyField from "./reply/ReplyField";
@@ -69,7 +69,7 @@ export function ReplyDialog({ review, context, onClose }) {
   };
 
   return (
-    <ReviewsDialog
+    <DialogFrame
       title={
         name
           ? sprintf(
@@ -84,7 +84,7 @@ export function ReplyDialog({ review, context, onClose }) {
         "foundhint-local-seo",
       )}
       onClose={onClose}
-      width="fhint:sm:max-w-[680px]"
+      width="fhint:sm:max-w-170"
       note={__(
         "Publishing posts this reply on your Google profile.",
         "foundhint-local-seo",
@@ -143,7 +143,7 @@ export function ReplyDialog({ review, context, onClose }) {
           onChange={change}
         />
       </form>
-    </ReviewsDialog>
+    </DialogFrame>
   );
 }
 

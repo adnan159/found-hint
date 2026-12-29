@@ -62,7 +62,7 @@ export function Panel({
           </span>
         ) : null}
         {description ? (
-          <div className="fhint:grid fhint:min-w-0 fhint:flex-1 fhint:gap-0.5">
+          <div className="fhint:grid fhint:min-w-0 fhint:grow fhint:basis-36 fhint:gap-0.5">
             <div className="fhint:flex fhint:items-center fhint:gap-2">
               <h2 id={id} className={panelTitle}>
                 {title}

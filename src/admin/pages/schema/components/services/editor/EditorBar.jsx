@@ -1,8 +1,13 @@
 import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
 import { PencilIcon } from "lucide-react";
-import { quietButton } from "@/pages/profile/styles";
-import { panel, panelHeader, panelTitle } from "../../styles";
+import {
+  dialogButton,
+  groupHead,
+  panel,
+  panelHeader,
+  panelTitle,
+} from "../../styles";
 
 /**
  * The editor's head card: which service is open, and the way to remove it
@@ -19,7 +24,7 @@ export function EditorBar({ title, canRemove, onRemove }) {
           <PencilIcon className="fhint:size-4" />
         </span>
         <span className="fhint:grid fhint:min-w-0 fhint:flex-1 fhint:gap-0.5">
-          <span className="fhint:text-[11.5px] fhint:font-bold fhint:tracking-[0.06em] fhint:text-muted-strong fhint:uppercase">
+          <span className={groupHead}>
             {__("Editing", "foundhint-local-seo")}
           </span>
           <h2 className={cn(panelTitle, "fhint:truncate")}>{title}</h2>
@@ -28,7 +33,7 @@ export function EditorBar({ title, canRemove, onRemove }) {
           <button
             type="button"
             onClick={onRemove}
-            className={cn(quietButton, "fhint:px-3 fhint:text-destructive")}
+            className={cn(dialogButton, "fhint:text-destructive")}
           >
             {__("Remove Service", "foundhint-local-seo")}
           </button>

@@ -95,7 +95,7 @@ export function buildProfileTabs({
               to="/business/details"
               className="fhint:font-extrabold fhint:text-foreground! fhint:underline"
             >
-              {__("Edit these details", "foundhint-local-seo")}
+              {__("Edit These Details", "foundhint-local-seo")}
             </Link>
           </p>
         </>
@@ -104,7 +104,7 @@ export function buildProfileTabs({
     {
       id: "address",
       icon: MapPinIcon,
-      label: __("Address & Location", "foundhint-local-seo"),
+      label: __("Address & location", "foundhint-local-seo"),
       saveLabel: __("Save Address", "foundhint-local-seo"),
       content: (
         <>
@@ -122,7 +122,7 @@ export function buildProfileTabs({
     {
       id: "hours",
       icon: ClockIcon,
-      label: __("Business Hours", "foundhint-local-seo"),
+      label: __("Business hours", "foundhint-local-seo"),
       saveLabel: __("Save Hours", "foundhint-local-seo"),
       badge: sprintf(
         /* translators: %d: number of days of the week. */
@@ -143,7 +143,7 @@ export function buildProfileTabs({
     {
       id: "social",
       icon: Share2Icon,
-      label: __("Social Links", "foundhint-local-seo"),
+      label: __("Social links", "foundhint-local-seo"),
       saveLabel: __("Save Links", "foundhint-local-seo"),
       badge: sprintf(
         /* translators: %d: number of links. */

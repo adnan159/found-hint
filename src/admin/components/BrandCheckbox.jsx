@@ -17,7 +17,7 @@ export function BrandCheckbox({ className, ...props }) {
   return (
     <Checkbox
       className={cn(
-        "fhint:size-[18px] fhint:border-[#b9b2af] fhint:bg-card",
+        "fhint:size-4.5 fhint:border-[#b9b2af] fhint:bg-card",
         className,
       )}
       {...props}

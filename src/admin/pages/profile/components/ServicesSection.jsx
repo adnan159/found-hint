@@ -1,16 +1,11 @@
+import ServiceRow from "./services/ServiceRow";
+import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { cn } from "cn";
 import NoticeBar from "@/components/NoticeBar";
 import ServiceDialog from "./ServiceDialog";
-import {
-  errorText,
-  help,
-  linkButton,
-  primaryButton,
-  tag,
-  tagTones,
-} from "../styles";
+import { errorText, help, primaryButton } from "../styles";
 
 const DEFAULT_CURRENCY = "USD";
 
@@ -23,28 +18,6 @@ const blank = (currency) => ({
   google_item_type: "",
   google_service_type_id: "",
 });
-
-function priceText(item) {
-  if (item.price === "" || item.price === null || item.price === undefined) {
-    return "";
-  }
-
-  const amount = Number(item.price);
-
-  if (Number.isNaN(amount)) {
-    return String(item.price);
-  }
-
-  try {
-    return new Intl.NumberFormat(undefined, {
-      style: "currency",
-      currency: item.currency || "USD",
-      maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-    }).format(amount);
-  } catch {
-    return `${item.currency} ${amount}`.trim();
-  }
-}
 
 // The errors of one row, with its `items.N.` prefix taken off.
 function rowErrors(errors, index) {
@@ -98,7 +71,8 @@ export function ServicesSection({ model, onChange, errors, services }) {
           onClick={() => setEditing({ index: null, draft: blank(currency) })}
           className={primaryButton}
         >
-          {__("+ Add Service", "foundhint-local-seo")}
+          <PlusIcon aria-hidden="true" className="fhint:size-3.5" />
+          {__("Add Service", "foundhint-local-seo")}
         </button>
       </div>
 
@@ -110,90 +84,15 @@ export function ServicesSection({ model, onChange, errors, services }) {
 
       {model.length ? (
         <ul className="fhint:m-0 fhint:list-none fhint:border fhint:border-border fhint:p-0">
-          {model.map((item, index) => {
-            const problems = rowErrors(errors, index);
-            const price = priceText(item);
-
-            return (
-              <li
-                key={item.id ?? `new-${index}`}
-                className="fhint:m-0 fhint:flex fhint:flex-wrap fhint:items-start fhint:gap-3 fhint:border-b fhint:border-b-border fhint:px-3.5 fhint:py-3 fhint:last:border-b-0"
-              >
-                <div className="fhint:grid fhint:min-w-[200px] fhint:flex-1 fhint:gap-1">
-                  <span className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2">
-                    <strong className="fhint:text-sm">{item.name}</strong>
-                    <span
-                      className={cn(
-                        tag,
-                        item.status === "active" ? tagTones.ok : tagTones.quiet,
-                      )}
-                    >
-                      {item.status === "active"
-                        ? __("Offered", "foundhint-local-seo")
-                        : __("Hidden", "foundhint-local-seo")}
-                    </span>
-                    {item.google_service_type_id ? (
-                      <span className={cn(tag, tagTones.accent)}>
-                        {__("Google service", "foundhint-local-seo")}
-                      </span>
-                    ) : null}
-                    {!item.id ? (
-                      <span className={cn(tag, tagTones.accent)}>
-                        {__("New", "foundhint-local-seo")}
-                      </span>
-                    ) : null}
-                  </span>
-                  <span
-                    className={cn(
-                      "fhint:text-sm fhint:leading-[1.45]",
-                      item.description
-                        ? "fhint:text-foreground-soft"
-                        : "fhint:text-muted-foreground",
-                    )}
-                  >
-                    {item.description ||
-                      __("No description yet.", "foundhint-local-seo")}
-                  </span>
-                  {problems.map((message) => (
-                    <span key={message} role="alert" className={errorText}>
-                      {message}
-                    </span>
-                  ))}
-                </div>
-                {price ? (
-                  <span className="fhint:text-sm fhint:font-bold">{price}</span>
-                ) : null}
-                <span className="fhint:flex fhint:gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setEditing({ index, draft: item })}
-                    aria-label={sprintf(
-                      /* translators: %s: a service name. */
-                      __("Edit %s", "foundhint-local-seo"),
-                      item.name,
-                    )}
-                    className={linkButton}
-                  >
-                    {__("Edit", "foundhint-local-seo")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onChange(model.filter((_, at) => at !== index))
-                    }
-                    aria-label={sprintf(
-                      /* translators: %s: a service name. */
-                      __("Remove %s", "foundhint-local-seo"),
-                      item.name,
-                    )}
-                    className={cn(linkButton, "fhint:text-destructive")}
-                  >
-                    {__("Remove", "foundhint-local-seo")}
-                  </button>
-                </span>
-              </li>
-            );
-          })}
+          {model.map((item, index) => (
+            <ServiceRow
+              key={item.id ?? `new-${index}`}
+              item={item}
+              problems={rowErrors(errors, index)}
+              onEdit={() => setEditing({ index, draft: item })}
+              onRemove={() => onChange(model.filter((_, at) => at !== index))}
+            />
+          ))}
         </ul>
       ) : (
         <div className="fhint:border fhint:border-dashed fhint:border-input fhint:px-5 fhint:py-7 fhint:text-center">
@@ -202,7 +101,7 @@ export function ServicesSection({ model, onChange, errors, services }) {
           </strong>
           <span className={help}>
             {__(
-              "Press Add service to list what you offer. Use the words customers would search for.",
+              "Press Add Service to list what you offer. Use the words customers would search for.",
               "foundhint-local-seo",
             )}
           </span>

@@ -14,11 +14,8 @@ import {
   useGetLocationsQuery,
   useUpdateLocationMutation,
 } from "@/store/api/locationsApi";
-import OpeningHoursEditor, {
-  emptyHoursState,
-  hoursToState,
-  stateToPayload,
-} from "./OpeningHoursEditor";
+import { emptyHoursState, hoursToState, stateToPayload } from "../lib/hours";
+import OpeningHoursEditor from "./OpeningHoursEditor";
 import StepActions from "./StepActions";
 
 /**
@@ -48,7 +45,7 @@ export function HoursStep({ onDone, onBack, onSkip }) {
   // exists. Saying so beats showing an editor that cannot save.
   if (!location) {
     return (
-      <div className="fhint:flex fhint:flex-col fhint:gap-6">
+      <div className="fhint:grid fhint:gap-5">
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -90,7 +87,7 @@ export function HoursStep({ onDone, onBack, onSkip }) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="fhint:flex fhint:flex-col fhint:gap-6">
+    <form onSubmit={onSubmit} className="fhint:grid fhint:gap-5">
       <RequestError error={error} />
 
       <OpeningHoursEditor

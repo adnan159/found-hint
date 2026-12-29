@@ -43,7 +43,7 @@ export function ReviewStats({ reviews }) {
             key={stat.label}
             className={cn("fhint:border fhint:p-3 fhint:@md:p-4", stat.tone)}
           >
-            <dt className="fhint:text-[13px] fhint:leading-4 fhint:font-medium fhint:capitalize">
+            <dt className="fhint:text-sm fhint:leading-4 fhint:font-medium">
               {stat.label}
             </dt>
             <dd className="fhint:m-0 fhint:mt-1.5 fhint:text-[22px] fhint:leading-8 fhint:font-bold fhint:tracking-[-0.02em] fhint:tabular-nums fhint:@md:text-[30px]">

@@ -5,7 +5,7 @@ import { focus, help, primaryButton, primaryLink } from "../styles";
 
 const pill = (on) =>
   cn(
-    "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-2 fhint:rounded-full fhint:border fhint:px-3 fhint:py-[7px] fhint:text-sm",
+    "fhint:inline-flex fhint:cursor-pointer fhint:items-center fhint:gap-2 fhint:rounded-full fhint:border fhint:px-3 fhint:py-1.75 fhint:text-sm",
     on
       ? "fhint:border-primary fhint:bg-notice fhint:font-bold fhint:text-notice-foreground"
       : "fhint:border-border fhint:bg-card fhint:font-medium fhint:text-foreground-soft",
@@ -17,7 +17,7 @@ function Box({ on }) {
     <span
       aria-hidden="true"
       className={cn(
-        "fhint:grid fhint:size-[15px] fhint:flex-none fhint:place-items-center fhint:rounded-[3px] fhint:border fhint:text-[10px] fhint:font-extrabold fhint:text-primary-foreground",
+        "fhint:grid fhint:size-3.75 fhint:flex-none fhint:place-items-center fhint:rounded-[3px] fhint:border fhint:text-[10px] fhint:font-extrabold fhint:text-primary-foreground",
         on
           ? "fhint:border-primary fhint:bg-primary"
           : "fhint:border-muted-foreground fhint:bg-card",
@@ -172,7 +172,7 @@ export function AttributesSection({
       })}
 
       {!definitions.length ? (
-        <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border fhint:border-dashed fhint:border-input fhint:bg-muted fhint:px-[15px] fhint:py-[13px]">
+        <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border fhint:border-dashed fhint:border-input fhint:bg-muted fhint:px-3.75 fhint:py-3.25">
           <div className="fhint:min-w-0 fhint:flex-1">
             <strong className="fhint:block fhint:text-sm">
               {google?.mapped

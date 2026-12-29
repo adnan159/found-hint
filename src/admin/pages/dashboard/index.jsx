@@ -40,7 +40,12 @@ export default function DashboardPage() {
   // A fresh site has nothing to summarise, so the introduction is the
   // screen. Once a business is saved this renders the dashboard instead.
   if (showGetStarted) {
-    return <GetStarted />;
+    return (
+      <>
+        <DashboardHeader isLoading />
+        <GetStarted />
+      </>
+    );
   }
 
   const cardState = { isLoading: false, isError, onRetry: refetch };
@@ -59,15 +64,15 @@ export default function DashboardPage() {
 
       {/* Two columns that stack on their own, so a short card leaves no gap
           beside a tall one. */}
-      <div className="fhint:grid fhint:items-start fhint:gap-6 fhint:xl:grid-cols-2">
-        <div className="fhint:grid fhint:min-w-0 fhint:gap-6">
+      <div className="fhint:grid fhint:items-start fhint:gap-5 fhint:xl:grid-cols-2">
+        <div className="fhint:grid fhint:min-w-0 fhint:gap-5">
           <CompletenessCard
             completeness={dashboard?.completeness}
             {...cardState}
           />
           <SearchTermsCard />
         </div>
-        <div className="fhint:grid fhint:min-w-0 fhint:gap-6">
+        <div className="fhint:grid fhint:min-w-0 fhint:gap-5">
           <ReviewsCard reviews={dashboard?.reviews} {...cardState} />
           <TasksCard reply={dashboard?.reviews?.reply} />
           <AuditComingSoon />

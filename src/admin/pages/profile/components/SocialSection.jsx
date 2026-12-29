@@ -68,7 +68,7 @@ export function SocialSection({ model, onChange, errors, social }) {
         <div className={GRID}>{onGoogle.map(card)}</div>
       </div>
 
-      <div className="fhint:grid fhint:gap-3 fhint:border-t fhint:border-t-border fhint:pt-[18px]">
+      <div className="fhint:grid fhint:gap-3 fhint:border-t fhint:border-t-border fhint:pt-4.5">
         <div>
           <h3 className={cn(label, "fhint:m-0 fhint:text-sm")}>
             {__("Booking and messaging", "foundhint-local-seo")}
@@ -92,7 +92,7 @@ export function SocialSection({ model, onChange, errors, social }) {
       </div>
 
       {elsewhere.length ? (
-        <div className="fhint:grid fhint:gap-3 fhint:border-t fhint:border-t-border fhint:pt-[18px]">
+        <div className="fhint:grid fhint:gap-3 fhint:border-t fhint:border-t-border fhint:pt-4.5">
           <div>
             <h3 className={cn(label, "fhint:m-0 fhint:text-sm")}>
               {__("Directories and review sites", "foundhint-local-seo")}

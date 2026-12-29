@@ -93,7 +93,7 @@ export function AdditionalPhonesField({ value, onChange, errors, country }) {
                   index + 1,
                 )}
                 className={cn(
-                  "fhint:grid fhint:w-[42px] fhint:flex-none fhint:cursor-pointer fhint:place-items-center fhint:border fhint:border-input fhint:bg-card fhint:text-muted-strong fhint:hover:text-foreground",
+                  "fhint:grid fhint:w-10.5 fhint:flex-none fhint:cursor-pointer fhint:place-items-center fhint:border fhint:border-input fhint:bg-card fhint:text-muted-strong fhint:hover:text-foreground",
                   focus,
                 )}
               >

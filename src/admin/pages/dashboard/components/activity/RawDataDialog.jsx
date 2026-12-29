@@ -1,7 +1,7 @@
 import { __, sprintf } from "@wordpress/i18n";
 import { toast } from "sonner";
 import { dialogButton, primaryAction } from "@/lib/panelStyles";
-import ReviewsDialog from "@/pages/reviews/components/ReviewsDialog";
+import DialogFrame from "@/components/DialogFrame";
 import { csvText, downloadCsv } from "@/pages/reviews/lib/csv";
 import { dayLabel, rawRows } from "../../lib/activity";
 
@@ -33,7 +33,7 @@ export function RawDataDialog({ report, onClose }) {
   };
 
   return (
-    <ReviewsDialog
+    <DialogFrame
       title={__("Activity data", "foundhint-local-seo")}
       description={sprintf(
         weekly
@@ -58,7 +58,7 @@ export function RawDataDialog({ report, onClose }) {
       }
     >
       <div className="fhint:max-h-[52vh] fhint:overflow-auto fhint:border fhint:border-border">
-        <table className="fhint:w-full fhint:min-w-120 fhint:border-collapse fhint:text-[13px]">
+        <table className="fhint:w-full fhint:min-w-120 fhint:border-collapse fhint:text-sm">
           <thead className="fhint:sticky fhint:top-0 fhint:bg-muted">
             <tr>
               {header.map((title) => (
@@ -87,7 +87,7 @@ export function RawDataDialog({ report, onClose }) {
           </tbody>
         </table>
       </div>
-    </ReviewsDialog>
+    </DialogFrame>
   );
 }
 

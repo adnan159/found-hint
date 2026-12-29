@@ -5,12 +5,12 @@ import { changeCell, timesShown } from "../../lib/searchTerms";
 const TONES = {
   up: "fhint:text-success",
   down: "fhint:text-destructive",
-  new: "fhint:text-[#2A5D8F]",
+  new: "fhint:text-info",
   none: "fhint:text-muted-strong",
 };
 
 const head =
-  "fhint:border-b fhint:border-b-border fhint:pt-0 fhint:pb-2.5 fhint:text-[13px] fhint:font-medium fhint:text-muted-strong fhint:capitalize";
+  "fhint:border-b fhint:border-b-border fhint:pt-0 fhint:pb-2.5 fhint:text-sm fhint:font-medium fhint:text-muted-strong";
 
 /**
  * The terms: what was searched, how often the profile was shown for it, and
@@ -22,7 +22,7 @@ const head =
  */
 export function TermsTable({ rows }) {
   return (
-    <table className="fhint:w-full fhint:border-collapse fhint:text-[13.5px]">
+    <table className="fhint:w-full fhint:border-collapse fhint:text-sm">
       <thead>
         <tr>
           <th scope="col" className={cn(head, "fhint:text-left")}>
@@ -55,7 +55,7 @@ export function TermsTable({ rows }) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "fhint:text-[12px] fhint:font-bold",
+                    "fhint:text-sm fhint:font-bold",
                     TONES[change.tone],
                   )}
                 >

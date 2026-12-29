@@ -24,7 +24,7 @@ export function PeriodTabs({ value, onChange }) {
           aria-pressed={value === period.key}
           onClick={() => onChange(period.key)}
           className={cn(
-            "fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:h-7 fhint:px-3 fhint:py-0 fhint:text-[12.5px] fhint:leading-none fhint:font-bold fhint:whitespace-nowrap fhint:capitalize fhint:transition-colors",
+            "fhint:cursor-pointer fhint:rounded-full fhint:border-0 fhint:h-7 fhint:px-3 fhint:py-0 fhint:text-[12.5px] fhint:leading-none fhint:font-bold fhint:whitespace-nowrap fhint:transition-colors",
             "fhint:focus-visible:outline-2 fhint:focus-visible:outline-offset-2 fhint:focus-visible:outline-ring",
             value === period.key
               ? "fhint:bg-card fhint:text-foreground fhint:shadow-sm"

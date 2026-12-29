@@ -1,3 +1,4 @@
+import { softAction } from "@/lib/panelStyles";
 import { __, sprintf } from "@wordpress/i18n";
 import { XIcon } from "lucide-react";
 import { Link } from "react-router";
@@ -31,7 +32,7 @@ export function MissingList({ items }) {
             >
               <XIcon className="fhint:size-3" />
             </span>
-            <span className="fhint:min-w-0 fhint:flex-1 fhint:text-[13.5px]">
+            <span className="fhint:min-w-0 fhint:flex-1 fhint:text-sm">
               {todo}
             </span>
             <Link
@@ -41,7 +42,7 @@ export function MissingList({ items }) {
                 __("Fix: %s", "foundhint-local-seo"),
                 todo,
               )}
-              className="fhint:rounded-full fhint:bg-notice fhint:px-3 fhint:py-1.25 fhint:text-[12px] fhint:font-bold fhint:text-link-accent! fhint:no-underline fhint:hover:underline"
+              className={softAction}
             >
               {__("Fix", "foundhint-local-seo")}
             </Link>

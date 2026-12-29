@@ -33,7 +33,7 @@ export function SaveBar({ dirty, saving, status, live, onSave }) {
         : "fhint:text-muted-strong";
 
   return (
-    <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border-t fhint:border-t-border fhint:px-[22px] fhint:py-3.5">
+    <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3 fhint:border-t fhint:border-t-border fhint:px-5.5 fhint:py-3.5">
       <span
         role="status"
         aria-live="polite"

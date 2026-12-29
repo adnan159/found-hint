@@ -1,10 +1,11 @@
+import { PlusIcon, XIcon } from "lucide-react";
 import { __, sprintf } from "@wordpress/i18n";
 import { cn } from "cn";
 import { focus, linkButton, smallInput } from "../../styles";
 
 const choice = (on) =>
   cn(
-    "fhint:inline-flex fhint:min-h-8.5 fhint:cursor-pointer fhint:items-center fhint:border fhint:px-[11px] fhint:py-1.25 fhint:text-sm",
+    "fhint:inline-flex fhint:min-h-8.5 fhint:cursor-pointer fhint:items-center fhint:border fhint:px-2.75 fhint:py-1.25 fhint:text-sm",
     on
       ? "fhint:border-primary fhint:bg-notice fhint:font-extrabold fhint:text-notice-foreground"
       : "fhint:border-border fhint:bg-card fhint:font-semibold fhint:text-foreground-soft",
@@ -26,7 +27,7 @@ export function DayTimes({ day, onChange, errors, name }) {
     });
 
   return (
-    <div className="fhint:flex fhint:min-w-0 fhint:flex-1 fhint:flex-wrap fhint:items-center fhint:gap-2">
+    <div className="fhint:order-last fhint:flex fhint:min-w-0 fhint:basis-full fhint:flex-wrap fhint:items-center fhint:gap-2 fhint:lg:order-none fhint:lg:flex-1 fhint:lg:basis-0">
       <button
         type="button"
         aria-pressed={day.all}
@@ -105,7 +106,7 @@ export function DayTimes({ day, onChange, errors, name }) {
                       focus,
                     )}
                   >
-                    ×
+                    <XIcon aria-hidden="true" className="fhint:size-3.5" />
                   </button>
                 ) : null}
               </span>
@@ -121,7 +122,11 @@ export function DayTimes({ day, onChange, errors, name }) {
             }
             className={linkButton}
           >
-            {__("+ Add a Break", "foundhint-local-seo")}
+            <PlusIcon
+              aria-hidden="true"
+              className="fhint:mr-1 fhint:inline fhint:size-3.5 fhint:align-[-2px]"
+            />
+            {__("Add a Break", "foundhint-local-seo")}
           </button>
         </span>
       ) : null}

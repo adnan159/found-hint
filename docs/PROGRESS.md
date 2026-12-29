@@ -138,8 +138,8 @@ prototype's design language with shadcn/ui on Tailwind v4.
   for both documented error shapes (`data.fields` machine codes and
   WordPress's `data.params`).
 - Screens: Dashboard, Business, Locations (list + detail), Services,
-  Settings. Shared pieces: `PageHeader` (moves focus to the heading on
-  route change), `SectionCard`, `NoticeBar`, `RequestError`.
+  Settings. Shared pieces: `ScreenTitleBar` (moves focus to the heading on
+  route change), `Panel`, `NoticeBar`, `RequestError`.
 - `OpeningHoursEditor` — the full week, preserving the three-state model
   (not set / closed / open) and split shifts, and omitting unset days from
   the payload so "never said" is never published as "closed".

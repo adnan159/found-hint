@@ -1,3 +1,4 @@
+import { relativeTime } from "@/lib/relativeTime";
 import { __, sprintf } from "@wordpress/i18n";
 import { RefreshCwIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
@@ -6,10 +7,9 @@ import { toast } from "sonner";
 import { cn } from "cn";
 import Hint from "@/components/Hint";
 import { errorMessage } from "@/lib/errors";
-import { pillButton } from "@/pages/profile/components/header/styles";
+import { pillButton } from "@/components/location-bar/styles";
 import { useRefreshFromGoogleMutation } from "@/store/api/profileApi";
 import { schemaManagerApi } from "@/store/api/schemaManagerApi";
-import { relative } from "../../lib/schema";
 
 /**
  * The page's title bar, drawn like the Business Profile's: breadcrumb and
@@ -91,7 +91,7 @@ function RefreshActions({ syncedAt, locationId }) {
           {sprintf(
             /* translators: %s: e.g. "2 hours ago". */
             __("Synced from Google %s", "foundhint-local-seo"),
-            relative(syncedAt),
+            relativeTime(syncedAt),
           )}
         </span>
       ) : null}

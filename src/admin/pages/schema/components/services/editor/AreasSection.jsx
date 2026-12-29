@@ -1,10 +1,10 @@
-import { focus } from "@/pages/profile/styles";
-import { __, sprintf } from "@wordpress/i18n";
+import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
-import { MapIcon, XIcon } from "lucide-react";
-import { useState } from "react";
+import { MapIcon } from "lucide-react";
+import { useRef, useState } from "react";
 import { AREA_TYPES, areaTypeLabel, withArea } from "../../../lib/service";
-import { chip, input, muted } from "../../styles";
+import RemovableChip from "../../shared/RemovableChip";
+import { chip, dialogButton, input, muted, select } from "../../styles";
 import { EditorSection } from "./EditorSection";
 import { FieldError } from "./FieldError";
 
@@ -18,6 +18,7 @@ import { FieldError } from "./FieldError";
  */
 export function AreasSection({ form, suggestions = [] }) {
   const { values, set, locked, errors } = form;
+  const box = useRef(null);
   const [name, setName] = useState("");
   const [type, setType] = useState("City");
   const areas = values.areas ?? [];
@@ -33,6 +34,12 @@ export function AreasSection({ form, suggestions = [] }) {
   const addTyped = () => {
     add(name, type);
     setName("");
+  };
+
+  // Focus goes back to the box: the button pressed has just gone.
+  const remove = (area) => {
+    set({ areas: areas.filter((item) => item !== area) });
+    box.current?.focus();
   };
 
   // Google's places not already on the list, under any type.
@@ -55,37 +62,15 @@ export function AreasSection({ form, suggestions = [] }) {
         aria-label={__("Areas served", "foundhint-local-seo")}
       >
         {areas.map((area) => (
-          <li
+          <RemovableChip
             key={`${area.type}-${area.name}`}
-            className="fhint:inline-flex fhint:items-center fhint:gap-1.5 fhint:border fhint:border-input fhint:bg-card fhint:py-1 fhint:pr-1 fhint:pl-2.5 fhint:text-sm"
-          >
-            <strong>{area.name}</strong>
-            <span className="fhint:text-[11.5px] fhint:text-muted-strong">
-              {areaTypeLabel(area.type)}
-            </span>
-            {locked ? null : (
-              <button
-                type="button"
-                onClick={() =>
-                  set({ areas: areas.filter((item) => item !== area) })
-                }
-                aria-label={sprintf(
-                  /* translators: %s: a place name. */
-                  __("Remove %s", "foundhint-local-seo"),
-                  area.name,
-                )}
-                className={cn(
-                  "fhint:inline-flex fhint:cursor-pointer fhint:border-0 fhint:bg-transparent fhint:p-0.5 fhint:text-muted-strong",
-                  focus,
-                )}
-              >
-                <XIcon aria-hidden="true" className="fhint:size-3.5" />
-              </button>
-            )}
-          </li>
+            text={area.name}
+            note={areaTypeLabel(area.type)}
+            onRemove={locked ? null : () => remove(area)}
+          />
         ))}
         {!areas.length ? (
-          <li className={muted}>
+          <li className={cn(muted, "fhint:m-0")}>
             {__("No areas yet.", "foundhint-local-seo")}
           </li>
         ) : null}
@@ -94,6 +79,8 @@ export function AreasSection({ form, suggestions = [] }) {
       {locked ? null : (
         <div className="fhint:flex fhint:flex-wrap fhint:gap-2">
           <input
+            ref={box}
+            type="text"
             value={name}
             onChange={(event) => setName(event.target.value)}
             onKeyDown={(event) => {
@@ -107,13 +94,16 @@ export function AreasSection({ form, suggestions = [] }) {
               "foundhint-local-seo",
             )}
             aria-label={__("Area name", "foundhint-local-seo")}
-            className={cn(input("open"), "fhint:max-w-[260px] fhint:flex-1")}
+            className={cn(
+              input("open"),
+              "fhint:w-auto fhint:max-w-65 fhint:min-w-45 fhint:flex-1",
+            )}
           />
           <select
             value={type}
             onChange={(event) => setType(event.target.value)}
             aria-label={__("Area type", "foundhint-local-seo")}
-            className={cn(input("open"), "fhint:w-auto fhint:pr-8!")}
+            className={cn(select("open"), "fhint:w-auto")}
           >
             {AREA_TYPES.map(([key, text]) => (
               <option key={key} value={key}>
@@ -125,10 +115,7 @@ export function AreasSection({ form, suggestions = [] }) {
             type="button"
             disabled={!name.trim()}
             onClick={addTyped}
-            className={cn(
-              "fhint:inline-flex fhint:items-center fhint:justify-center fhint:cursor-pointer fhint:border-0 fhint:bg-[#201e1d] fhint:px-4 fhint:min-h-8.5 fhint:py-1.25 fhint:text-[13px] fhint:font-bold fhint:text-white fhint:disabled:cursor-not-allowed fhint:disabled:opacity-50",
-              focus,
-            )}
+            className={dialogButton}
           >
             {__("Add", "foundhint-local-seo")}
           </button>

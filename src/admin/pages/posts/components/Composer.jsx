@@ -65,7 +65,7 @@ export function Composer({
     >
       <DialogContent
         showCloseButton={false}
-        className="fhint:flex fhint:max-h-[calc(100vh-8rem)] fhint:w-[calc(100vw-2rem)] fhint:flex-col fhint:gap-0 fhint:rounded-none fhint:border fhint:border-[#b9b2af] fhint:p-0 fhint:shadow-2xl fhint:ring-0 fhint:sm:max-w-[1200px]"
+        className="fhint:flex fhint:max-h-[calc(100vh-8rem)] fhint:w-[calc(100vw-2rem)] fhint:flex-col fhint:gap-0 fhint:rounded-none fhint:border fhint:border-[#b9b2af] fhint:p-0 fhint:shadow-2xl fhint:ring-0 fhint:sm:max-w-300"
       >
         <ComposerHeader
           isNew={c.isNew}

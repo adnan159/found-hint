@@ -1,6 +1,6 @@
+import ActionButton from "@/components/ActionButton";
 import { __ } from "@wordpress/i18n";
 import { Link } from "react-router";
-import { Button } from "@/components/ui/button";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
 import { GOOGLE_CREATE_URL } from "../../lib/getStarted";
 import OptionCard from "./OptionCard";
@@ -17,17 +17,17 @@ import OptionCard from "./OptionCard";
 export function Decision({ onConnect, isConnecting, headingRef }) {
   return (
     <div>
-      <h1
+      <h2
         ref={headingRef}
         tabIndex={-1}
-        className="fhint:m-0 fhint:mb-2 fhint:font-heading fhint:text-[30px] fhint:font-extrabold fhint:tracking-[-0.02em] fhint:outline-none"
+        className="fhint:m-0 fhint:mb-2 fhint:font-heading fhint:text-[21px] fhint:font-extrabold fhint:tracking-[-0.02em] fhint:outline-none"
       >
         {__(
           "Do you already have a Google Business Profile?",
           "foundhint-local-seo",
         )}
-      </h1>
-      <p className="fhint:mb-6 fhint:max-w-[62ch] fhint:text-[15px] fhint:text-muted-strong">
+      </h2>
+      <p className="fhint:mb-6 fhint:max-w-[62ch] fhint:text-sm fhint:text-muted-strong">
         {__(
           "A Google Business Profile is the business listing that shows up on Google Search and Google Maps — with your hours, phone number and reviews. If you are not sure, choose No and we will help you prepare one.",
           "foundhint-local-seo",
@@ -75,18 +75,14 @@ export function Decision({ onConnect, isConnecting, headingRef }) {
           ]}
           action={
             <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-3">
-              <Button
-                className="fhint:px-4 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground!"
-                render={<Link to="/setup" />}
-              >
+              <ActionButton render={<Link to="/setup" />}>
                 {__("Enter Details by Hand", "foundhint-local-seo")}
-              </Button>
+              </ActionButton>
               {/* Google's own page, in a new tab: this leaves FoundHint, and
                   losing the admin screen mid-setup would be worse than a
                   second tab. */}
-              <Button
+              <ActionButton
                 variant="outline"
-                className="fhint:border-foreground fhint:px-4 fhint:text-sm fhint:font-extrabold fhint:text-foreground!"
                 render={
                   <a
                     href={GOOGLE_CREATE_URL}
@@ -96,7 +92,7 @@ export function Decision({ onConnect, isConnecting, headingRef }) {
                 }
               >
                 {__("Create One on Google", "foundhint-local-seo")}
-              </Button>
+              </ActionButton>
             </div>
           }
         />

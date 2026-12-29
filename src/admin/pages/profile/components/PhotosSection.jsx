@@ -40,7 +40,7 @@ export function PhotosSection({ media, google, locationId, onChanged }) {
 
       {/* Logo, cover and the gallery's picker side by side, as in the
           design; they stack on a narrow screen. */}
-      <div className="fhint:grid fhint:grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] fhint:items-stretch fhint:gap-[18px]">
+      <div className="fhint:grid fhint:grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] fhint:items-stretch fhint:gap-5">
         <PhotoSlot
           title={__("Logo", "foundhint-local-seo")}
           shape={__("Square", "foundhint-local-seo")}
@@ -70,12 +70,12 @@ export function PhotosSection({ media, google, locationId, onChanged }) {
           onFiles={add("gallery")}
           onAttachments={addFromLibrary("gallery")}
           label={__("Choose photos for your gallery", "foundhint-local-seo")}
-          className="fhint:grid fhint:cursor-pointer fhint:content-start fhint:justify-items-start fhint:gap-2.5 fhint:rounded-[12px] fhint:border fhint:border-dashed fhint:border-primary/40 fhint:bg-primary/5 fhint:p-4 fhint:text-left fhint:transition-colors fhint:hover:bg-primary/10"
+          className="fhint:grid fhint:cursor-pointer fhint:content-start fhint:justify-items-start fhint:gap-2.5 fhint:border fhint:border-dashed fhint:border-primary/40 fhint:bg-primary/5 fhint:p-4 fhint:text-left fhint:transition-colors fhint:hover:bg-primary/10"
           draggingClassName="fhint:border-primary fhint:bg-primary/15"
         >
           <span
             aria-hidden="true"
-            className="fhint:grid fhint:size-9 fhint:place-items-center fhint:rounded-[8px] fhint:bg-primary/15 fhint:text-primary"
+            className="fhint:grid fhint:size-9 fhint:place-items-center fhint:bg-primary/15 fhint:text-primary"
           >
             <ArrowUpToLineIcon className="fhint:size-4" />
           </span>
@@ -89,7 +89,7 @@ export function PhotosSection({ media, google, locationId, onChanged }) {
             )}
           </span>
           {/* Looks like a button; the whole card is what opens the picker. */}
-          <span className="fhint:mt-1 fhint:inline-flex fhint:items-center fhint:rounded-full fhint:bg-primary fhint:px-[18px] fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground">
+          <span className="fhint:mt-1 fhint:inline-flex fhint:items-center fhint:bg-primary fhint:px-4 fhint:min-h-8.5 fhint:py-1.25 fhint:text-sm fhint:font-extrabold fhint:text-primary-foreground">
             {busy && !sending
               ? __("Working…", "foundhint-local-seo")
               : gallery.length
@@ -99,7 +99,10 @@ export function PhotosSection({ media, google, locationId, onChanged }) {
         </Picker>
       </div>
 
-      <div aria-live="polite" className="fhint:grid fhint:gap-1">
+      <div
+        aria-live="polite"
+        className="fhint:grid fhint:gap-1 fhint:empty:hidden"
+      >
         {problems.map((problem) => (
           <span
             key={`${problem.name}${problem.message}`}
@@ -127,8 +130,8 @@ export function PhotosSection({ media, google, locationId, onChanged }) {
       {gallery.length ? <Gallery gallery={gallery} /> : null}
 
       {nothing ? (
-        <div className="fhint:rounded-[12px] fhint:border fhint:border-dashed fhint:border-input fhint:px-6 fhint:py-7">
-          <strong className="fhint:mb-1.5 fhint:block fhint:text-base fhint:font-extrabold">
+        <div className="fhint:border fhint:border-dashed fhint:border-input fhint:px-6 fhint:py-7">
+          <strong className="fhint:mb-1.5 fhint:block fhint:text-sm fhint:font-extrabold">
             {__("Your Google photos will appear here", "foundhint-local-seo")}
           </strong>
           <span

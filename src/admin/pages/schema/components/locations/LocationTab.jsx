@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { __, sprintf } from "@wordpress/i18n";
-import { ChevronRightIcon } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "cn";
 import { errorMessage, fieldErrors } from "@/lib/errors";
@@ -16,25 +15,17 @@ import {
   missingLocationFields,
 } from "../../lib/location";
 import JsonPreview from "../shared/JsonPreview";
-import BranchButtons from "./BranchButtons";
-import BranchGroupFields from "./BranchGroupFields";
+import BranchMoreOptions from "./BranchMoreOptions";
 import BranchSections from "./BranchSections";
 import LocationList from "./LocationList";
 import LocationFields from "./LocationFields";
 import NoBranchChosen from "./NoBranchChosen";
-import PlacementWarnings from "./PlacementWarnings";
-import BranchPrintSwitch from "./BranchPrintSwitch";
-import PlacementCards from "../shared/PlacementCards";
 import SaveBar from "../shared/SaveBar";
-import { label, panel } from "../styles";
+import SchemaSkeleton from "../shared/SchemaSkeleton";
+import { panel } from "../styles";
 import PanelHeading from "../shared/PanelHeading";
 
 const TITLE_ID = "fhint-schema-location-title";
-
-// No outer panel: the branch's head and sections, each field group, More
-// options and the save bar are cards of their own. A card's last row drops
-// its divider, which the card's own edge now draws.
-const CARD = cn(panel, "fhint:*:last:border-b-0");
 
 /**
  * Where a branch's schema prints (design: "Outputs on"): its page, or why
@@ -106,6 +97,7 @@ export function LocationTab({
   onOpenMain,
   syncedAt,
   state,
+  loading,
   locked,
   live,
   onDirtyChange,
@@ -113,9 +105,12 @@ export function LocationTab({
 }) {
   const [save, saveState] = useSaveLocationSchemaMutation();
   // The design's Locations list, and each branch's row in it.
-  const { data: roster } = useGetLocationRosterQuery(undefined, {
-    skip: locked,
-  });
+  const { data: roster, isLoading: rosterLoading } = useGetLocationRosterQuery(
+    undefined,
+    {
+      skip: locked,
+    },
+  );
   const draftApi = useOverrideDraft({
     empty: EMPTY_LOCATION_DRAFT,
     fields: state?.fields ?? [],
@@ -156,6 +151,8 @@ export function LocationTab({
           onOpenMain={onOpenMain}
           syncedAt={syncedAt}
         />
+      ) : rosterLoading ? (
+        <SchemaSkeleton shape="list" />
       ) : null;
     }
 
@@ -163,7 +160,7 @@ export function LocationTab({
   }
 
   if (!state) {
-    return null;
+    return loading ? <SchemaSkeleton /> : null;
   }
 
   const onSave = async () => {
@@ -214,17 +211,15 @@ export function LocationTab({
             srOnly
           />
         ) : (
-          <div className={CARD}>
-            <BranchSections
-              state={{ ...state, id: branchId }}
-              row={roster?.rows?.find((item) => item.id === branchId)}
-              draft={draft}
-              set={set}
-              locked={locked}
-              onBack={onAllLocations}
-              usedBy={usedBy(roster, branchId)}
-            />
-          </div>
+          <BranchSections
+            state={{ ...state, id: branchId }}
+            row={roster?.rows?.find((item) => item.id === branchId)}
+            draft={draft}
+            set={set}
+            locked={locked}
+            onBack={onAllLocations}
+            usedBy={usedBy(roster, branchId)}
+          />
         )}
 
         <LocationFields
@@ -235,66 +230,21 @@ export function LocationTab({
           errors={errors}
         />
 
-        {/* What the design leaves out, kept: switching the branch's output,
-            the branch buttons, its sister branches, and pages of its own
-            beyond its location page. */}
-        <details open={locked || undefined} className={cn(CARD, "fhint:group")}>
-          <summary className="fhint:flex fhint:cursor-pointer fhint:items-center fhint:gap-2 fhint:px-5 fhint:py-3.5 fhint:text-[13px] fhint:font-bold fhint:text-[#201e1d] fhint:marker:content-none">
-            <ChevronRightIcon
-              aria-hidden="true"
-              className="fhint:size-4 fhint:transition-transform fhint:group-open:rotate-90"
-            />
-            {__("More options", "foundhint-local-seo")}
-            <span className="fhint:font-normal fhint:text-[#625e5e]">
-              {__(
-                "Output switch, other branches, extra pages",
-                "foundhint-local-seo",
-              )}
-            </span>
-          </summary>
-
-          <BranchPrintSwitch
-            status={status}
-            closed={state.warnings?.includes("permanently_closed")}
-            missing={missing}
-            locked={locked}
-            onChange={(next) => set({ status: next })}
-          />
-
-          <div className="fhint:grid fhint:gap-2 fhint:border-b fhint:border-b-border fhint:px-5 fhint:py-3.5">
-            <span className={label}>{__("Branch", "foundhint-local-seo")}</span>
-            <BranchButtons
-              branches={branches}
-              current={branchId}
-              onPick={onBranch}
-            />
-          </div>
-
-          <div className="fhint:grid fhint:grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] fhint:gap-x-4 fhint:gap-y-5 fhint:border-b fhint:border-b-border fhint:px-5 fhint:py-3.5">
-            <BranchGroupFields parent={parent} sisters={state.sisters} />
-          </div>
-
-          <PlacementCards
-            title={sprintf(
-              /* translators: %s: the branch name. */
-              __("Add %s location schema to", "foundhint-local-seo"),
-              name,
-            )}
-            name="fhint-location-placement"
-            value={placement}
-            postIds={postIds}
-            locked={locked}
-            homeWarning={false}
-            onChange={(next) => set({ placement: next })}
-            onPages={(ids) => set({ post_ids: ids })}
-          />
-
-          <PlacementWarnings
-            placement={placement}
-            postIds={postIds}
-            branchCount={branches.length}
-          />
-        </details>
+        <BranchMoreOptions
+          name={name}
+          status={status}
+          closed={state.warnings?.includes("permanently_closed")}
+          missing={missing}
+          locked={locked}
+          branches={branches}
+          branchId={branchId}
+          onBranch={onBranch}
+          parent={parent}
+          sisters={state.sisters}
+          placement={placement}
+          postIds={postIds}
+          set={set}
+        />
 
         {saveState.error && !Object.keys(errors).length ? (
           <p
@@ -323,7 +273,7 @@ export function LocationTab({
         document={document}
         rootType={document?.["@type"] ?? ""}
         live={live && !dirty && state.status === "active"}
-        loading={preview.loading && !document}
+        loading={preview.loading}
         dirty={dirty}
         outputsOn={locked ? null : outputsOn(state)}
       />

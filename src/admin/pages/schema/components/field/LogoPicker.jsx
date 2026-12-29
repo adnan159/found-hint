@@ -1,8 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { ImageIcon } from "lucide-react";
-import { cn } from "cn";
 import { chooseImages, hasMediaLibrary } from "@/lib/media";
-import { chip, linkAction, muted } from "../styles";
+import { dialogButton, linkAction, muted } from "../styles";
 
 /**
  * The logo, chosen from the Media Library — printed as an ImageObject with
@@ -54,7 +53,7 @@ export function LogoPicker({ id, value, readOnly, onChange, describedBy }) {
             type="button"
             onClick={pick}
             disabled={!hasMediaLibrary()}
-            className={cn(chip(false), "fhint:disabled:opacity-50")}
+            className={dialogButton}
           >
             {value
               ? __("Replace Logo", "foundhint-local-seo")

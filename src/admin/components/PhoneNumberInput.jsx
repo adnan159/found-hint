@@ -1,3 +1,4 @@
+import { selectLook } from "@/lib/fieldStyles";
 import { useEffect, useMemo, useState } from "react";
 import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
@@ -70,7 +71,11 @@ export function PhoneNumberInput({
         value={country}
         onChange={(event) => update(event.target.value, number)}
         aria-label={__("Country code", "foundhint-local-seo")}
-        className={cn(inputClass, "fhint:w-[42%]! fhint:flex-none")}
+        className={cn(
+          inputClass,
+          selectLook,
+          "fhint:w-[42%]! fhint:flex-none fhint:text-ellipsis",
+        )}
       >
         {options.map((option) => (
           <option key={option.code} value={option.code}>

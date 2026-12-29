@@ -55,7 +55,7 @@ export const RootLayout = () => {
             <Sidebar counts={counts} />
             <main className="fhint:min-w-0 fhint:flex-1">
               <LocationBar />
-              <div className="fhint:mx-auto fhint:flex fhint:flex-col fhint:gap-6 fhint:px-4 fhint:py-6">
+              <div className="fhint:mx-auto fhint:flex fhint:flex-col fhint:gap-5 fhint:px-4 fhint:py-6">
                 <Outlet />
               </div>
             </main>

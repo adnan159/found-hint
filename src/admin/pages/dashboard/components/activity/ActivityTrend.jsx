@@ -1,3 +1,4 @@
+import ActionButton from "@/components/ActionButton";
 import { useState } from "react";
 import { __ } from "@wordpress/i18n";
 import { TableIcon, TrendingUpIcon } from "lucide-react";
@@ -11,7 +12,6 @@ import RangePicker from "./RangePicker";
 import RawDataDialog from "./RawDataDialog";
 import SeriesToggles from "./SeriesToggles";
 import TrendChart from "./TrendChart";
-import PillButton from "../PillButton";
 
 /**
  * Activity trend: the four figures over time — one point a day up to 92
@@ -31,7 +31,7 @@ export function ActivityTrend() {
   return (
     <Panel
       icon={TrendingUpIcon}
-      title={__("Activity Trend", "foundhint-local-seo")}
+      title={__("Activity trend", "foundhint-local-seo")}
       actions={
         ready && !activity.isError ? (
           <>
@@ -40,14 +40,15 @@ export function ActivityTrend() {
               value={activity.range}
               onChange={activity.setRange}
             />
-            <PillButton
+            <ActionButton
+              variant="outline"
               type="button"
               aria-haspopup="dialog"
               onClick={() => setRaw(true)}
             >
-              <TableIcon data-icon="inline-start" aria-hidden="true" />
+              <TableIcon className="fhint:size-3.5" aria-hidden="true" />
               {__("View Raw Data", "foundhint-local-seo")}
-            </PillButton>
+            </ActionButton>
           </>
         ) : null
       }
@@ -76,7 +77,7 @@ export function ActivityTrend() {
                 step={report.step}
               />
             ) : (
-              <p className="fhint:m-0 fhint:grid fhint:h-50 fhint:place-items-center fhint:border fhint:border-dashed fhint:border-input fhint:text-[13px] fhint:text-muted-strong">
+              <p className="fhint:m-0 fhint:grid fhint:h-50 fhint:place-items-center fhint:border fhint:border-dashed fhint:border-input fhint:text-sm fhint:text-muted-strong">
                 {__(
                   "Turn on at least one line above to see the chart.",
                   "foundhint-local-seo",

@@ -20,7 +20,7 @@ import JsonPreview from "../shared/JsonPreview";
 import PlacementCards from "../shared/PlacementCards";
 import SaveBar from "../shared/SaveBar";
 import RequirementStatus from "./RequirementStatus";
-import PanelHeading, { Counter } from "../shared/PanelHeading";
+import PanelHeading from "../shared/PanelHeading";
 import { panel } from "../styles";
 import SubtypePicker from "./SubtypePicker";
 
@@ -157,24 +157,14 @@ export function BusinessTab({
           }
           srOnly
         />
-        {state.counter ? (
-          <div className="fhint:flex fhint:justify-end">
-            <Counter counter={state.counter} />
-          </div>
-        ) : null}
-
         {organization ? null : (
-          <div className={CARD}>
-            <SubtypePicker
-              type={type}
-              typeLabel={
-                draft.schema_type ? draft.schema_type : state.type_label
-              }
-              matchedFrom={state.matched_from}
-              locked={locked}
-              onPick={(next) => set({ schema_type: next, extras: {} })}
-            />
-          </div>
+          <SubtypePicker
+            type={type}
+            typeLabel={draft.schema_type ? draft.schema_type : state.type_label}
+            matchedFrom={state.matched_from}
+            locked={locked}
+            onPick={(next) => set({ schema_type: next, extras: {} })}
+          />
         )}
 
         <BusinessFields
@@ -187,6 +177,7 @@ export function BusinessTab({
           onVisitMode={(next) => set({ visit_mode: next })}
           errors={errors}
           photos={state.photos}
+          counter={state.counter}
           extras={
             organization
               ? null
@@ -262,7 +253,7 @@ export function BusinessTab({
             document?.["@type"] ?? document?.["@graph"]?.[0]?.["@type"] ?? ""
           }
           live={live && !dirty && state.status === "active"}
-          loading={preview.loading && !document}
+          loading={preview.loading}
           dirty={dirty}
         />
       </div>

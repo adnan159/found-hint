@@ -52,7 +52,7 @@ export function DailyLimit({ value, today = 0, error, onChange }) {
           ))}
         </SelectContent>
       </Select>
-      <span className="fhint:text-[12.5px] fhint:text-muted-strong">
+      <span className="fhint:text-sm fhint:text-muted-strong">
         {sprintf(
           /* translators: %d: older reviews answered today. */
           __(

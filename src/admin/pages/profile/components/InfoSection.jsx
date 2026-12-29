@@ -33,7 +33,7 @@ export function InfoSection({ model, onChange, errors, info, google, limits }) {
 
   return (
     <>
-      <div className="fhint:grid fhint:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] fhint:gap-[18px]">
+      <div className="fhint:grid fhint:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] fhint:gap-4.5">
         <TextField
           label={__("Business name", "foundhint-local-seo")}
           value={model.name}
@@ -62,7 +62,7 @@ export function InfoSection({ model, onChange, errors, info, google, limits }) {
         history={info?.history ?? []}
       />
 
-      <div className="fhint:grid fhint:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] fhint:gap-[18px]">
+      <div className="fhint:grid fhint:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] fhint:gap-4.5">
         <TextField
           label={__("Opening date", "foundhint-local-seo")}
           hint={__(
@@ -83,7 +83,7 @@ export function InfoSection({ model, onChange, errors, info, google, limits }) {
         <div aria-hidden="true" />
       </div>
 
-      <div className="fhint:grid fhint:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] fhint:gap-[18px]">
+      <div className="fhint:grid fhint:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] fhint:gap-4.5">
         <TextField
           label={__("Website", "foundhint-local-seo")}
           type="url"

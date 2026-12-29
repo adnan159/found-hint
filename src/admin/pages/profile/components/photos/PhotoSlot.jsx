@@ -39,15 +39,15 @@ export function PhotoSlot({
   // The zone's own shape: the logo a square in the middle of a tinted
   // panel, the cover the full width.
   const zone = cn(
-    "fhint:grid fhint:cursor-pointer fhint:place-items-center fhint:overflow-hidden fhint:rounded-[3px] fhint:border fhint:text-center fhint:transition-colors",
-    wide ? "fhint:h-[150px] fhint:w-full" : "fhint:size-[130px]",
+    "fhint:grid fhint:cursor-pointer fhint:place-items-center fhint:overflow-hidden fhint:border fhint:text-center fhint:transition-colors",
+    wide ? "fhint:h-37.5 fhint:w-full" : "fhint:size-32.5",
     shown?.url
       ? "fhint:border-border fhint:bg-card"
       : "fhint:border-dashed fhint:border-input fhint:bg-muted fhint:hover:bg-accent",
   );
 
   return (
-    <div className="fhint:grid fhint:content-start fhint:gap-3 fhint:rounded-[12px] fhint:border fhint:border-border fhint:bg-card fhint:p-4">
+    <div className="fhint:grid fhint:content-start fhint:gap-3 fhint:border fhint:border-border fhint:bg-card fhint:p-4">
       <div className="fhint:flex fhint:flex-wrap fhint:items-center fhint:gap-2">
         <span className={cn(label, "fhint:text-sm")}>{title}</span>
         <span className="fhint:text-sm fhint:text-muted-strong">{shape}</span>
@@ -60,8 +60,8 @@ export function PhotoSlot({
 
       <div
         className={cn(
-          "fhint:grid fhint:place-items-center fhint:rounded-[10px]",
-          wide ? "" : "fhint:bg-muted fhint:py-[10px]",
+          "fhint:grid fhint:place-items-center",
+          wide ? null : "fhint:bg-muted fhint:py-2.5",
         )}
       >
         <Picker
@@ -95,7 +95,7 @@ export function PhotoSlot({
               <span className="fhint:text-sm fhint:font-semibold fhint:text-foreground-soft">
                 {placeholder}
               </span>
-              <span className="fhint:text-[11.5px] fhint:text-muted-strong">
+              <span className="fhint:text-sm fhint:text-muted-strong">
                 {__("or", "foundhint-local-seo")}{" "}
                 <span className="fhint:underline">
                   {onAttachments && hasMediaLibrary()

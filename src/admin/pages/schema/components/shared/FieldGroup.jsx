@@ -12,9 +12,10 @@ import { panel, panelHeader, panelTitle } from "../styles";
  * @param {string} props.group  The group's key: picks its icon.
  * @param {string} props.title
  * @param {string} [props.grid] The grid's column classes.
+ * @param {*}      [props.aside] On the title bar's right.
  * @param {*}      props.children
  */
-export function FieldGroup({ group, title, grid, children }) {
+export function FieldGroup({ group, title, grid, aside, children }) {
   const id = useId();
   const Icon = GROUP_ICONS[group];
 
@@ -32,6 +33,7 @@ export function FieldGroup({ group, title, grid, children }) {
         <h3 id={id} className={panelTitle}>
           {title}
         </h3>
+        {aside ? <span className="fhint:ml-auto">{aside}</span> : null}
       </div>
       <div
         className={cn(

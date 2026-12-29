@@ -17,31 +17,6 @@ export const STATUSES = {
   separate: [() => __("Not on this site", "foundhint-local-seo"), "quiet"],
 };
 
-/**
- * The design's pills: rounded, 11.5px bold, its own colours by tone. Words
- * carry the meaning; colour only repeats it.
- */
-export const BADGE =
-  "fhint:inline-flex fhint:items-center fhint:gap-1.5 fhint:rounded-full fhint:px-2.5 fhint:py-[3px] fhint:text-[11.5px] fhint:leading-[1.35] fhint:font-bold fhint:whitespace-nowrap";
-
-export const TONES = {
-  ok: "fhint:bg-[#E8F3ED] fhint:text-[#157F4B]",
-  warn: "fhint:bg-[#FBF0DE] fhint:text-[#8a5a00]",
-  bad: "fhint:bg-[#FBE9E6] fhint:text-[#C02718]",
-  quiet: "fhint:bg-[#f3f2f2] fhint:text-[#625e5e]",
-  main: "fhint:bg-[#201e1d] fhint:text-white",
-  branch: "fhint:bg-[#E7EFF6] fhint:text-[#2A5D8F]",
-  separate: "fhint:bg-[#FBF0DE] fhint:text-[#8a5a00]",
-};
-
-/** The dot inside an output pill, in the pill's text colour. */
-export const DOTS = {
-  ok: "fhint:bg-[#157F4B]",
-  warn: "fhint:bg-[#8a5a00]",
-  bad: "fhint:bg-[#C02718]",
-  quiet: "fhint:bg-[#625e5e]",
-};
-
 const FIELD_NAMES = () => ({
   name: __("name", "foundhint-local-seo"),
   street_address: __("street address", "foundhint-local-seo"),

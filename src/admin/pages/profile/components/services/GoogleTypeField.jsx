@@ -1,3 +1,4 @@
+import { selectLook } from "@/lib/fieldStyles";
 import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
 import { errorText } from "../../styles";
@@ -48,7 +49,7 @@ export function GoogleTypeField({
         disabled={!googleTypes.length && !chosenMissing}
         aria-invalid={invalid ? true : undefined}
         aria-describedby={`${id}-type-hint ${id}-type-note`}
-        className={fieldControl}
+        className={cn(fieldControl, selectLook)}
       >
         <option value="">
           {__("Choose a service", "foundhint-local-seo")}

@@ -1,11 +1,13 @@
 import { __ } from "@wordpress/i18n";
 import { cn } from "cn";
 import { CONTACT_TYPES } from "../../lib/business";
-import { PRICE_RANGES } from "../../lib/field";
+import { priceOptions } from "../../lib/field";
+import FieldSelect from "./FieldSelect";
 import HoursGrid from "./HoursGrid";
 import { input } from "../styles";
 import ImagePicker from "./ImagePicker";
 import LogoPicker from "./LogoPicker";
+import TopicsField from "./TopicsField";
 
 const TEXT_TYPES = { url: "url", tel: "tel", email: "email" };
 
@@ -17,7 +19,7 @@ const PLACEHOLDERS = {
 };
 
 /**
- * The control for one field, by its `input` kind: the week's hours, a
+ * The control for one field, by its `input` kind: topics, the week's hours, a
  * textarea (or one link per line), a price range, the logo, photos, or a
  * text box.
  */
@@ -32,6 +34,21 @@ export function FieldControl({
 }) {
   const { readOnly, tone } = status;
   const invalid = tone === "missing" ? true : undefined;
+
+  // Sent as `lines`, like the profile links, but a topic is a word or two:
+  // chips in one line instead of a tall box.
+  if (field.key === "knows_about") {
+    return (
+      <TopicsField
+        id={id}
+        value={value}
+        readOnly={readOnly}
+        invalid={invalid}
+        describedBy={describedBy}
+        onChange={onChange}
+      />
+    );
+  }
 
   switch (field.input) {
     case "hours":
@@ -51,65 +68,44 @@ export function FieldControl({
           aria-invalid={invalid}
           aria-describedby={describedBy}
           placeholder={
-            field.key === "knows_about"
-              ? __(
-                  "One topic per line, e.g. Local SEO. Up to 10.",
-                  "foundhint-local-seo",
-                )
-              : field.input === "lines"
-                ? __(
+            field.input === "lines"
+              ? field.key === "areas_served"
+                ? __("One place per line", "foundhint-local-seo")
+                : __(
                     "One link per line, starting with https://",
                     "foundhint-local-seo",
                   )
-                : undefined
+              : undefined
           }
           className={cn(input(tone), "fhint:resize-y")}
         />
       );
 
     case "price":
-      return (
-        <select
-          id={id}
-          value={value ?? ""}
-          disabled={readOnly}
-          onChange={(event) => onChange(event.target.value)}
-          aria-describedby={describedBy}
-          // WordPress caps every admin select at 25rem.
-          className={cn(input(tone), "fhint:max-w-none! fhint:pr-8!")}
-        >
-          <option value="">{__("Not set", "foundhint-local-seo")}</option>
-          {PRICE_RANGES.map((range) => (
-            <option key={range} value={range}>
-              {range}
-            </option>
-          ))}
-          {/* A saved value outside the usual ranges stays choosable. */}
-          {value && !PRICE_RANGES.includes(value) ? (
-            <option value={value}>{value}</option>
-          ) : null}
-        </select>
-      );
+    case "select": {
+      const price = field.input === "price";
 
-    case "select":
       return (
-        <select
+        <FieldSelect
           id={id}
-          value={value ?? ""}
-          disabled={readOnly}
-          onChange={(event) => onChange(event.target.value)}
-          aria-invalid={invalid}
-          aria-describedby={describedBy}
-          className={cn(input(tone), "fhint:max-w-none! fhint:pr-8!")}
-        >
-          <option value="">{__("None", "foundhint-local-seo")}</option>
-          {CONTACT_TYPES.map(([key, text]) => (
-            <option key={key} value={key}>
-              {text()}
-            </option>
-          ))}
-        </select>
+          value={value}
+          options={
+            price
+              ? priceOptions(value)
+              : CONTACT_TYPES.map(([key, text]) => [key, text()])
+          }
+          emptyLabel={
+            price
+              ? __("Not set", "foundhint-local-seo")
+              : __("None", "foundhint-local-seo")
+          }
+          status={status}
+          invalid={invalid}
+          describedBy={describedBy}
+          onChange={onChange}
+        />
       );
+    }
 
     case "media":
       return (
