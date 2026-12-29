@@ -4,7 +4,7 @@ Tags: local seo, google business profile, local seo audit, multi location, googl
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.10
+Stable tag: 1.2.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -220,11 +220,15 @@ No. Google is never contacted on visitor-facing pages, and no scripts or stylesh
 
 == Changelog ==
 
+= 1.2.11 =
+* Changed: A refreshed, consistent design across FoundHint: the sidebar, Business Profile, Google, SEO audit, Reviews, Posts, Schema, Settings and the guided setup now share the same title bars, cards, form fields, buttons and dialogs.
+* Improvement: Loading placeholders and clearer error messages, with a way to try again, on more screens.
+
 = 1.2.10 =
 * Changed: A refreshed dashboard. A new title bar, like Business Profile's, shows when the figures were last updated, your Google connection status, Refresh and Quick Post. The customer activity, profile completeness, reviews, search terms and to-do cards have a cleaner layout.
 * Changed: Button labels are capitalized throughout FoundHint, for example "Quick Post" and "Save Settings".
 * Fix: Spacing between sections on the Settings and Google screens.
-* Compatibility: Tested with WordPress 7.2, no issue found.
+* Compatibility: Tested with WordPress 7.2.1, no issue found.
 
 = 1.2.9 =
 * Changed: Schema markup (JSON-LD) is now part of FoundHint Premium. FoundHint no longer prints schema on your site. With FoundHint Premium 1.0.3 or newer it prints it, and your existing schema settings and edits are copied into it once, so nothing has to be set up again.
@@ -333,6 +337,9 @@ No. Google is never contacted on visitor-facing pages, and no scripts or stylesh
 * Google reviews for each location, with replies.
 
 == Upgrade Notice ==
+
+= 1.2.11 =
+A refreshed, consistent design across every FoundHint screen.
 
 = 1.2.10 =
 A refreshed dashboard, capitalized button labels and a spacing fix on the Settings and Google screens.
